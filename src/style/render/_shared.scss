@@ -1,0 +1,580 @@
+// Cross-cutting render rules not tied to one section/block/element (those live in the sibling
+// partials under render/{sections,blocks,elements}): brand-kit application, animations, hover and
+// section presets, the section layout engine, section-header typography, the muted-text helper.
+
+// --- Brand Kit application -------------------------------------------------
+// CSS vars --pb-brand-* are injected to :root by usePageBuilderStore on Save.
+// Rules apply ONLY to the rendered page content (canvas inside the editor +
+// Render.vue preview), NOT to editor chrome (toolbar/sidebar/layers/status).
+//   .pb-canvas-frame  — wraps canvas content in editor mode
+//   .pb-render        — Render.vue root in preview/published mode
+.pb-canvas-frame,
+.pb-render {
+  font-family: var(--pb-brand-font-body, inherit);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--pb-brand-font-heading, var(--pb-brand-font-body, inherit));
+  }
+
+  .btn,
+  .card,
+  .pb-card,
+  .badge,
+  .pb-element-image {
+    border-radius: var(--pb-brand-radius, inherit);
+  }
+}
+
+// --- Animations -------------------------------------------------------------
+// Section-level animations driven by additional.animation.{type,trigger,duration,delay}.
+// Inline style sets --pb-anim-duration / --pb-anim-delay; classes pick the keyframe
+// + trigger behavior. Scroll trigger flips visibility via IntersectionObserver
+// (initialization in editor/Render via .pb-anim-trigger-scroll observer).
+
+@keyframes pb-anim-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pb-anim-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pb-anim-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pb-anim-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pb-anim-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pb-anim-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pb-anim-fade-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pb-anim-fade-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pb-anim-flip {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(12deg);
+    transform-origin: top;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0);
+    transform-origin: top;
+  }
+}
+
+[class*="pb-anim-"] {
+  --pb-anim-duration: 600ms;
+  --pb-anim-delay: 0ms;
+}
+
+// Load trigger: animation runs immediately on mount.
+.pb-anim-trigger-load {
+  &.pb-anim-fade {
+    animation: pb-anim-fade var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-fade-left {
+    animation: pb-anim-fade-left var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-fade-right {
+    animation: pb-anim-fade-right var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-slide-up {
+    animation: pb-anim-slide-up var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-slide-down {
+    animation: pb-anim-slide-down var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-slide-left {
+    animation: pb-anim-slide-left var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-slide-right {
+    animation: pb-anim-slide-right var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-zoom {
+    animation: pb-anim-zoom var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+  &.pb-anim-flip {
+    animation: pb-anim-flip var(--pb-anim-duration) ease-out var(--pb-anim-delay) backwards;
+  }
+}
+
+// Scroll trigger: .is-visible flips animation on intersect. Content is visible by default (server HTML, no
+// JS, crawlers, screenshots); the hidden start state applies only once useAnimationObserver has booted and
+// put pb-anim-ready on <html> - never under reduced motion, where it does not set the class.
+.pb-anim-ready .pb-anim-trigger-scroll:not(.is-visible) {
+  opacity: 0;
+}
+
+.pb-anim-trigger-scroll {
+  &.is-visible {
+    &.pb-anim-fade {
+      animation: pb-anim-fade var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-fade-left {
+      animation: pb-anim-fade-left var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-fade-right {
+      animation: pb-anim-fade-right var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-slide-up {
+      animation: pb-anim-slide-up var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-slide-down {
+      animation: pb-anim-slide-down var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-slide-left {
+      animation: pb-anim-slide-left var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-slide-right {
+      animation: pb-anim-slide-right var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-zoom {
+      animation: pb-anim-zoom var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+    &.pb-anim-flip {
+      animation: pb-anim-flip var(--pb-anim-duration) ease-out var(--pb-anim-delay) forwards;
+    }
+  }
+}
+
+// Stagger: incremental per-child delay for repeater sections (Features,
+// Statistics, Steps, FeatureRows, Cards, ...) — mirrors the base animation's
+// trigger gating (immediate for `load`, `.is-visible`-gated for `scroll`),
+// but targets the section's row/column children instead of the section
+// itself. No-op (harmless) on sections without that shape.
+//
+// Row containers per skin: `.row` (bootstrap), `.pb-row` (native +
+// tailwind adapter row), `.tw-grid` (tailwind section grids). The row is a
+// DESCENDANT, not a direct child: every render template nests it inside the container
+// (`section > .container > .row`).
+.pb-anim-stagger {
+  &.pb-anim-trigger-load :is(.row, .pb-row, .tw-grid) > *,
+  &.pb-anim-trigger-scroll.is-visible :is(.row, .pb-row, .tw-grid) > * {
+    animation: pb-anim-stagger-pop 0.5s ease-out both;
+  }
+
+  :is(.row, .pb-row, .tw-grid) > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  :is(.row, .pb-row, .tw-grid) > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  :is(.row, .pb-row, .tw-grid) > *:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  :is(.row, .pb-row, .tw-grid) > *:nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  :is(.row, .pb-row, .tw-grid) > *:nth-child(n + 6) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes pb-anim-stagger-pop {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Reduced-motion respect
+@media (prefers-reduced-motion: reduce) {
+  [class*="pb-anim-"] {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  // Stagger's animated unit is the child (a plain row column — its class
+  // never contains "pb-anim-"), so it needs its own reduced-motion override.
+  .pb-anim-stagger :is(.row, .pb-row, .tw-grid) > * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+// --- Hover-effect presets (BaseElement additional.hover.preset) -------------
+// Applies to ANY section/block/element via readClasses() → `pb-hover-<preset>`.
+.pb-hover-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.12);
+  }
+}
+.pb-hover-grow {
+  transition: transform 0.25s ease;
+  &:hover {
+    transform: scale(1.04);
+  }
+}
+.pb-hover-glow {
+  transition: box-shadow 0.25s ease;
+  &:hover {
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.35);
+  }
+}
+
+// --- Section style-presets (BaseSection#getPresets(), main.preset) ---------
+// One-click looks; applied via readClasses() so ANY section gets the "Style
+// Preset" select for free without per-section wiring.
+.pb-preset-gradient {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  .text-muted,
+  .pb-text-muted {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+}
+.pb-preset-dark {
+  background: #0f172a;
+  color: #e2e8f0;
+  .text-muted,
+  .pb-text-muted {
+    color: #94a3b8 !important;
+  }
+}
+// Preset backgrounds are exposed as CSS vars so ANY host theme can retint
+// them from its own selector — the library never hardcodes a host class
+// name into its visuals. Light defaults here; dark values below.
+.pb-preset-soft {
+  background: var(--pb-preset-soft-bg, #f8fafc);
+}
+.pb-preset-mesh {
+  // Commas inside a var() fallback are valid — everything after the first
+  // comma is the fallback, layers included.
+  background: var(
+    --pb-preset-mesh-bg,
+    radial-gradient(1200px 400px at 10% -10%, #e0e7ff 0, transparent 60%),
+    radial-gradient(1000px 400px at 110% 10%, #ddd6fe 0, transparent 55%),
+    #fff
+  );
+}
+
+// Dark variants. A hardcoded light band under a dark skin's light headings is light-on-light;
+// translucent white lifts the band above any dark body colour without hardcoding a host palette.
+// The single class-agnostic entry point is `data-pb-appearance="dark"` (the editor canvas frame
+// carries it from the profile appearance; on public pages the host's theme toggle puts it on
+// <body>/any ancestor). A host can also set these two vars from its own dark CSS.
+[data-pb-appearance="dark"] {
+  --pb-preset-soft-bg: rgba(255, 255, 255, 0.05);
+
+  // The light FAQ defaults (black-alpha borders, white surface) vanish on a dark section; lift
+  // them to white-alpha.
+  --pb-faq-surface: rgba(255, 255, 255, 0.04);
+  --pb-faq-border: rgba(255, 255, 255, 0.15);
+  --pb-faq-hover: rgba(255, 255, 255, 0.06);
+  --pb-faq-shadow: none;
+  --pb-preset-mesh-bg:
+    radial-gradient(1200px 400px at 10% -10%, rgba(99, 102, 241, 0.12) 0, transparent 60%),
+    radial-gradient(1000px 400px at 110% 10%, rgba(139, 92, 246, 0.1) 0, transparent 55%), rgba(255, 255, 255, 0.03);
+
+  // Muted body text defaults to `--bs-secondary-color` with a dark-ink fallback, which a host's dark
+  // skin rarely redefines, leaving dark-on-dark text. The muted helper gets a light value in its own
+  // dark context so it works with no host CSS.
+  .pb-text-muted {
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  // The light theme's star amber (#b45309) is 3.14:1 on the dark card; use the lighter step of the
+  // same hue.
+  --pb-rating-color: #{"#fbbf24"};
+
+  // The price badge is a tinted pill with the host's primary as ink, which is a dark brand colour
+  // (1.39:1) on the dark card; here the pill is a white tint with the page's own primary step as ink.
+  --pb-badge-bg: rgba(255, 255, 255, 0.08);
+  --pb-badge-fg: var(--pb-primary-fg, #{"#2dd4bf"});
+}
+
+// Dark base surface for the rendered page (mirrors the light `.pb-render`
+// background above) — a dark-appearance page's transparent sections then sit on
+// a dark ground instead of the light default.
+.pb-render[data-pb-appearance="dark"] {
+  background: var(--pb-page-bg-dark, #0f172a);
+
+  // Where the library owns the surface it also states the ink — the two are one decision.
+  --pb-page-fg: #{"#e2e8f0"};
+  --pb-surface: rgba(255, 255, 255, 0.05);
+  --pb-border: rgba(255, 255, 255, 0.15);
+  --pb-muted-fg: rgba(255, 255, 255, 0.66);
+
+  // State colours on a dark page use the lighter step of each, like the muted one. A host that
+  // repaints `.text-primary` for its own dark cards would otherwise put a card colour on the page's
+  // dark ground, or on a light section.
+  --pb-primary-fg: #{"#2dd4bf"};
+  --pb-success-fg: #{"#4ade80"};
+  --pb-danger-fg: #{"#f87171"};
+  --pb-warning-fg: #{"#fbbf24"};
+  --pb-info-fg: #{"#38bdf8"};
+
+  color: var(--pb-page-fg);
+
+  // Card-shaped blocks (the bootstrap adapters render `.card`) follow the same surface/ink pair.
+  .card {
+    background-color: var(--pb-surface);
+    border-color: var(--pb-border);
+    color: inherit;
+  }
+}
+
+// --- Card hover effects -----------------------------------------------------
+.pb-card-hover-lift,
+.pb-card-hover-scale,
+.pb-card-hover-glow {
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+.pb-card-hover-lift:hover {
+  transform: translateY(-4px);
+}
+.pb-card-hover-scale:hover {
+  transform: scale(1.03);
+}
+.pb-card-hover-glow:hover {
+  box-shadow: 0 0 20px rgba(13, 110, 253, 0.45);
+}
+
+// --- Muted text helper ------------------------------------------------------
+.pb-text-muted {
+  color: var(--bs-secondary-color, rgba(33, 37, 41, 0.6));
+}
+
+// --- Section layout engine (BaseSection common options) ---------------------
+// Implements the builder's section settings (vertical padding, content/vertical
+// alignment, shadow, full-height) so a manager's control choices actually take
+// effect. Neutral defaults driven by the schema's option values.
+.pb-render {
+  // Base page surface; must match the editor canvas paper (CanvasFrame.vue's `.pb-frame`) so a
+  // published page looks like the builder. A transparent surface would show the host's body colour
+  // and hide `preset:soft` bands. Overridable via --pb-page-bg.
+  background: var(--pb-page-bg, #ffffff);
+
+  // No `color` here on purpose: the paper is white and the text is inherited, as hosts expect. Ink
+  // is stated only where the library also owns the surface: the dark block below, and a section with
+  // an authored background (see core/readableOn.ts).
+
+  // Comfortable reading defaults (host may still override via brand vars).
+  line-height: 1.6;
+
+  .pb-section {
+    // Default vertical rhythm = the 'md' vertical-padding value (BaseSection
+    // only emits a pb-section-pad--* class for non-md, so md lives here).
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    position: relative;
+  }
+
+  // Compact cards: two per row on phones, since an icon+title+one-liner card does not need the full
+  // width and a column of six turns the page into infinite scroll. Below 360px two columns are
+  // cramped.
+  @container pb-canvas (min-width: 360px) and (max-width: 767px) {
+    .pb-features-section,
+    .pb-steps-section,
+    .pb-statistics-section {
+      .row > [class*="pb-col-12"],
+      .pb-row > [class*="pb-col-12"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+    }
+  }
+  // vertical-padding select → real spacing.
+  .pb-section-pad--none {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .pb-section-pad--sm {
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .pb-section-pad--lg {
+    padding-top: clamp(4.5rem, 9vw, 7rem);
+    padding-bottom: clamp(4.5rem, 9vw, 7rem);
+  }
+  .pb-section-pad--xl {
+    padding-top: clamp(6rem, 12vw, 9.5rem);
+    padding-bottom: clamp(6rem, 12vw, 9.5rem);
+  }
+
+  // Narrow container: smaller rhythm, since full padding adds up to a screen of gaps on a phone.
+  // An explicit container query, not `cqw` units: those resolved against the wrong container and
+  // pinned the clamp to its upper bound even on a phone.
+  @container pb-canvas (max-width: 767px) {
+    .pb-section {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .pb-section-pad--lg {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    .pb-section-pad--xl {
+      padding-top: 3.5rem;
+      padding-bottom: 3.5rem;
+    }
+  }
+
+  // Shadow select.
+  .pb-section-shadow--sm {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .pb-section-shadow--md {
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  }
+  .pb-section-shadow--lg {
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+  }
+
+  // Content-align select (horizontal alignment of the section's inner content).
+  .pb-section-align--center {
+    text-align: center;
+  }
+  .pb-section-align--end {
+    text-align: end;
+  }
+
+  // Vertical-align select (for full-height / min-height sections).
+  .pb-section--full-height {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .pb-section-valign--center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pb-section-valign--end {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  // Responsive hide-on toggles.
+  @media (max-width: 575.98px) {
+    .pb-section-hide--mobile {
+      display: none !important;
+    }
+  }
+  @media (min-width: 576px) and (max-width: 991.98px) {
+    .pb-section-hide--tablet {
+      display: none !important;
+    }
+  }
+  @media (min-width: 992px) {
+    .pb-section-hide--desktop {
+      display: none !important;
+    }
+  }
+}
+
+// --- Section header typography (structural, option-agnostic) ----------------
+// The `main.title`/`main.subtitle` section options render into these wrappers
+// (Faq/Price/etc). Give them a real hierarchy instead of raw browser defaults.
+.pb-section-header {
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+
+  &.pb-text-center {
+    text-align: center;
+  }
+}
+.pb-section-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.pb-section-subtitle {
+  margin: 0.85rem auto 0;
+  max-width: 42rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--pb-color-fg-muted, #64748b);
+
+  .pb-text-center &,
+  .pb-section-header.pb-text-center & {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

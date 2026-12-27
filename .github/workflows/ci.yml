@@ -1,0 +1,28 @@
+# On every push and pull request: lint, the type check, the unit suite, the library build, the
+# declarations, and the tarball check - all of it is `npm run verify`, the same command a local run uses.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Verify (lint, types, tests, build, tarball)
+        run: npm run verify
+
+      - name: 'Consumer smoke (the tarball in a fresh Vite + Vue 3 app: renderer only, then the editor)'
+        run: npm run smoke:consumer

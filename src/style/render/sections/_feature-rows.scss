@@ -1,0 +1,16 @@
+// FeatureRows section — vertical gap between the alternating media/text rows
+// (driven by --pb-feature-rows-gap set inline from the section's `gap` option).
+.pb-feature-rows > * + * {
+  margin-top: var(--pb-feature-rows-gap, 64px);
+}
+
+// Narrow container — smaller gap.
+//
+// On a wide screen a row reads as an image/text pair, and 64px separates the pairs. On a phone
+// the pair splits into two stacked blocks, so the same gap would separate halves and grow the page
+// with no reading gain.
+@container pb-canvas (max-width: 767px) {
+  .pb-feature-rows > * + * {
+    margin-top: var(--pb-feature-rows-gap-narrow, 32px);
+  }
+}

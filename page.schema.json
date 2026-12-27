@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vue-block-builder page",
+  "description": "A saved page: the array of its top-level nodes. Unknown identifiers are kept as placeholders by the builder, so the schema does not enumerate identifiers.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/node"
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "description": "A section, a block or an element.",
+      "required": [
+        "identifier"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The registered type of the node."
+        },
+        "id": {
+          "type": "string",
+          "description": "Stable id; generated on import when missing."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Position among the siblings, 1-based."
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Schema version of this node. Absent = 1; written only when a migration of its type exists."
+        },
+        "props": {
+          "type": "object",
+          "description": "Structural properties (role, ...)."
+        },
+        "data": {
+          "$ref": "#/$defs/nodeData"
+        },
+        "meta": {
+          "type": "object",
+          "description": "Editor-only annotations.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The label of the node in the layers panel."
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "description": "The children."
+        }
+      },
+      "additionalProperties": true
+    },
+    "nodeData": {
+      "type": "object",
+      "description": "The data buckets of a node; the content of main depends on the block.",
+      "properties": {
+        "main": {
+          "type": "object",
+          "description": "The block's own fields."
+        },
+        "additional": {
+          "type": "object",
+          "description": "Style, paddings, margins, border, animation, per-device overrides."
+        },
+        "custom": {
+          "type": "object",
+          "description": "Free-form style (CSS) and class."
+        },
+        "responsive": {
+          "type": "object",
+          "description": "Per-device overrides at node level."
+        }
+      },
+      "additionalProperties": true
+    },
+    "localizedText": {
+      "description": "One string or one string per language.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "description": "Page settings, stored next to the schema.",
+      "properties": {
+        "main": {
+          "type": "object",
+          "description": "Title, languages and the fields the host adds."
+        },
+        "custom": {
+          "type": "object",
+          "description": "Page size, style (CSS), class."
+        },
+        "seo": {
+          "$ref": "#/$defs/seo"
+        },
+        "brand": {
+          "$ref": "#/$defs/brand"
+        }
+      },
+      "additionalProperties": true
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "og-image": {
+          "type": "string"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "robots": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "heading": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "radius": {
+          "type": "string"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "activeProfileId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "savePayload": {
+      "type": "object",
+      "description": "What the editor hands the host on save.",
+      "required": [
+        "schema",
+        "settings"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#"
+        },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        },
+        "seo": {
+          "$ref": "#/$defs/seo"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

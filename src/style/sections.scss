@@ -1,0 +1,319 @@
+// Foundation styling only.
+// Section appearance (color, padding, gradient, etc.) is driven by user-
+// selectable params in BaseSection.getSectionCommonOptions:
+//   - variant         — theme preset (mapped to .pb-section-variant--*)
+//   - vertical-padding — size preset (.pb-section-pad--*)
+//   - content-align   — text alignment (.pb-section-align--*)
+//   - shadow          — box-shadow preset (.pb-section-shadow--*)
+//   - bg-color/text-color/paddings/margins/border — Additional tab (BaseElement.readStyles)
+//   - custom CSS     — Custom tab
+//
+// Anything else hardcoded here is structural only (header layout, card box).
+
+// --- Base padding ---------------------------------------------------
+
+.pb-section {
+  position: relative;
+  padding-block: 4rem;
+
+  @media (max-width: 768px) {
+    padding-block: 2.5rem;
+  }
+
+  // Children sit above the overlay layer
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// --- Background overlay (frosted glass / color tint) ----------------
+// Activated via [data-overlay] attribute set by BaseSection.readAttrs().
+// Color/opacity/blur values come from CSS vars set in readStyles().
+
+.pb-section[data-overlay]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pb-overlay-color, transparent);
+  opacity: var(--pb-overlay-opacity, 0.5);
+  backdrop-filter: blur(var(--pb-overlay-blur, 0));
+  -webkit-backdrop-filter: blur(var(--pb-overlay-blur, 0));
+  pointer-events: none;
+  z-index: 0;
+}
+
+// --- Vertical content alignment (only meaningful with min-height) ---
+
+.pb-section-valign--center,
+.pb-section-valign--end {
+  display: flex;
+  flex-direction: column;
+}
+.pb-section-valign--center {
+  justify-content: center;
+}
+.pb-section-valign--end {
+  justify-content: flex-end;
+}
+
+// --- Full viewport height -------------------------------------------
+
+.pb-section--full-height {
+  min-height: 100vh;
+}
+
+// --- Responsive visibility ------------------------------------------
+// Production (no editor frame): real viewport via media queries.
+
+@media (max-width: 575.98px) {
+  .pb-section-hide--mobile {
+    display: none !important;
+  }
+}
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .pb-section-hide--tablet {
+    display: none !important;
+  }
+}
+@media (min-width: 992px) {
+  .pb-section-hide--desktop {
+    display: none !important;
+  }
+}
+
+// Editor (.pb-frame[data-device]): override media rules so the simulated
+// device toggle drives visibility — actual viewport stays desktop while
+// the canvas is sized to mobile/tablet, so media queries would mislead.
+
+.pb-frame .pb-section-hide--mobile,
+.pb-frame .pb-section-hide--tablet,
+.pb-frame .pb-section-hide--desktop {
+  display: revert !important;
+}
+.pb-frame[data-device="mobile"] .pb-section-hide--mobile {
+  display: none !important;
+}
+.pb-frame[data-device="tablet"] .pb-section-hide--tablet {
+  display: none !important;
+}
+.pb-frame[data-device="desktop"] .pb-section-hide--desktop {
+  display: none !important;
+}
+
+// --- Section header (title/subtitle wrapper) ------------------------
+
+.pb-section-header {
+  margin-bottom: 2.5rem;
+}
+
+.pb-section-title {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: inherit;
+}
+
+.pb-section-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  opacity: 0.85;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+// --- Vertical padding presets --------------------------------------
+
+.pb-section-pad--none {
+  padding-block: 0;
+}
+.pb-section-pad--sm {
+  padding-block: 1.5rem;
+}
+.pb-section-pad--lg {
+  padding-block: 6rem;
+}
+.pb-section-pad--xl {
+  padding-block: 8rem;
+}
+
+// --- Content alignment --------------------------------------------
+
+.pb-section-align--start {
+  text-align: start;
+}
+.pb-section-align--center {
+  text-align: center;
+}
+.pb-section-align--end {
+  text-align: end;
+}
+
+// --- Box shadow presets -------------------------------------------
+
+.pb-section-shadow--sm {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.pb-section-shadow--md {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.pb-section-shadow--lg {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+// --- Structural card boxes (visual blocks, not section themes) -----
+
+.pb-team-member {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .pb-team-photo,
+  .pb-team-photo-placeholder {
+    margin-inline: auto;
+  }
+
+  .pb-team-photo-placeholder {
+    background: linear-gradient(135deg, #93c5fd, #c084fc) !important;
+  }
+
+  h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+  .pb-team-bio {
+    color: #4b5563;
+  }
+  .pb-team-social .btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}
+
+.pb-stat-card {
+  border-radius: 10px;
+  padding: 1.75rem 1rem;
+  text-align: center;
+
+  &.pb-stat-card--filled {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+  }
+  &.pb-stat-card--outline {
+    background: transparent;
+    border: 1px solid currentColor;
+  }
+  &.pb-stat-card--plain {
+    background: transparent;
+    border: none;
+    padding-inline: 0;
+  }
+
+  .pb-stat-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .pb-stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 0.25rem;
+  }
+  .pb-stat-label {
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+}
+
+.pb-icon-card {
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .pb-icon-card__icon {
+    width: 56px;
+    height: 56px;
+    margin-inline: auto;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: rgba(13, 110, 253, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+  }
+}
+
+.pb-blog-post {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .pb-blog-post__category {
+    letter-spacing: 0.04em;
+  }
+}
+
+.pb-logo-img {
+  transition:
+    opacity 0.18s ease,
+    filter 0.18s ease;
+  &:hover {
+    opacity: 1 !important;
+    filter: grayscale(0%) !important;
+  }
+}
+
+.pb-announcement-bar {
+  padding-block: 0.5rem;
+  font-weight: 500;
+}
+
+.pb-contact-info li {
+  align-items: flex-start;
+  span:first-child {
+    font-size: 1.1rem;
+  }
+}
+
+// --- Container width modifiers (size: narrow / wide) --------------
+
+.pb-section[data-size="narrow"] .container,
+.pb-section[data-size="narrow"] > .container {
+  max-width: 720px;
+}
+.pb-section[data-size="wide"] .container,
+.pb-section[data-size="wide"] > .container {
+  max-width: 1320px;
+}

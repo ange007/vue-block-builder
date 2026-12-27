@@ -1,0 +1,1636 @@
+{
+  "page-builder": {
+    "title": "Конструктор Сторінок",
+    "dialogs": {
+      "before-remove": {
+        "title": "Підтвердження видалення",
+        "message": "Ви впевнені, що хочете видалити цей елемент?",
+        "confirm": "Так"
+      }
+    },
+    "options-modal": {
+      "title": "Налаштування",
+      "buttons": {
+        "save": "Зберегти",
+        "cancel": "Скасувати"
+      },
+      "main": {
+        "title": "Головне",
+        "inputs": {
+          "title": "Заголовок",
+          "slug": "Слаг",
+          "status": "Статус",
+          "lang": "Мова",
+          "show-in-menu": "Показувати в меню",
+          "page-size": "Розмір сторінки",
+          "show_in_menu": "Показувати в меню",
+          "rtl": "RTL напрямок (справа-наліво)"
+        }
+      },
+      "custom": {
+        "title": "Додатково",
+        "inputs": {
+          "style": "Стиль",
+          "classes": "Класи"
+        }
+      },
+      "seo": {
+        "title": "SEO",
+        "inputs": {
+          "title": "Заголовок"
+        }
+      }
+    },
+    "toolbar": {
+      "options": "Налаштування",
+      "layers": "Шари",
+      "save": "Зберегти",
+      "reset": "Скинути",
+      "undo": "Відмінити",
+      "redo": "Повторити",
+      "history": "Історія",
+      "preview": "Перегляд",
+      "fullscreen": "На весь екран",
+      "rtl": "Перемкнути RTL",
+      "theme-toggle": "Перемкнути профіль",
+      "theme-switcher": "Вибір профілю",
+      "more": "Більше інструментів"
+    },
+    "history": {
+      "panel-title": "Історія сторінки",
+      "empty": "Історія порожня",
+      "current": "Поточний",
+      "recovery-prompt": "Незбережені зміни від {ago}. Відновити?",
+      "recovery-restore": "Відновити",
+      "recovery-discard": "Відкинути",
+      "recovery-modal-history-title": "Відновити збережену сесію?",
+      "recovery-modal-history-body": "Знайдено {n} збережен. стан/ів, останній: {ago}.",
+      "recovery-modal-history-ok": "Відновити з історії",
+      "recovery-modal-history-cancel": "Завантажити з бази",
+      "recovery-modal-draft-title": "Знайдено незбережені зміни",
+      "recovery-modal-draft-body": "Незбережені зміни від {ago}.",
+      "recovery-modal-draft-ok": "Відновити",
+      "recovery-modal-draft-cancel": "Відхилити",
+      "time-just-now": "щойно",
+      "time-minutes-ago": "{m}хв тому",
+      "load-from-history-prompt": "Знайдено {n} збережен. стан/ів, останній: {ago}.\n\nОК = відновити з історії\nСкасувати = завантажити з бази (очистить історію)"
+    },
+    "device": {
+      "label": "Перегляд по пристроях",
+      "desktop": "Десктоп",
+      "tablet": "Планшет",
+      "mobile": "Мобільний"
+    },
+    "responsive": {
+      "hidden": "Приховано на цьому пристрої",
+      "inherit": "Успадкувати",
+      "override-tooltip": "Це поле має перевизначення на менших точках зупину"
+    },
+    "sections": {
+      "actions": {
+        "add": "Додати секцію",
+        "add-empty": "Додати порожню секцію"
+      },
+      "hero": {
+        "title": "Hero",
+        "description": "Головна секція лендінгу",
+        "variants": {
+          "split-dark": {
+            "label": "Розділений · Темний",
+            "description": "Бейдж, заголовок і кнопки CTA поруч із медіа-колонкою на глибокому градієнті."
+          },
+          "centered-dark": {
+            "label": "По центру · Темний",
+            "description": "Фокусоване, центроване повідомлення на глибокому градієнті — без медіа, максимум суті."
+          },
+          "minimal-light": {
+            "label": "Мінімальний · Світлий",
+            "description": "Тихий редакційний відкривач — текст ліворуч на чистому фоні."
+          }
+        },
+        "fields": {
+          "variant": {
+            "title": "Варіант",
+            "items": {
+              "split-media": "Розділений з медіа",
+              "centered": "По центру",
+              "with-form": "З формою",
+              "dark": "Темний"
+            }
+          },
+          "image-position": {
+            "title": "Положення зображення",
+            "items": {
+              "left": "Ліворуч",
+              "right": "Праворуч"
+            }
+          },
+          "content-max-width": "Максимальна ширина вмісту (px)",
+          "form-submit-label": "Текст кнопки форми",
+          "form-success-message": "Повідомлення після надсилання",
+          "form-error-message": "Повідомлення, якщо надіслати не вдалося"
+        },
+        "form": {
+          "title": "Контактна форма",
+          "required": "Це поле обов’язкове.",
+          "invalid-email": "Вкажіть коректну адресу електронної пошти.",
+          "sending": "Надсилаємо…",
+          "success": "Дякуємо! Ми зв’яжемося з вами.",
+          "error": "Не вдалося надіслати повідомлення. Спробуйте ще раз.",
+          "not-connected": "Перегляд: форму не підключено до бекенду (передайте on-form-submit у рендерер).",
+          "name": "Ім’я",
+          "email": "Email",
+          "company": "Компанія"
+        }
+      },
+      "cta": {
+        "title": "CTA Секція",
+        "description": "Заклик до дії",
+        "variants": {
+          "gradient-banner": {
+            "label": "Градієнтний банер",
+            "description": "Стрічка на всю ширину на глибокому градієнті зі світлим текстом і сильним CTA."
+          },
+          "split-image": {
+            "label": "Розділений із зображенням",
+            "description": "Текст і CTA поруч із медіа-колонкою — м'якше, ніж суцільна стрічка."
+          }
+        },
+        "fields": {
+          "variant": {
+            "title": "Варіант",
+            "items": {
+              "band": "Стрічка (на всю ширину)",
+              "boxed": "Обмежена",
+              "split-image": "Розділений із зображенням"
+            }
+          }
+        }
+      },
+      "features": {
+        "variants": {
+          "three-bordered": {
+            "label": "Три картки · З рамкою",
+            "description": "Заголовок і три картки з рамкою, ефектом підняття при наведенні та почерговою появою."
+          },
+          "six-elevated": {
+            "label": "Шість карток · Піднятих",
+            "description": "Щільна сітка 2×3 з піднятих карток на м'якому фоні."
+          }
+        },
+        "fields": {
+          "children-label": "Можливості",
+          "card-style": {
+            "title": "Стиль картки",
+            "items": {
+              "none": "Немає (звичайна)",
+              "bordered": "Обрамлена",
+              "elevated": "Піднята"
+            }
+          }
+        }
+      },
+      "cards": {
+        "title": "Сітка карток",
+        "description": "Сітка карток",
+        "fields": {
+          "cards": "Картки",
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок"
+        }
+      },
+      "vertical-cards": {
+        "title": "Вертикальні картки",
+        "description": "Список карток",
+        "fields": {
+          "cards": "Картки",
+          "title": "Заголовок",
+          "divider": "Розділювач між елементами"
+        }
+      },
+      "about": {
+        "title": "Про нас",
+        "description": "Чергування фото та тексту",
+        "fields": {
+          "image-position-alternate": "Чергувати позицію зображення",
+          "items": "Елементи",
+          "items-image": "URL зображення",
+          "items-title": "Заголовок",
+          "items-content": "Вміст",
+          "items-add-button": "Додати елемент"
+        }
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Акордеон FAQ",
+        "fields": {
+          "title": "Заголовок",
+          "accordion-mode": {
+            "title": "Режим акордеона",
+            "items": {
+              "single": "Один відкритий",
+              "multi": "Кілька відкритих"
+            }
+          },
+          "variant": {
+            "title": "Варіант",
+            "items": {
+              "boxed": "Обмежена",
+              "flush": "Без рамки"
+            }
+          },
+          "questions": "Питання",
+          "json-ld": "Структуровані дані (FAQPage JSON-LD для пошукових систем)"
+        }
+      },
+      "price": {
+        "title": "Тарифи",
+        "description": "Тарифні плани",
+        "fields": {
+          "children-label": "Плани",
+          "children-flag-popular": "Популярний",
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок",
+          "highlight-popular": "Виділяти популярний план",
+          "billing-toggle": "Перемикач Місяць/Рік"
+        }
+      },
+      "statistics": {
+        "title": "Статистика",
+        "description": "Ключові показники",
+        "fields": {
+          "card-variant": {
+            "title": "Варіант картки",
+            "items": {
+              "filled": "Заповнена",
+              "outline": "Контурна",
+              "plain": "Проста"
+            }
+          },
+          "count-up": "Анімація підрахунку при прокрутці",
+          "stats": {
+            "title": "Показники",
+            "value": "Значення",
+            "label": "Підпис",
+            "icon": "Іконка",
+            "color": "Колір",
+            "add-button": "Додати показник"
+          }
+        }
+      },
+      "slider": {
+        "title": "Слайдер",
+        "description": "Слайдер зображень",
+        "fields": {
+          "slides": "Слайди",
+          "arrows": "Показувати стрілки",
+          "dots": "Показувати крапки",
+          "autoplay": "Автоматичне відтворення",
+          "loop": "Циклічне відтворення",
+          "slides-per-view": "Слайдів на екрані"
+        },
+        "prev": "Попередній слайд",
+        "next": "Наступний слайд",
+        "slide": "Слайд"
+      },
+      "testimonial": {
+        "title": "Відгуки",
+        "description": "Сітка відгуків клієнтів",
+        "fields": {
+          "testimonials": "Відгуки",
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок",
+          "layout": {
+            "title": "Макет",
+            "items": {
+              "grid": "Сітка",
+              "slider": "Слайдер"
+            }
+          }
+        }
+      },
+      "team": {
+        "title": "Команда",
+        "description": "Сітка членів команди",
+        "fields": {
+          "team-members": "Учасники команди",
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок"
+        }
+      },
+      "newsletter": {
+        "title": "Розсилка",
+        "description": "Форма підписки на email",
+        "fields": {
+          "placeholder": "Плейсхолдер поля",
+          "success-text": "Повідомлення про успіх",
+          "action": "URL форми (action)"
+        },
+        "email-label": "Електронна пошта"
+      },
+      "contacts": {
+        "title": "Контакти",
+        "description": "Адреса, телефон, email, карта",
+        "fields": {
+          "address": "Адреса",
+          "phone": "Телефон",
+          "email": "Email",
+          "map-url": "URL для вбудови Google Maps",
+          "social": "Соціальні мережі",
+          "social-platform": {
+            "title": "Платформа",
+            "items": {
+              "facebook": "Facebook",
+              "instagram": "Instagram",
+              "twitter": "Twitter/X",
+              "linkedin": "LinkedIn",
+              "youtube": "YouTube",
+              "tiktok": "TikTok",
+              "telegram": "Telegram",
+              "other": "Інше"
+            }
+          },
+          "social-url": "URL",
+          "social-add-button": "Додати соцмережу",
+          "json-ld": "Структуровані дані (Organization / LocalBusiness JSON-LD для пошукових систем)",
+          "json-ld-type": {
+            "title": "Тип структурованих даних",
+            "items": {
+              "organization": "Організація",
+              "localbusiness": "Локальний бізнес"
+            }
+          },
+          "json-ld-name": "Назва організації (обов'язкова для структурованих даних)",
+          "json-ld-url": "URL сайту (структуровані дані)"
+        }
+      },
+      "logo-cloud": {
+        "title": "Логотипи",
+        "description": "Сітка логотипів партнерів",
+        "fields": {
+          "grayscale-hover": "Чорно-біле → кольорове при наведенні",
+          "logos": "Логотипи",
+          "logos-image": "URL зображення",
+          "logos-alt": "Alt-текст",
+          "logos-link": "URL посилання (необов'язково)",
+          "logos-add-button": "Додати логотип"
+        }
+      },
+      "footer": {
+        "title": "Футер",
+        "description": "Підвал сторінки з колонками та копірайтом",
+        "fields": {
+          "children-label": "Колонки",
+          "brand": "Назва бренду / текст логотипу",
+          "brand-logo": "URL логотипу бренду",
+          "copyright": "Текст копірайту",
+          "social": "Соціальні мережі",
+          "social-platform": {
+            "title": "Платформа",
+            "items": {
+              "facebook": "Facebook",
+              "instagram": "Instagram",
+              "twitter": "Twitter/X",
+              "linkedin": "LinkedIn",
+              "youtube": "YouTube",
+              "telegram": "Telegram",
+              "other": "Інше"
+            }
+          },
+          "social-url": "URL",
+          "social-add-button": "Додати соцмережу"
+        }
+      },
+      "announcement-bar": {
+        "fields": {
+          "bg-variant": {
+            "title": "Фон",
+            "items": {
+              "custom": "Власний…"
+            }
+          },
+          "bg-color": "Колір фону",
+          "text-color": "Колір тексту",
+          "dismissible": "Показувати кнопку закриття",
+          "storage-key": "Ключ сховища (для збереження стану закриття)"
+        }
+      },
+      "blog-list": {
+        "fields": {
+          "posts": "Дописи"
+        }
+      },
+      "feature-rows": {
+        "fields": {
+          "rows": "Рядки"
+        }
+      },
+      "form": {
+        "fields": {
+          "fields": "Поля",
+          "fields-type": {
+            "title": "Тип поля",
+            "items": {
+              "text": "Текст",
+              "email": "Email",
+              "tel": "Телефон",
+              "url": "URL",
+              "number": "Число",
+              "date": "Дата",
+              "select": "Список",
+              "checkbox": "Прапорець",
+              "textarea": "Багаторядковий текст",
+              "file": "Завантаження файлу",
+              "image": "Завантаження зображення",
+              "hidden": "Приховане (трекінг)",
+              "iframe": "Вбудований iframe (лише перегляд)"
+            }
+          },
+          "fields-label": "Підпис",
+          "fields-placeholder": "Плейсхолдер",
+          "fields-required": "Обов'язкове",
+          "fields-options": "Варіанти (через кому, для типу «Список»)",
+          "fields-accept": "Типи файлів (напр. image/*)",
+          "fields-src": "URL джерела (iframe)",
+          "fields-step": "Крок (для багатокрокової форми)",
+          "fields-show-if-key": "Показувати якщо — ключ поля",
+          "fields-show-if-equals": "Показувати якщо — дорівнює",
+          "fields-add-button": "+ Додати поле",
+          "submit-label": "Текст кнопки відправки",
+          "action-type": {
+            "title": "Дія",
+            "items": {
+              "none": "Немає (лише JS)",
+              "webhook": "Webhook POST",
+              "email": "Email (mailto)"
+            }
+          },
+          "action-url": "URL вебхука / Email адреса",
+          "success-message": "Повідомлення про успіх",
+          "multi-step": "Багатокрокова форма (групування за полем «крок»)"
+        }
+      },
+      "gallery": {
+        "fields": {
+          "layout": {
+            "title": "Макет",
+            "items": {
+              "grid": "Сітка",
+              "masonry": "Мозаїка"
+            }
+          },
+          "images": "Зображення",
+          "images-src": "URL зображення",
+          "images-alt": "Alt-текст",
+          "images-caption": "Підпис (необов'язково)",
+          "images-add-button": "Додати зображення"
+        }
+      },
+      "pricing-table": {
+        "fields": {
+          "plan-name": "Назва плану",
+          "plan-price": "Ціна",
+          "plan-period": "Період оплати",
+          "plan-period-placeholder": "/міс, /рік, одноразово…",
+          "plan-popular": "Виділити як популярний",
+          "plan-cta-text": "Текст кнопки",
+          "plan-cta-url": "URL кнопки",
+          "title": "Заголовок",
+          "billing-toggle": "Показати перемикач Місяць/Рік",
+          "plan1-label": "План 1",
+          "plan2-label": "План 2",
+          "plan3-label": "План 3",
+          "features": "Рядки характеристик",
+          "features-label": "Характеристика",
+          "features-value-1": "Значення для плану 1",
+          "features-value-2": "Значення для плану 2",
+          "features-value-3": "Значення для плану 3",
+          "features-add-button": "Додати рядок",
+          "features-value-placeholder": "так / ні / 5 / ∞"
+        }
+      },
+      "section": {
+        "fields": {
+          "vertical-align": {
+            "items": {
+              "stretch": "Розтягнути"
+            }
+          }
+        }
+      },
+      "steps": {
+        "fields": {
+          "steps": "Кроки",
+          "layout": {
+            "title": "Макет",
+            "items": {
+              "horizontal": "Горизонтально",
+              "vertical": "Вертикально"
+            }
+          },
+          "connector": "Лінія-з'єднувач",
+          "numbered": "Показувати номери кроків"
+        }
+      },
+      "timeline": {
+        "fields": {
+          "events": "Події"
+        }
+      },
+      "search": {
+        "title": "Пошук",
+        "description": "Форма пошуку",
+        "required": "Це поле обов’язкове.",
+        "submit": "Шукати",
+        "loading": "Завантаження підказок",
+        "results": "Доступно підказок: {count}",
+        "no-results": "Нічого не знайдено",
+        "fields": {
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок",
+          "variant": {
+            "title": "Варіант",
+            "items": {
+              "card": "Картка поверх фону",
+              "stacked": "У стовпчик, без картки"
+            }
+          },
+          "fields": "Поля",
+          "add-field": "Додати поле",
+          "field-key": "Ключ",
+          "field-key-help": "Ім’я для шаблонів адреси, наприклад service для {service}. Ім’я locale зайняте: {locale} - це завжди мова сторінки.",
+          "field-label": "Підпис",
+          "field-placeholder": "Підказка у полі",
+          "field-type": "Тип",
+          "field-type-help": "text, select, autocomplete або назва плагіна поля, зареєстрованого сайтом.",
+          "field-required": "Обов’язкове",
+          "field-required-message": "Повідомлення, якщо порожнє",
+          "field-options": "Варіанти",
+          "field-options-help": "По одному в рядку: значення|підпис (або лише значення). Для select і autocomplete.",
+          "field-options-url": "Адреса варіантів",
+          "field-options-url-help": "Необов’язково. Введений текст додається як ?q=... (або вкажіть {q} в адресі). Лише на клієнті.",
+          "field-query-param": "Параметр запиту",
+          "field-result-path": "Шлях до рядків у відповіді",
+          "field-value-key": "Поле рядка для значення",
+          "field-label-key": "Поле рядка для підпису",
+          "field-min-chars": "Символів до запиту",
+          "submit-label": "Текст кнопки",
+          "submit-url": "Шаблон адреси результату",
+          "submit-url-help": "Ключі полів як підстановки, наприклад /{locale}/{service}/{settlement}; {locale} - мова сторінки. Значення кодуються для адреси.",
+          "submit-fallbacks": "Запасні шаблони адреси",
+          "submit-fallbacks-help": "По одному в рядку, за порядком. Береться, коли в основному шаблоні є порожнє поле, наприклад /{locale}/{service}.",
+          "trust-text": "Рядок під кнопкою"
+        }
+      },
+      "link-list": {
+        "title": "Список посилань",
+        "description": "Сітка посилань із заголовком",
+        "empty": "Додайте посилання в налаштуваннях або підключіть джерело даних. Список без посилань відвідувачі не бачать.",
+        "fields": {
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок",
+          "columns": "Колонки (від 768px)",
+          "items": {
+            "title": "Посилання",
+            "label": "Текст",
+            "url": "Адреса",
+            "url-help": "Шлях, повна адреса, mailto: або tel:. Усе інше не стає посиланням.",
+            "badge": "Позначка",
+            "badge-help": "Кількість або підказка після тексту, напр. 124 фірми.",
+            "icon": "Іконка",
+            "add-button": "Додати посилання"
+          },
+          "show-all-label": "Текст «Показати всі»",
+          "show-all-url": "Адреса «Показати всі»",
+          "show-all-url-help": "Порожньо: посилання «Показати всі» немає."
+        }
+      },
+      "comparison": {
+        "title": "Порівняння",
+        "description": "Варіанти, порівняні за критеріями",
+        "empty": "Додайте принаймні одну колонку й один рядок у налаштуваннях. Порівняння без чого порівнювати відвідувачі не бачать.",
+        "fields": {
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок",
+          "columns": {
+            "title": "Колонки",
+            "name": "Назва",
+            "highlight": "Рекомендований бік",
+            "note": "Примітка",
+            "add-button": "Додати колонку"
+          },
+          "rows": {
+            "title": "Рядки",
+            "criterion": "Критерій",
+            "values": "Значення",
+            "values-help": "Один рядок на колонку, у порядку колонок: check, cross, dash або короткий текст.",
+            "add-button": "Додати рядок"
+          },
+          "criteria-header": "Заголовок колонки критеріїв",
+          "highlight-label": "Текст позначки «рекомендовано»",
+          "yes-label": "Озвучений текст галочки",
+          "mark-label-help": "Що читає екранний диктор замість знака. Порожньо: Так / Ні / Не вказано мовою сторінки.",
+          "no-label": "Озвучений текст хрестика",
+          "none-label": "Озвучений текст риски"
+        }
+      },
+      "table": {
+        "title": "Таблиця",
+        "description": "Таблиця з даними",
+        "empty": "Додайте колонки й рядки в налаштуваннях або підключіть джерело даних. Таблицю без рядків відвідувачі не бачать.",
+        "fields": {
+          "title": "Заголовок",
+          "subtitle": "Підзаголовок",
+          "caption": "Підпис таблиці",
+          "caption-help": "Показується над таблицею. Порожньо: таблицю для допоміжних технологій називає заголовок.",
+          "columns": {
+            "title": "Колонки",
+            "key": "Ключ",
+            "key-help": "Поле рядка, яке показує колонка; це й назва в мапінгу джерела даних.",
+            "header": "Заголовок",
+            "format": {
+              "title": "Формат",
+              "items": {
+                "text": "Текст",
+                "number": "Число",
+                "currency": "Гроші",
+                "link": "Посилання"
+              }
+            },
+            "align": {
+              "title": "Вирівнювання",
+              "items": {
+                "left": "Ліворуч",
+                "center": "По центру",
+                "right": "Праворуч"
+              }
+            },
+            "currency": "Код валюти",
+            "currency-help": "Код ISO, напр. EUR або UAH. Для формату «Гроші».",
+            "decimals": "Знаків після коми",
+            "decimals-help": "Порожньо: для цілих сум без копійок, для решти до розміру самої валюти.",
+            "link-text": "Текст посилання",
+            "add-button": "Додати колонку"
+          },
+          "rows": "Рядки",
+          "rows-help": "Кожен рядок таблиці — окремий рядок тексту, клітинки розділені | у порядку колонок. Клітинка-посилання — це адреса.",
+          "row-header": "Перша колонка — заголовок рядка",
+          "striped": "Зебра",
+          "sticky-header": "Закріплений заголовок"
+        }
+      }
+    },
+    "section": {
+      "column": "Колонка",
+      "columns": "Колонки",
+      "add-column": "Додати колонку",
+      "size": "Розмір",
+      "min-height": "Мінімальна висота"
+    },
+    "price-card": {
+      "group": {
+        "content": "Контент",
+        "pricing": "Ціна",
+        "status": "Статус",
+        "benefits": "Переваги"
+      }
+    },
+    "section-card": {
+      "header": "Заголовок",
+      "content": "Вміст",
+      "with-bg": "З фоном"
+    },
+    "blocks": {
+      "faq-item": {
+        "title": "FAQ Елемент",
+        "fields": {
+          "question": "Питання",
+          "answer": "Відповідь"
+        }
+      },
+      "price-card": {
+        "title": "Тарифна картка",
+        "fields": {
+          "title": "Назва плану",
+          "subtitle": "Підзаголовок",
+          "price": "Ціна (щомісячно)",
+          "currency": "Валюта",
+          "period": "Період (щомісячно)",
+          "price-yearly": "Ціна (щорічно)",
+          "period-yearly": "Період (щорічно)",
+          "popular": "Популярний / Виділений",
+          "badge": "Бейдж",
+          "badge-placeholder": "Безкоштовно, Найпопулярніше, …",
+          "benefits": "Переваги",
+          "benefits-add-button": "Додати перевагу",
+          "button": "Кнопка",
+          "button-text": "Текст кнопки",
+          "button-url": "URL кнопки",
+          "button-variant": {
+            "title": "Варіант кнопки",
+            "items": {
+              "outline-primary": "Контурна"
+            }
+          }
+        }
+      },
+      "slide-item": {
+        "title": "Слайд",
+        "fields": {
+          "image": "URL зображення",
+          "title": "Заголовок",
+          "caption": "Підпис"
+        }
+      },
+      "testimonial-item": {
+        "title": "Відгук",
+        "fields": {
+          "quote": "Цитата",
+          "author": "Ім'я автора",
+          "role": "Посада автора / Компанія",
+          "avatar": "URL зображення аватара",
+          "rating": "Рейтинг (0–5)"
+        }
+      },
+      "team-member": {
+        "title": "Член команди",
+        "fields": {
+          "photo": "URL фото",
+          "name": "Ім'я",
+          "role": "Роль / Посада",
+          "bio": "Біографія",
+          "linkedin": "URL LinkedIn",
+          "twitter": "URL Twitter / X",
+          "github": "URL GitHub"
+        }
+      },
+      "footer-column": {
+        "title": "Колонка футера",
+        "fields": {
+          "title": "Заголовок колонки",
+          "links": "Посилання",
+          "links-label": "Назва",
+          "links-url": "URL",
+          "links-add-button": "Додати посилання"
+        }
+      },
+      "blog-post": {
+        "fields": {
+          "image": "URL зображення обкладинки",
+          "category": "Категорія",
+          "date": "Дата",
+          "title": "Заголовок",
+          "excerpt": "Уривок",
+          "url": "URL «Читати далі»",
+          "author": "Автор"
+        }
+      },
+      "card": {
+        "fields": {
+          "custom-option": "Власний…",
+          "image-position": {
+            "title": "Положення зображення",
+            "items": {
+              "top": "Зверху"
+            }
+          },
+          "shadow": {
+            "title": "Тінь",
+            "items": {
+              "sm": "Мала",
+              "md": "Середня",
+              "lg": "Велика"
+            }
+          },
+          "border-radius": "Радіус рамки (px)",
+          "hover-effect": {
+            "title": "Ефект наведення",
+            "items": {
+              "lift": "Підняття",
+              "scale": "Масштабування",
+              "glow": "Світіння"
+            }
+          },
+          "border-variant": "Колір рамки",
+          "bg-variant": "Колір фону",
+          "text-variant": "Колір тексту"
+        }
+      },
+      "feature-row": {
+        "fields": {
+          "media": "Зображення медіа",
+          "badge": "Бейдж (необов'язково)",
+          "title": "Заголовок",
+          "text": "Опис",
+          "bullets": "Пункти списку (необов'язково)",
+          "bullets-add-button": "Додати пункт",
+          "cta": "Заклик до дії",
+          "image-side": {
+            "title": "Бік зображення",
+            "items": {
+              "auto": "Автоматично чергувати",
+              "left": "Ліворуч",
+              "right": "Праворуч"
+            }
+          }
+        }
+      },
+      "icon-card": {
+        "fields": {
+          "icon": "Іконка",
+          "icon-variant": "Колір іконки",
+          "custom-option": "Власний…",
+          "title": "Заголовок",
+          "description": "Опис"
+        }
+      },
+      "step-item": {
+        "fields": {
+          "icon": "Іконка",
+          "icon-variant": "Колір іконки",
+          "custom-option": "Власний…",
+          "number": "Номер кроку (необов'язково)",
+          "number-placeholder": "Залиште порожнім для автонумерації (1, 2, 3…)",
+          "title": "Заголовок",
+          "text": "Опис"
+        }
+      },
+      "timeline-item": {
+        "fields": {
+          "date": "Дата / Період",
+          "title": "Заголовок",
+          "content": "Опис",
+          "icon": "Іконка (необов'язково)",
+          "variant": "Колір маркера",
+          "custom-option": "Власний…"
+        }
+      }
+    },
+    "inputs": {
+      "text": "Текст",
+      "position": "Позиція",
+      "image": "Зображення",
+      "size": "Розмір",
+      "header": {
+        "size": "Розмір заголовку"
+      }
+    },
+    "image-plugin": {
+      "upload": "Завантажити",
+      "uploading": "Завантаження…",
+      "upload-failed": "Помилка завантаження",
+      "browse": "Огляд",
+      "browse-failed": "Не вдалося завантажити список файлів",
+      "loading": "Завантаження…",
+      "empty": "Файлів ще немає.",
+      "search": "Пошук файлів…",
+      "up": "Вгору",
+      "prev": "Назад",
+      "next": "Далі",
+      "page-of": "Сторінка {0} з {1}",
+      "load-more": "Завантажити ще",
+      "expand": "Розгорнути",
+      "close": "Закрити"
+    },
+    "icon-picker": {
+      "search-placeholder": "Пошук іконок… (напр. 'shield', 'arrow')",
+      "no-match": "Немає іконок за запитом «{query}» — ви можете ввести точну назву іконки нижче.",
+      "custom-name": "Власна назва іконки…",
+      "custom-name-placeholder": "напр. custom-icon-name",
+      "groups": {
+        "popular": "Популярні",
+        "arrows-navigation": "Стрілки й навігація",
+        "communication": "Комунікація",
+        "business-finance": "Бізнес і фінанси",
+        "security-verification": "Безпека й верифікація",
+        "technology-devices": "Технології та пристрої",
+        "social-people": "Соціальні мережі й люди",
+        "media-files": "Медіа та файли",
+        "status-alerts": "Статуси й сповіщення",
+        "shapes-misc": "Форми та інше"
+      }
+    },
+    "options": {
+      "section": {
+        "preset": "Стиль пресету",
+        "presets": {
+          "gradient": "Градієнт",
+          "dark": "Темний",
+          "mesh": "Сітка",
+          "soft": "М'який"
+        },
+        "vertical-padding": "Вертикальні відступи",
+        "content-align": "Вирівнювання вмісту",
+        "vertical-align": "Вертикальне вирівнювання",
+        "shadow": "Тінь",
+        "full-height": "На всю висоту вікна (100vh)",
+        "anchor": "ID секції (якір)",
+        "anchor-placeholder": "about, contact, …",
+        "hide-on": "Приховати на",
+        "bg-image": "URL фонового зображення",
+        "bg-size": "Розмір фону",
+        "bg-position": "Позиція фону",
+        "bg-overlay-color": "Колір накладення",
+        "bg-overlay-opacity": "Прозорість накладення (%)",
+        "bg-overlay-blur": "Розмиття накладення (px)",
+        "data-source": {
+          "url": "URL джерела даних",
+          "url-placeholder": "https://api.example.com/...",
+          "path": "Шлях до даних (опційно)",
+          "path-placeholder": "data.items",
+          "path-help": "lodash-шлях для вилучення з відповіді (напр. data.items)",
+          "sample": "Очікувана форма відповіді",
+          "mapping": {
+            "title": "Відповідність полів (необов’язково)",
+            "help": "Зіставте поле рядка відповіді з полем елемента секції, наприклад q → question. Поля елемента: {fields}. Залиште порожнім, щоб використати рядки як є.",
+            "from": "Поле джерела",
+            "to": "Поле елемента",
+            "add": "Додати зіставлення"
+          },
+          "group-empty": "Коли рядків немає",
+          "empty-text": "Текст порожнього списку",
+          "empty-text-help": "Показується, коли джерело не повернуло рядків, для кожної мови. Порожньо = нічого не малюється.",
+          "empty-mode": "Коли рядків немає",
+          "empty-mode-list": "Сховати список, решту секції залишити",
+          "empty-mode-section": "Сховати всю секцію",
+          "error-text": "Текст помилки",
+          "error-text-help": "Показується, коли запит не вдався і в секції немає рядків. Порожньо = текст порожнього списку.",
+          "page-param": "Параметр сторінки (вмикає «Показати ще»)",
+          "page-param-help": "Параметр запиту з номером сторінки, наприклад page. Перший запит просить сторінку 1.",
+          "limit-param": "Параметр розміру сторінки",
+          "limit-param-help": "Параметр запиту з розміром сторінки, наприклад limit або per_page (потрібен розмір сторінки нижче).",
+          "page-size": "Рядків на сторінці",
+          "page-size-help": "Сторінка коротша за це число є останньою.",
+          "total-path": "Шлях до загальної кількості",
+          "total-path-help": "lodash-шлях до загальної кількості рядків у відповіді (напр. meta.total). Необов’язково.",
+          "load-more-text": "Текст кнопки «Показати ще»"
+        }
+      },
+      "additional": {
+        "style": {
+          "bg-color": "Колір фону",
+          "text-color": "Колір тексту",
+          "bg-gradient": "Градієнт фону"
+        },
+        "transform": {
+          "title": "Трансформ",
+          "rotate": "Поворот (град)",
+          "scale-x": "Масштаб X",
+          "scale-y": "Масштаб Y",
+          "skew-x": "Нахил X (град)",
+          "skew-y": "Нахил Y (град)",
+          "translate-x": "Зміщення X (px)",
+          "translate-y": "Зміщення Y (px)"
+        },
+        "animation": {
+          "title": "Анімація",
+          "type": "Тип",
+          "trigger": "Тригер",
+          "duration": "Тривалість (мс)",
+          "delay": "Затримка (мс)",
+          "stagger": "Черговість дочірніх елементів",
+          "stagger-help": "Секції-повторювачі (Features, Statistics, Steps, ...) з'являються по одному замість усіх одразу.",
+          "types": {
+            "none": "Немає",
+            "fade": "Плавна поява",
+            "fade-left": "Зліва (fade)",
+            "fade-right": "Справа (fade)",
+            "slide-up": "Вгору",
+            "slide-down": "Вниз",
+            "slide-left": "Зліва",
+            "slide-right": "Справа",
+            "zoom": "Збільшення",
+            "flip": "Перевертання"
+          },
+          "triggers": {
+            "load": "При завантаженні",
+            "scroll": "При прокрутці у видиму область"
+          }
+        },
+        "hover": {
+          "title": "Ефект наведення",
+          "preset": "Ефект наведення",
+          "presets": {
+            "none": "Немає",
+            "lift": "Підняття (зсув + тінь)",
+            "grow": "Збільшення (масштаб)",
+            "glow": "Світіння (тінь-кільце)"
+          }
+        },
+        "border": {
+          "title": "Рамка",
+          "style": "Стиль",
+          "color": "Колір",
+          "styles": {
+            "none": "Немає",
+            "hidden": "Прихована",
+            "dotted": "Крапки",
+            "dashed": "Пунктир",
+            "solid": "Суцільна",
+            "double": "Подвійна",
+            "groove": "Заглиблена",
+            "ridge": "Випукла",
+            "inset": "Втиснута",
+            "outset": "Виступна"
+          }
+        },
+        "position": {
+          "title": "Позиція",
+          "z-index": "Порядок нашарування (z-index)",
+          "pull-up": "Підняти над попередньою секцією (px)",
+          "sticky": "Прилипати зверху при скролі"
+        },
+        "font": {
+          "title": "Типографіка",
+          "size": "Розмір шрифту",
+          "line-height": "Висота рядка",
+          "letter-spacing": "Міжлітерний інтервал (px)",
+          "weight": "Насиченість шрифту",
+          "weight-default": "За замовчуванням",
+          "family": "Гарнітура шрифту",
+          "family-default": "За замовчуванням",
+          "family-heading": "Бренд-шрифт заголовків",
+          "family-body": "Бренд-шрифт тексту",
+          "family-sans": "Без засічок",
+          "family-serif": "Із засічками",
+          "family-mono": "Моноширинний"
+        },
+        "divider": {
+          "title": "Роздільники-форми",
+          "top-shape": "Форма зверху",
+          "bottom-shape": "Форма знизу",
+          "height": "Висота (px)",
+          "color": "Колір",
+          "flip": "Віддзеркалити",
+          "shapes": {
+            "none": "Немає",
+            "wave": "Хвиля",
+            "tilt": "Нахил",
+            "curve": "Дуга",
+            "triangle": "Трикутник"
+          }
+        }
+      },
+      "custom": {
+        "classes": "Класи",
+        "style-css": "Стилі (CSS)",
+        "javascript": "JavaScript (при монтуванні)",
+        "javascript-help": "Виконується при монтуванні елемента лише коли хост рендерить з `:allow-custom-js=\"true\"`. Доступні ідентифікатори: `el` (DOM-елемент), `data` (дані схеми елемента), `pb` (хост-помічники, якщо налаштовані)."
+      }
+    },
+    "items": {
+      "none": "Немає",
+      "size": {
+        "boxed": "Обмежена",
+        "full": "На всю ширину",
+        "narrow": "Вузька",
+        "wide": "Широка"
+      },
+      "padding": {
+        "none": "Немає",
+        "small": "Малі",
+        "medium-default": "Середні (типово)",
+        "large": "Великі",
+        "extra-large": "Дуже великі"
+      },
+      "align": {
+        "start": "Початок",
+        "center": "Центр",
+        "end": "Кінець"
+      },
+      "valign": {
+        "start": "Верх",
+        "center": "Середина",
+        "end": "Низ"
+      },
+      "shadow": {
+        "none": "Немає",
+        "subtle": "Легка",
+        "medium": "Середня",
+        "strong": "Сильна"
+      },
+      "bg-size": {
+        "cover": "Заповнити",
+        "contain": "Вписати",
+        "auto": "Авто"
+      },
+      "bg-position": {
+        "center": "Центр",
+        "top": "Верх",
+        "bottom": "Низ",
+        "left": "Ліворуч",
+        "right": "Праворуч"
+      }
+    },
+    "utils": {
+      "color-variants": {
+        "primary": "Основний",
+        "secondary": "Другорядний",
+        "success": "Успіх",
+        "info": "Інформація",
+        "warning": "Попередження",
+        "danger": "Небезпека",
+        "light": "Світлий",
+        "dark": "Темний"
+      },
+      "number-group": {
+        "top": "Зверху",
+        "bottom": "Знизу",
+        "left": "Ліворуч",
+        "right": "Праворуч",
+        "size": "Розмір",
+        "width": "Ширина",
+        "height": "Висота",
+        "radius-tl": "Радіус ЛВ",
+        "radius-tr": "Радіус ПВ",
+        "radius-bl": "Радіус ЛН",
+        "radius-br": "Радіус ПН"
+      },
+      "button-group": {
+        "text": "Текст",
+        "url": "URL",
+        "variant": "Варіант",
+        "target": "Ціль",
+        "target-self": "Ця ж вкладка",
+        "target-blank": "Нова вкладка"
+      },
+      "image-group": {
+        "label": "Зображення",
+        "url": "URL",
+        "position": "Позиція"
+      },
+      "alignment-select": {
+        "label": "Вирівнювання",
+        "justify": "По ширині"
+      },
+      "grid-columns": {
+        "label": "Колонки"
+      },
+      "gap": {
+        "label": "Проміжок (px)"
+      }
+    },
+    "elements": {
+      "labels": {
+        "Main": "Головне",
+        "Additional": "Додаткове",
+        "Custom": "Власне",
+        "Style": "Стиль",
+        "Padding": "Відступи",
+        "Margins": "Поля",
+        "Font Size": "Розмір шрифту",
+        "Size": "Розмір",
+        "Full": "Повна ширина",
+        "Boxed": "Обмежена ширина",
+        "Pending": "Очікує",
+        "Published": "Опубліковано",
+        "Data Source": "Джерело даних"
+      },
+      "badge": {
+        "fields": {
+          "variant": "Варіант кольору",
+          "custom-option": "Власний…",
+          "bg-color": "Колір фону",
+          "text-color": "Колір тексту",
+          "pill": "Форма пігулки"
+        }
+      },
+      "button": {
+        "fields": {
+          "url": "URL",
+          "target": {
+            "title": "Відкривати в",
+            "items": {
+              "self": "Ця ж вкладка",
+              "blank": "Нова вкладка"
+            }
+          },
+          "style": {
+            "title": "Стиль",
+            "items": {
+              "solid": "Суцільний",
+              "outline": "Контурний",
+              "ghost": "Прозорий"
+            }
+          },
+          "size": {
+            "title": "Розмір",
+            "items": {
+              "sm": "Малий",
+              "md": "Середній",
+              "lg": "Великий"
+            }
+          },
+          "variant": "Варіант кольору",
+          "custom-option": "Власний…",
+          "bg-color": "Колір фону",
+          "text-color": "Колір тексту",
+          "bg-color-hover": "Фон (при наведенні)",
+          "text-color-hover": "Текст (при наведенні)"
+        }
+      },
+      "column": {
+        "fields": {
+          "is-card": "Стиль картки",
+          "vertical-align": {
+            "title": "Вертикальне вирівнювання",
+            "items": {
+              "stretch": "Розтягнути",
+              "start": "Початок",
+              "center": "Центр",
+              "end": "Кінець"
+            }
+          }
+        }
+      },
+      "header": {
+        "fields": {
+          "text-variant": "Колір",
+          "custom-option": "Власний…",
+          "color": "Колір тексту",
+          "tag": {
+            "title": "HTML-тег",
+            "items": {
+              "auto": "За розміром (h1-h6)",
+              "h1": "h1 - заголовок сторінки",
+              "h2": "h2",
+              "h3": "h3",
+              "h4": "h4",
+              "h5": "h5",
+              "h6": "h6",
+              "p": "Абзац (не заголовок)"
+            }
+          }
+        }
+      },
+      "image": {
+        "fields": {
+          "alt": "Альтернативний текст",
+          "alt-hint": "Опишіть зображення для екранних читалок і пошукових систем. Порожнім залиште лише декоративне (перемикач нижче); зображення без альтернативного тексту обведено на полотні.",
+          "decorative": "Декоративне зображення (альтернативний текст не потрібен)",
+          "src-per-language": "Окреме зображення для кожної мови",
+          "fetchpriority": {
+            "title": "Пріоритет завантаження",
+            "items": {
+              "auto": "Автоматично (перше зображення сторінки - високий)",
+              "high": "Високий (головне зображення першого екрана)",
+              "low": "Низький"
+            }
+          },
+          "loading": {
+            "title": "Завантаження",
+            "items": {
+              "auto": "Автоматично (відкладено)",
+              "eager": "Одразу",
+              "lazy": "Відкладено"
+            }
+          },
+          "object-fit": {
+            "title": "Заповнення",
+            "items": {
+              "default": "Типово",
+              "fill": "Розтягнути"
+            }
+          },
+          "aspect-ratio": {
+            "title": "Співвідношення сторін",
+            "items": {
+              "free": "Довільне",
+              "square": "1:1",
+              "4x3": "4:3",
+              "16x9": "16:9",
+              "3x4": "3:4"
+            }
+          },
+          "mask": {
+            "title": "Маска",
+            "items": {
+              "circle": "Коло",
+              "rounded": "Заокруглена",
+              "blob": "Пляма"
+            }
+          }
+        }
+      },
+      "text": {
+        "fields": {
+          "style": {
+            "title": "Стиль",
+            "items": {
+              "bold": "Жирний",
+              "italic": "Курсив",
+              "underline": "Підкреслений",
+              "strikethrough": "Закреслений"
+            }
+          },
+          "text-transform": {
+            "title": "Регістр",
+            "items": {
+              "uppercase": "Великі літери",
+              "lowercase": "Малі літери",
+              "capitalize": "З великої літери"
+            }
+          },
+          "line-height": "Міжрядковий інтервал",
+          "letter-spacing": "Міжлітерний інтервал"
+        }
+      },
+      "video": {
+        "fields": {
+          "url": "URL відео",
+          "url-placeholder": "https://youtube.com/watch?v=… або https://example.com/video.mp4",
+          "url-help": "Посилання на YouTube/Vimeo/mp4",
+          "ratio": {
+            "title": "Співвідношення сторін",
+            "items": {
+              "16x9": "16:9",
+              "4x3": "4:3",
+              "1x1": "1:1"
+            }
+          },
+          "title": "Назва відео",
+          "title-help": "Назва кнопки відтворення і плеєра для екранних читачів",
+          "poster": "Постер",
+          "poster-help": "Показується, доки відео не запущено. Без нього YouTube показує власну мініатюру, а Vimeo - темний блок"
+        },
+        "title": "Відео",
+        "empty": "Додайте посилання на YouTube, Vimeo або mp4",
+        "play": "Відтворити відео"
+      }
+    },
+    "editor": {
+      "select-parent": "Вибрати батьківський",
+      "drag": "Потягни щоб переставити",
+      "move-up": "Перемістити вгору",
+      "move-down": "Перемістити вниз",
+      "move-left-up": "Перемістити ліворуч/вгору",
+      "move-right-down": "Перемістити праворуч/вниз",
+      "insert-element": "Вставити новий елемент",
+      "duplicate": "Дублювати",
+      "copy": "Копіювати",
+      "cut": "Вирізати",
+      "paste": "Вставити",
+      "edit": "Редагувати",
+      "show-code": "Показати схему/код",
+      "delete": "Видалити",
+      "elements": "Елементи",
+      "blocks": "Блоки",
+      "sections": "Секції",
+      "add-modal-title": "Додати елемент",
+      "search-placeholder": "Пошук секцій, блоків, елементів...",
+      "search-no-results": "Нічого не знайдено.",
+      "view-mini": "Компактний вигляд",
+      "view-full": "Вигляд з прев'ю",
+      "view-mode": "Режим перегляду",
+      "categories": {
+        "all": "Усі",
+        "marketing": "Маркетинг",
+        "content": "Контент",
+        "social-proof": "Соціальний доказ",
+        "commerce": "Комерція",
+        "media": "Медіа",
+        "footer": "Футер",
+        "other": "Інше"
+      },
+      "add": "Додати",
+      "cancel": "Скасувати",
+      "code-modal-title": "Схема елементу",
+      "code-modal-tab-schema": "Схема",
+      "code-modal-tab-html": "HTML",
+      "help": {
+        "title": "Гарячі клавіші",
+        "close": "Закрити",
+        "or": "або",
+        "section-general": "Загальні",
+        "section-movement": "Переміщення",
+        "section-history": "Історія",
+        "section-clipboard": "Буфер обміну",
+        "section-selection": "Виділення",
+        "section-editor": "Редактор",
+        "action-help": "Показати цю довідку",
+        "action-deselect": "Зняти виділення / закрити панель",
+        "action-delete": "Видалити виділений елемент",
+        "action-move-up": "Перемістити виділений елемент вгору",
+        "action-move-down": "Перемістити виділений елемент вниз",
+        "action-command-palette": "Відкрити палітру команд"
+      },
+      "export": {
+        "title": "Експорт сторінки",
+        "close": "Закрити",
+        "tab-schema": "Схема (JSON)",
+        "tab-html": "HTML",
+        "tab-css": "CSS",
+        "copy": "Копіювати",
+        "copied": "Скопійовано!",
+        "download": "Завантажити"
+      },
+      "contrast": {
+        "title": "Перевірка контрасту",
+        "close": "Закрити",
+        "rescan": "Оновити",
+        "no-issues": "Проблем з контрастом не виявлено.",
+        "summary-clean": "Весь текст відповідає WCAG AA.",
+        "summary-found": "Знайдено {n} проблем(и) з контрастом",
+        "recommend": "Рекомендовано:",
+        "apply-fix": "Виправити"
+      },
+      "focus-order": {
+        "title": "Перевірка порядку фокусу",
+        "close": "Закрити",
+        "rescan": "Оновити",
+        "no-issues": "Проблем з порядком фокусу не виявлено.",
+        "summary-clean": "Порядок переходу між елементами логічний.",
+        "summary-found": "Знайдено {n} проблем(и) з порядком фокусу",
+        "issue-positive-tabindex": "tabindex > 0",
+        "issue-visual-order-mismatch": "DOM ≠ візуально",
+        "issue-hidden-but-focusable": "приховано але фокусується"
+      },
+      "page-checks": {
+        "title": "Перевірки сторінки",
+        "close": "Закрити",
+        "rescan": "Оновити",
+        "no-issues": "Проблем не знайдено.",
+        "summary-clean": "Сторінка проходить усі перевірки.",
+        "summary-found": "Знайдено: {n}",
+        "section": "Секція: {name}",
+        "severity-error": "Помилка",
+        "severity-warning": "Попередження",
+        "severity-info": "Порада",
+        "heading-multiple-h1": "На сторінці більше одного h1. Залиште один головний заголовок.",
+        "heading-missing-h1": "На сторінці немає h1. Додайте один головний заголовок.",
+        "heading-skipped-level": "Заголовок перескакує з h{previous} на h{level}. Не пропускайте рівні.",
+        "image-missing-alt": "Зображення без альтернативного тексту. Опишіть його або позначте декоративним.",
+        "link-empty-text": "Посилання або кнопка без тексту.",
+        "link-empty-url": "Посилання або кнопка без адреси.",
+        "link-unsafe-url": "Адреса посилання небезпечна й не буде показана: {url}",
+        "required-empty": "Обовʼязкове поле «{field}» порожнє.",
+        "contrast-low": "Контраст тексту {ratio}:1; WCAG AA вимагає {needed}:1.",
+        "global-section-skipped": "Вміст глобальної секції \"{ref}\" тут не перевіряється."
+      },
+      "import": {
+        "title": "Імпорт схеми",
+        "apply": "Застосувати",
+        "cancel": "Скасувати",
+        "hint": "Встав JSON-масив схеми. Append додає до поточної сторінки; Replace замінює.",
+        "mode-append": "Додати до поточної сторінки",
+        "mode-replace": "Замінити поточну сторінку",
+        "valid": "Валідно — {n} секцій готові до імпорту.",
+        "error-json": "Невалідний JSON",
+        "error-not-array": "Корінь має бути масивом обʼєктів секцій.",
+        "error-bad-shape": "Кожна секція потребує поля \"identifier\" як рядка."
+      },
+      "command-palette-title": "Панель команд",
+      "command-palette-placeholder": "Введіть команду або пошук...",
+      "command-palette-group-actions": "Дії",
+      "command-palette-group-insert": "Вставити",
+      "command-palette-group-host": "Команди",
+      "unreadable-blocks-banner": "{count} блоків не вдалося прочитати (збережено без змін): {ids}",
+      "unreadable-blocks-confirm": "Деякі блоки не вдалося прочитати і будуть збережені без змін. Продовжити?",
+      "unreadable-blocks-confirm-title": "Зберегти нечитабельні блоки?",
+      "unreadable-blocks-confirm-ok": "Зберегти",
+      "unreadable-blocks-confirm-cancel": "Скасувати",
+      "close": "Закрити"
+    },
+    "statusbar": {
+      "unsaved": "Незбережено",
+      "saved": "Збережено",
+      "saving": "Збереження…",
+      "failed": "Не збережено",
+      "retry": "Повторити",
+      "sent": "Надіслано",
+      "last-saved": "збережено {ago}",
+      "undo": "Скасувати",
+      "dismiss": "Закрити"
+    },
+    "notice": {
+      "removed": "Видалено",
+      "removed-items": "Видалено: {count}"
+    },
+    "brand": {
+      "title": "Бренд-кіт",
+      "colors": "Кольори бренду",
+      "font-heading": "Шрифт заголовків",
+      "font-body": "Шрифт тексту",
+      "font-placeholder": "напр. Inter, Roboto",
+      "radius": "Заокруглення",
+      "roles": {
+        "title": "Ролі кольорів",
+        "names": {
+          "primary": "Основний",
+          "secondary": "Додатковий",
+          "accent": "Акцент",
+          "success": "Успіх",
+          "warning": "Попередження",
+          "danger": "Помилка",
+          "surface": "Поверхня (фон сторінки)",
+          "surface-alt": "Поверхня, альтернативна",
+          "text": "Текст",
+          "text-muted": "Текст, приглушений",
+          "border": "Межа",
+          "on-primary": "Текст на основному"
+        }
+      }
+    },
+    "profiles": {
+      "title": "Профілі",
+      "editing-label": "Редагується профіль",
+      "hint": "Профіль перезаписує палітру/шрифти/заокруглення вище та, посекційно, налаштування вигляду — автоматично, коли спрацьовує його тригер.",
+      "add": "Додати профіль",
+      "remove": "Видалити профіль",
+      "empty": "Профілів ще немає — додайте, щоб увімкнути перезапис за тригером (наприклад, темну палітру).",
+      "name-label": "Назва профілю",
+      "name-placeholder": "Назва профілю",
+      "default-name": "За замовчуванням",
+      "new-name": "Новий профіль",
+      "edit-palette": "Редагувати палітру цього профілю нижче",
+      "editing-banner": "Редагування вигляду для профілю: {name}",
+      "reset-override": "Скинути перезапис",
+      "trigger": {
+        "label": "Тригер",
+        "none": "Без тригера (лише вручну)",
+        "selector": "CSS-селектор",
+        "selector-label": "CSS-селектор (профіль активний, коли селектор знаходить елемент)",
+        "js": "JS-змінна",
+        "js-path-label": "Шлях до змінної",
+        "js-equals-label": "Очікуване значення",
+        "selector-help": "Коли жива сторінка матчить цей селектор — профіль активується. Якщо він закінчується на .клас, редактор також вішає цей клас на прев'ю-фрейм — стилізуйте його в проєкті як .pb-theme-preview.ваш-клас."
+      },
+      "appearance": {
+        "label": "Вигляд",
+        "auto": "Авто (з назви/тригера)",
+        "light": "Світлий",
+        "dark": "Темний",
+        "help": "Лише семантична підказка (не клас): керує прев'ю канвасу — «Темний» рендерить аркуш сторінки на темному тлі вашого проєкту. На живому сайті бібліотека реагує на атрибут data-pb-appearance=\"dark\" на <body> (ставте його з вашого перемикача теми)."
+      }
+    },
+    "seo": {
+      "title": "SEO",
+      "meta-title": "Мета-заголовок",
+      "meta-title-placeholder": "Заголовок сторінки для пошукових систем",
+      "description": "Мета-опис",
+      "description-placeholder": "Короткий опис сторінки",
+      "og-image": "URL зображення OG",
+      "canonical": "Canonical URL",
+      "robots": "Robots"
+    },
+    "children": {
+      "move": "Перемістити",
+      "empty": "(порожньо)",
+      "remove": "Видалити",
+      "add": "Додати"
+    },
+    "layers": {
+      "rename": {
+        "tooltip": "Подвійний клік для перейменування",
+        "placeholder": "Ім'я шару"
+      },
+      "multi-select": {
+        "selected": "вибрано",
+        "delete": "Видалити",
+        "clear": "Скасувати"
+      }
+    },
+    "data-list": {
+      "load-more": "Показати ще",
+      "added": "Додано елементів: {count}"
+    },
+    "embed": {
+      "load": "Завантажити",
+      "notice": {
+        "youtube": "Це відео розміщене на YouTube. Його завантаження передає дані YouTube.",
+        "vimeo": "Це відео розміщене на Vimeo. Його завантаження передає дані Vimeo.",
+        "maps": "Ця мапа розміщена на стороньому сервісі. Її завантаження передає дані цьому сервісу.",
+        "embeds": "Цей вміст розміщений на стороньому сервісі. Його завантаження передає дані цьому сервісу."
+      }
+    },
+    "global-sections": {
+      "group": "Глобальні секції",
+      "insert-hint": "Вставити глобальну секцію \"{name}\". Її зміна змінює кожну сторінку, що її використовує.",
+      "badge": "Глобальна: {name}",
+      "edit": "Редагувати глобально",
+      "detach": "Від’єднати",
+      "missing": "Глобальну секцію '{key}' не знайдено",
+      "save-action": "Зберегти як глобальну секцію",
+      "save-title": "Зберегти як глобальну секцію",
+      "save-hint": "Секція зберігається один раз, а тут замінюється посиланням. Її пізніша зміна змінить кожну сторінку, що її використовує.",
+      "save-name": "Назва",
+      "save-ok": "Зберегти",
+      "save-cancel": "Скасувати"
+    },
+    "templates": {
+      "menu": "Почати з шаблону",
+      "title": "Почніть із шаблону",
+      "dismiss": "Приховати шаблони",
+      "close": "Закрити",
+      "confirm": "Увесь вміст сторінки буде замінено шаблоном \"{name}\". Це можна скасувати.",
+      "replace": "Замінити сторінку",
+      "keep": "Залишити мою сторінку",
+      "names": {
+        "builtin-landing": "Лендінг",
+        "builtin-pricing": "Сторінка цін",
+        "builtin-about": "Про нас",
+        "builtin-contacts": "Контакти"
+      }
+    }
+  }
+}

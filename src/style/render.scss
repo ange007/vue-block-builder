@@ -1,0 +1,57 @@
+// Render-mode styles — loaded both in the editor (via style/index.scss) and in
+// render-mode preview (Render.vue) so previewed pages look identical to the
+// canvas.
+//
+// This file is a thin BARREL. The actual rules are co-located with the thing
+// they style, under render/:
+//   render/_shared.scss            — cross-cutting infra (brand-kit, animations,
+//                                     hover/section presets, section layout
+//                                     engine, section-header typography, …) that
+//                                     isn't tied to one section/block/element.
+//   render/elements/_*.scss        — element styles (button, badge, image…)
+//   render/blocks/_*.scss          — block styles (step-item, price-card, faq-item)
+//   render/sections/_*.scss        — section styles (hero, steps, faq, price, …)
+// Rules target distinct pb-* selectors (the few overrides use !important or
+// higher specificity), so import order is not cascade-sensitive.
+
+@import "../editor/style/tokens";
+@import "./responsive";
+@import "./render/touch";
+@import "./sections";
+@import "./utilities";
+@import "./dividers";
+
+// Cross-cutting builder render infrastructure
+@import "./render/shared";
+
+// The native look: page base, container, grid gutters, form controls, and the sections with no rule of their own
+@import "./render/native";
+
+// Right-to-left: mirrored direction glyphs
+@import "./render/rtl";
+
+// Elements
+@import "./render/elements/button";
+@import "./render/elements/badge";
+@import "./render/elements/image-placeholder";
+
+// Blocks
+@import "./render/blocks/faq-item";
+@import "./render/blocks/step-item";
+@import "./render/blocks/price-card";
+
+// Sections
+@import "./render/sections/hero";
+@import "./render/sections/faq";
+@import "./render/sections/steps";
+@import "./render/sections/pricing-table";
+@import "./render/sections/feature-rows";
+@import "./render/sections/logo-cloud";
+@import "./render/sections/slider";
+@import "./render/sections/data-list";
+@import "./render/sections/price";
+@import "./render/sections/features";
+@import "./render/sections/cta";
+@import "./render/sections/search";
+@import "./render/sections/link-list";
+@import "./render/sections/data-table";

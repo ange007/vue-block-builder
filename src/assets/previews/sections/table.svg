@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#f3f4f6"/>
+  <rect x="30" y="32" width="260" height="136" rx="6" fill="#fff"/>
+  <rect x="30" y="32" width="260" height="24" rx="6" fill="#e5e7eb"/>
+  <g fill="#1f2937">
+    <rect x="46" y="40" width="50" height="8" rx="2"/>
+    <rect x="150" y="40" width="40" height="8" rx="2"/>
+    <rect x="236" y="40" width="40" height="8" rx="2"/>
+  </g>
+  <g fill="#9ca3af">
+    <rect x="46" y="70" width="60" height="6" rx="2"/>
+    <rect x="150" y="70" width="36" height="6" rx="2"/>
+    <rect x="246" y="70" width="30" height="6" rx="2"/>
+    <rect x="46" y="98" width="52" height="6" rx="2"/>
+    <rect x="150" y="98" width="36" height="6" rx="2"/>
+    <rect x="246" y="98" width="30" height="6" rx="2"/>
+    <rect x="46" y="126" width="64" height="6" rx="2"/>
+    <rect x="150" y="126" width="36" height="6" rx="2"/>
+    <rect x="246" y="126" width="30" height="6" rx="2"/>
+  </g>
+  <g stroke="#e5e7eb"><path d="M30 86h260M30 114h260M30 142h260"/></g>
+</svg>

@@ -1,0 +1,115 @@
+// Container-query responsive utilities scoped to .pb-frame.
+//
+// Both the editor (CanvasFrame) and Render mode (Render.vue) wrap their
+// content in a `.pb-frame` element so container queries resolve against
+// the real content width — viewport-driven media queries don't react to
+// the editor's device toggle (which only resizes the frame).
+
+.pb-frame {
+  container-type: inline-size;
+  container-name: pb-canvas;
+}
+
+.pb-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -0.5rem;
+}
+
+// The `.pb-frame` prefix also raises these grid classes to specificity (0,2,0) so they beat the
+// framework's base column class: Bootstrap's `.col` carries `max-width: 100%` and, depending on the
+// consumer's stylesheet load order, could win over an unscoped `.pb-col-md-*` (0,1,0) and collapse
+// every builder column to full width. All render paths (Render.vue + the
+// editor's CanvasFrame) wrap content in `.pb-frame`.
+@for $i from 1 through 12 {
+  .pb-frame .pb-col-#{$i} {
+    flex: 0 0 percentage($i / 12);
+    max-width: percentage($i / 12);
+  }
+}
+
+@container pb-canvas (min-width: 576px) {
+  @for $i from 1 through 12 {
+    .pb-frame .pb-col-sm-#{$i} {
+      flex: 0 0 percentage($i / 12);
+      max-width: percentage($i / 12);
+    }
+  }
+  .pb-d-sm-block {
+    display: block;
+  }
+  .pb-d-sm-flex {
+    display: flex;
+  }
+  .pb-d-sm-none {
+    display: none;
+  }
+}
+
+@container pb-canvas (min-width: 768px) {
+  @for $i from 1 through 12 {
+    .pb-frame .pb-col-md-#{$i} {
+      flex: 0 0 percentage($i / 12);
+      max-width: percentage($i / 12);
+    }
+  }
+  .pb-d-md-block {
+    display: block;
+  }
+  .pb-d-md-flex {
+    display: flex;
+  }
+  .pb-d-md-none {
+    display: none;
+  }
+  .pb-grid-md-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .pb-grid-md-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pb-grid-md-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pb-grid-md-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pb-grid-md-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .pb-grid-md-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pb-order-md-1 {
+    order: 1;
+  }
+  .pb-order-md-2 {
+    order: 2;
+  }
+}
+
+@container pb-canvas (min-width: 992px) {
+  @for $i from 1 through 12 {
+    .pb-frame .pb-col-lg-#{$i} {
+      flex: 0 0 percentage($i / 12);
+      max-width: percentage($i / 12);
+    }
+  }
+  .pb-d-lg-block {
+    display: block;
+  }
+  .pb-d-lg-flex {
+    display: flex;
+  }
+  .pb-d-lg-none {
+    display: none;
+  }
+}
+
+// Hide-on-device — applied unconditionally based on element data.
+// CanvasFrame sets data-device attribute on .pb-frame.
+.pb-frame[data-device="tablet"] .pb-hidden-tablet,
+.pb-frame[data-device="mobile"] .pb-hidden-mobile,
+.pb-frame[data-device="desktop"] .pb-hidden-desktop {
+  display: none !important;
+}

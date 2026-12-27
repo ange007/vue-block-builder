@@ -1,0 +1,57 @@
+// Button element (.pb-btn) — adapter-agnostic.
+// Render templates set CSS custom properties (--pb-btn-bg, --pb-btn-color,
+// optional *-hover) from inline data. Hover override falls back to base color +
+// brightness filter so users get a sensible interaction even without explicit
+// hover settings.
+.pb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  border: 1px solid var(--pb-btn-border, transparent);
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.05s ease;
+  background-color: var(--pb-btn-bg, transparent);
+  color: var(--pb-btn-color, inherit);
+
+  &:hover:not(:disabled) {
+    background-color: var(--pb-btn-bg-hover, var(--pb-btn-bg, transparent));
+    color: var(--pb-btn-color-hover, var(--pb-btn-color, inherit));
+    border-color: var(--pb-btn-border-hover, var(--pb-btn-border, transparent));
+    filter: brightness(var(--pb-btn-hover-brightness, 0.92));
+  }
+  &:active:not(:disabled) {
+    filter: brightness(0.85);
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--sm {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+  }
+  &--md {
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+  }
+  &--lg {
+    padding: 0.7rem 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  &--ghost {
+    border-color: transparent;
+  }
+}

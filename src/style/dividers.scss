@@ -1,0 +1,70 @@
+// Shape dividers — pure CSS mechanics (positioning + alpha-mask geometry).
+// Everything visual is data-driven: BaseSection.readAttrs() emits
+// `data-divider-top/bottom(-flip)` and readStyles() emits
+// `--pb-divider-{side}-color/height`, so the library ships zero opinionated
+// colour. Masks are bottom-anchored shapes; the TOP pseudo-element reuses the
+// same geometry via scaleY(-1) (flip adds scaleX(-1)).
+//
+// Implemented as ::before/::after on the section root itself (the `<section>`
+// each render template owns) — deliberately NOT via the shared PbElement
+// wrapper, whose render-mode pass-through has no wrapper element to attach to.
+
+$pb-divider-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C300,120 900,0 1200,64 L1200,120 L0,120 Z' fill='%23000'/%3E%3C/svg%3E");
+$pb-divider-tilt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L1200,120 L1200,16 L0,104 Z' fill='%23000'/%3E%3C/svg%3E");
+$pb-divider-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L0,60 Q600,0 1200,60 L1200,120 Z' fill='%23000'/%3E%3C/svg%3E");
+$pb-divider-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L600,24 L1200,120 Z' fill='%23000'/%3E%3C/svg%3E");
+
+@mixin pb-divider-base {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+[data-divider-top],
+[data-divider-bottom] {
+  position: relative;
+}
+
+[data-divider-top]::before {
+  @include pb-divider-base;
+  top: 0;
+  height: var(--pb-divider-top-height, 60px);
+  background-color: var(--pb-divider-top-color, #ffffff);
+  transform: scaleY(-1);
+}
+
+[data-divider-top-flip]::before {
+  transform: scale(-1, -1);
+}
+
+[data-divider-bottom]::after {
+  @include pb-divider-base;
+  bottom: 0;
+  height: var(--pb-divider-bottom-height, 60px);
+  background-color: var(--pb-divider-bottom-color, #ffffff);
+}
+
+[data-divider-bottom-flip]::after {
+  transform: scaleX(-1);
+}
+
+@each $shape,
+  $mask in (wave: $pb-divider-wave, tilt: $pb-divider-tilt, curve: $pb-divider-curve, triangle: $pb-divider-triangle)
+{
+  [data-divider-top="#{$shape}"]::before {
+    -webkit-mask-image: #{$mask};
+    mask-image: #{$mask};
+  }
+
+  [data-divider-bottom="#{$shape}"]::after {
+    -webkit-mask-image: #{$mask};
+    mask-image: #{$mask};
+  }
+}

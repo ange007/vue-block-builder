@@ -1,0 +1,50 @@
+[
+  {
+    "identifier": "hero",
+    "data": {
+      "main": {
+        "layout": "centered",
+        "title": { "en": "<p>My Hero Title</p>" },
+        "subtitle": { "en": "<p>Sub</p>" }
+      }
+    }
+  },
+  {
+    "identifier": "cta",
+    "data": {
+      "main": {
+        "title": { "en": "<p>My CTA Title</p>" }
+      }
+    }
+  },
+  {
+    "identifier": "section",
+    "data": {},
+    "items": [
+      {
+        "identifier": "column",
+        "data": {},
+        "items": [
+          {
+            "identifier": "text",
+            "data": { "main": { "text": { "en": "Inner Text" } } }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "identifier": "section",
+    "data": {},
+    "items": [
+      {
+        "identifier": "column",
+        "data": {},
+        "items": [
+          { "identifier": "text", "data": { "main": { "text": { "en": "Sibling A" } } } },
+          { "identifier": "text", "data": { "main": { "text": { "en": "Sibling B" } } } }
+        ]
+      }
+    ]
+  }
+]

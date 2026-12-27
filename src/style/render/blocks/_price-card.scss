@@ -1,0 +1,96 @@
+// PriceCard block — structural, option-agnostic styling for the plan card's own
+// elements: the price figure's type scale, a flush check-marked benefits list
+// (Bootstrap's raw .list-group rows look weak here), the CTA, and an optional
+// plan badge. All neutral — no brand colours; checks/accents use currentColor
+// or a themeable CSS var so a consumer restyles freely. Elevation/hover/radius
+// are builder-CONFIGURABLE (hover-preset / section shadow / consumer CSS), so
+// they are intentionally NOT hardcoded here.
+.pb-render {
+  .pb-price-card {
+    height: 100%;
+    text-align: center;
+  }
+  .pb-price-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .pb-price-subtitle {
+    color: var(--pb-color-fg-muted, #64748b);
+    margin-bottom: 1.25rem;
+  }
+  .pb-price-amount {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.15rem;
+    margin-bottom: 1.5rem;
+  }
+  .pb-price-currency {
+    font-size: 1.25rem;
+    font-weight: 700;
+    align-self: flex-start;
+    margin-top: 0.4rem;
+  }
+  .pb-price-value {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .pb-price-period {
+    color: var(--pb-color-fg-muted, #64748b);
+    font-weight: 500;
+  }
+
+  .pb-price-benefits {
+    border: 0;
+    margin-bottom: 0;
+    text-align: start;
+
+    // Doubled class: a host theme's own list rows (a dark theme's `.dark-layout .list-group
+    // .list-group-item:not([class*='list-group-item-'])`, 0,4,0) outranked these and painted
+    // their background and ink across the card.
+    .list-group-item.list-group-item.list-group-item {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0.4rem 0;
+      padding-inline-start: 1.75rem;
+      position: relative;
+
+      &::before {
+        content: "\2713"; // ✓
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.4rem;
+        font-weight: 700;
+        color: currentColor;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  .pb-price-cta {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  // Optional plan badge ("Free", "Most popular", …) — a neutral tinted pill
+  // above the plan name. currentColor/theme-var tinted, no brand colour.
+  .pb-price-badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    // The pill's fill and ink follow the appearance: the light theme tints the
+    // host's primary, the dark context lifts both (see _shared.scss).
+    background-color: var(--pb-badge-bg, rgba(13, 110, 253, 0.12));
+    color: var(--pb-badge-fg, var(--bs-primary, #0d6efd));
+  }
+}

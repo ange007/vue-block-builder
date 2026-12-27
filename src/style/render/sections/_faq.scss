@@ -1,0 +1,27 @@
+// Faq section — the list wrapper around FaqItem <details> rows (item styling
+// lives in the FaqItem block partial). Renders as a boxed "card" accordion
+// without needing Bootstrap's .accordion JS+CSS.
+//
+// Colours are theme-aware tokens (light by default; overridden under [data-pb-appearance='dark']
+// in render/_shared.scss).
+.pb-faq-list {
+  background: var(--pb-faq-surface, #ffffff);
+  border: 1px solid var(--pb-faq-border, rgba(0, 0, 0, 0.125));
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: var(--pb-faq-shadow, 0 1px 3px rgba(15, 23, 42, 0.06));
+
+  > :not(:last-child) {
+    border-bottom: 1px solid var(--pb-faq-border, rgba(0, 0, 0, 0.125));
+  }
+
+  &--flush {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    > :not(:last-child) {
+      border-bottom: 1px solid var(--pb-faq-border, rgba(0, 0, 0, 0.125));
+    }
+  }
+}

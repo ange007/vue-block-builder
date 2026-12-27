@@ -1,0 +1,15 @@
+// Cta section variants (main.variant). 'band' (default) is the full-width look
+// (no extra class/CSS). 'boxed' card-ifies the inner content; 'split-image'
+// left-aligns text (the column layout itself lives in the render template).
+.pb-cta--boxed .pb-cta-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+}
+.pb-cta--split-image .pb-cta-inner {
+  text-align: start;
+}

@@ -1,0 +1,37 @@
+// Image element placeholder (.pb-img-placeholder) — shown when no image src is
+// set yet, so a dropped Image reads as an intentional slot, not a broken tag.
+.pb-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #f3f4f6;
+  color: var(--pb-color-muted);
+  border: 1px dashed #d1d5db;
+  border-radius: var(--pb-radius-sm);
+  font-size: var(--pb-font-size-md);
+  overflow: hidden;
+
+  &::before {
+    content: "🖼";
+    font-size: 2rem;
+    opacity: 0.6;
+  }
+
+  &.pb-img-placeholder-square {
+    aspect-ratio: 1 / 1;
+  }
+  &.pb-img-placeholder-circle {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+  &.pb-img-placeholder-logo {
+    aspect-ratio: 3 / 1;
+    max-height: 60px;
+    font-size: 0.7rem;
+    &::before {
+      font-size: 1.2rem;
+    }
+  }
+}

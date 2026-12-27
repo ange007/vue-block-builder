@@ -1,0 +1,12 @@
+{
+  // The published declarations (npm run build:types), written against Vue 3's types.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/tsc-out",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "src/__tests__", "**/*.spec.ts", "**/*.test.ts"]
+}

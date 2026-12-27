@@ -1,0 +1,265 @@
+// PB-prefixed utility classes — adapter-agnostic replacements for Bootstrap
+// utilities used by render templates. Keeps templates the same regardless of
+// whether Bootstrap or Tailwind adapter is active.
+//
+// Mirrors a tiny subset of Bootstrap's utility scale (the bits actually used
+// by the bundled section/block templates). Add more sparingly — prefer
+// inline styles for one-off needs.
+
+// --- Display ----------------------------------------------------------------
+.pb-flex {
+  display: flex;
+}
+.pb-grid {
+  display: grid;
+}
+.pb-block {
+  display: block;
+}
+.pb-inline {
+  display: inline;
+}
+.pb-iblock {
+  display: inline-block;
+}
+
+// --- Flex axis & wrap -------------------------------------------------------
+.pb-flex-col {
+  flex-direction: column;
+}
+.pb-flex-row-reverse {
+  flex-direction: row-reverse;
+}
+.pb-flex-wrap {
+  flex-wrap: wrap;
+}
+.pb-flex-1 {
+  flex: 1;
+}
+
+// --- Items / justify --------------------------------------------------------
+.pb-items-start {
+  align-items: flex-start;
+}
+.pb-items-center {
+  align-items: center;
+}
+.pb-items-end {
+  align-items: flex-end;
+}
+
+.pb-justify-start {
+  justify-content: flex-start;
+}
+.pb-justify-center {
+  justify-content: center;
+}
+.pb-justify-end {
+  justify-content: flex-end;
+}
+.pb-justify-between {
+  justify-content: space-between;
+}
+
+// --- Gap (Bootstrap-style 0..5 = 0, .25, .5, 1, 1.5, 3 rem) -----------------
+.pb-gap-0 {
+  gap: 0;
+}
+.pb-gap-1 {
+  gap: 0.25rem;
+}
+.pb-gap-2 {
+  gap: 0.5rem;
+}
+.pb-gap-3 {
+  gap: 1rem;
+}
+.pb-gap-4 {
+  gap: 1.5rem;
+}
+.pb-gap-5 {
+  gap: 3rem;
+}
+
+// --- Spacing scale (margin / padding) ---------------------------------------
+$_pb-space: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 3rem
+);
+@each $i, $v in $_pb-space {
+  .pb-m-#{$i} {
+    margin: $v;
+  }
+  .pb-mt-#{$i} {
+    margin-top: $v;
+  }
+  .pb-mb-#{$i} {
+    margin-bottom: $v;
+  }
+  .pb-ml-#{$i} {
+    margin-left: $v;
+  }
+  .pb-mr-#{$i} {
+    margin-right: $v;
+  }
+  .pb-mx-#{$i} {
+    margin-left: $v;
+    margin-right: $v;
+  }
+  .pb-my-#{$i} {
+    margin-top: $v;
+    margin-bottom: $v;
+  }
+
+  .pb-p-#{$i} {
+    padding: $v;
+  }
+  .pb-pt-#{$i} {
+    padding-top: $v;
+  }
+  .pb-pb-#{$i} {
+    padding-bottom: $v;
+  }
+  .pb-pl-#{$i} {
+    padding-left: $v;
+  }
+  .pb-pr-#{$i} {
+    padding-right: $v;
+  }
+  .pb-px-#{$i} {
+    padding-left: $v;
+    padding-right: $v;
+  }
+  .pb-py-#{$i} {
+    padding-top: $v;
+    padding-bottom: $v;
+  }
+}
+
+// --- Text -------------------------------------------------------------------
+.pb-text-left {
+  text-align: left;
+}
+.pb-text-center {
+  text-align: center;
+}
+.pb-text-right {
+  text-align: right;
+}
+// Aliases matching `content-align` schema values (start/end)
+.pb-text-start {
+  text-align: start;
+}
+.pb-text-end {
+  text-align: end;
+}
+.pb-text-upper {
+  text-transform: uppercase;
+}
+.pb-text-lower {
+  text-transform: lowercase;
+}
+.pb-text-cap {
+  text-transform: capitalize;
+}
+.pb-text-no-decor {
+  text-decoration: none;
+}
+.pb-text-reset {
+  color: inherit;
+}
+.pb-text-sm {
+  font-size: 0.875rem;
+}
+.pb-text-xs {
+  font-size: 0.75rem;
+}
+
+// --- Font weight ------------------------------------------------------------
+.pb-fw-light {
+  font-weight: 300;
+}
+.pb-fw-normal {
+  font-weight: 400;
+}
+.pb-fw-medium {
+  font-weight: 500;
+}
+.pb-fw-semibold {
+  font-weight: 600;
+}
+.pb-fw-bold {
+  font-weight: 700;
+}
+
+// --- Font size scale (matches Bootstrap fs-1..fs-6) -------------------------
+.pb-fs-1 {
+  font-size: 2.5rem;
+}
+.pb-fs-2 {
+  font-size: 2rem;
+}
+.pb-fs-3 {
+  font-size: 1.75rem;
+}
+.pb-fs-4 {
+  font-size: 1.5rem;
+}
+.pb-fs-5 {
+  font-size: 1.25rem;
+}
+.pb-fs-6 {
+  font-size: 1rem;
+}
+
+// --- Sizing -----------------------------------------------------------------
+.pb-w-100 {
+  width: 100%;
+}
+.pb-h-100 {
+  height: 100%;
+}
+
+// --- Lists ------------------------------------------------------------------
+.pb-list-unstyled {
+  list-style: none;
+  padding-left: 0;
+}
+
+// --- Section-specific grids (replace Bootstrap row+col patterns) ------------
+// Footer brand-column + N children columns; child-count-aware.
+.pb-footer-grid {
+  grid-template-columns: minmax(220px, 1fr);
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(220px, 1fr) repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+// Contacts: info column + optional map column
+.pb-contacts-grid {
+  grid-template-columns: 1fr;
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr;
+    &:has(.pb-col-md-7) {
+      grid-template-columns: minmax(220px, 5fr) 7fr;
+    }
+  }
+}
+
+// --- Close button (used in modal-like dismissibles) -------------------------
+.pb-close-btn {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 0 0.25rem;
+  &:hover {
+    opacity: 1;
+  }
+}

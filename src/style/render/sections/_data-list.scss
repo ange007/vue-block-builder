@@ -1,0 +1,65 @@
+// Loading / empty / "Load more" chrome around a section's data-source rows (components/DataListState.vue).
+.pb-data-list-state {
+  margin-top: 1rem;
+}
+
+// The placeholders take the room the rows will: the same column count, a fixed minimum height, so the page does not jump.
+.pb-data-skeleton {
+  display: grid;
+  grid-template-columns: repeat(var(--pb-skeleton-columns, 1), minmax(0, 1fr));
+  gap: 1rem;
+}
+.pb-data-skeleton__item {
+  min-height: var(--pb-skeleton-height, 8rem);
+  border-radius: var(--pb-radius, 0.5rem);
+  background: linear-gradient(
+    90deg,
+    var(--pb-skeleton-base, rgba(127, 127, 127, 0.12)) 25%,
+    var(--pb-skeleton-shine, rgba(127, 127, 127, 0.22)) 50%,
+    var(--pb-skeleton-base, rgba(127, 127, 127, 0.12)) 75%
+  );
+  background-size: 200% 100%;
+  animation: pb-data-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes pb-data-skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-data-skeleton__item {
+    animation: none;
+  }
+}
+
+.pb-data-empty {
+  text-align: center;
+  opacity: 0.75;
+}
+
+.pb-data-more {
+  display: flex;
+  justify-content: center;
+}
+.pb-data-more__button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+// A live region the page reads out but does not show; it can still take focus when the button is gone.
+.pb-data-more__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  &:focus {
+    outline: none;
+  }
+}

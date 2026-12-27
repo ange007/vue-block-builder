@@ -1,0 +1,64 @@
+// Price section — the monthly/yearly billing toggle (main['billing-toggle']).
+// (Individual plan cards are styled in the PriceCard block partial.)
+.pb-price-billing-toggle {
+  display: inline-flex;
+  margin: 0 auto 2rem;
+  padding: 0.25rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 999px;
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.6;
+
+    &.is-active {
+      background: #fff;
+      opacity: 1;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// --- Plans on phones: snap-scroll strip -------------------------------------------------------
+//
+// A column of three plans is nearly three screens of scroll and a neighbour is never on-screen to
+// compare with. A strip keeps comparison viable and costs one screen.
+//
+// 85% width is deliberate: the next card's edge peeks in, the only hint needed that there's more
+// to swipe. The scrollbar is hidden (it only clutters here); native scrolling is preserved, so
+// keyboard and a11y gestures still work.
+// Testimonials use the same trick: users flip until one lands, not read them sequentially.
+@container pb-canvas (max-width: 767px) {
+  .pb-price-section,
+  .pb-testimonial-section {
+    .row,
+    .pb-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.5rem;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .row > [class*="pb-col"],
+    .pb-row > [class*="pb-col"] {
+      flex: 0 0 85%;
+      max-width: 85%;
+      // Snap to start, not center: centering clipped the first card on the left even
+      // though that's the one users read first. The next card still peeks in on the right.
+      scroll-snap-align: start;
+    }
+  }
+}

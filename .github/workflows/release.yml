@@ -1,0 +1,43 @@
+# Publish a version to the PUBLIC npm registry when a tag `v<version>` is pushed. The procedure around
+# it is docs/release.md. The owner may instead run `npm publish` by hand from a clean checkout (the
+# same `prepublishOnly` gate runs); this workflow is the same publish with a provenance statement.
+#
+# Needs the repository secret NPM_TOKEN (an npm automation/granular token with publish rights to
+# `vue-block-builder`). `id-token: write` lets npm attach a provenance statement (a signed link from
+# the package to this commit and workflow run).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: The tag is the version
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME" \
+            || { echo "tag $GITHUB_REF_NAME does not match package.json version"; exit 1; }
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: The packed tarball installs and renders in a fresh Vite + Vue 3 app
+        run: npm run build && npm run smoke:consumer
+
+      - name: Publish (prepublishOnly runs npm run verify first)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance

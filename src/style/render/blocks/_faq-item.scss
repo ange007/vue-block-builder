@@ -1,0 +1,58 @@
+// FaqItem block — renders as a native <details>/<summary>. Without these rules
+// it shows the browser-default disclosure triangle and zero padding. Style it as
+// a proper accordion row: padded clickable header, custom chevron that flips
+// when open, muted padded answer body. (The list wrapper lives in the Faq
+// section partial.)
+.pb-faq-item {
+  > .pb-faq-question {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+      opacity: 0.5;
+    }
+
+    &:hover {
+      background-color: var(--pb-faq-hover, rgba(0, 0, 0, 0.03));
+    }
+  }
+
+  // Open row gets a faint tint so the expanded question reads as "active".
+  &[open] > .pb-faq-question {
+    background-color: var(--pb-faq-hover, rgba(0, 0, 0, 0.03));
+  }
+
+  &[open] > .pb-faq-question::after {
+    transform: rotate(-135deg);
+  }
+
+  // Padded like the question: with no top padding the answer touched the open question's tinted band, and the
+  // paragraph's own margin doubled the space under it.
+  .pb-faq-answer {
+    padding: 1rem 1.25rem;
+    color: var(--pb-color-fg-muted, #6b7280);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}

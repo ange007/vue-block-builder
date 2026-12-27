@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#0d6efd"/>
+  <g fill="#fff">
+    <text x="50" y="100" font-family="Arial" font-weight="700" font-size="32">10K</text>
+    <text x="35" y="125" font-family="Arial" font-size="10" opacity="0.85">Customers</text>
+    <text x="135" y="100" font-family="Arial" font-weight="700" font-size="32">99%</text>
+    <text x="130" y="125" font-family="Arial" font-size="10" opacity="0.85">Uptime</text>
+    <text x="220" y="100" font-family="Arial" font-weight="700" font-size="32">42</text>
+    <text x="215" y="125" font-family="Arial" font-size="10" opacity="0.85">Countries</text>
+  </g>
+</svg>

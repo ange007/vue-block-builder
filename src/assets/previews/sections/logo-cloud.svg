@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#fff"/>
+  <rect x="80" y="40" width="160" height="6" rx="1.5" fill="#9ca3af"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="20" y="80" width="56" height="32" rx="4"/>
+    <rect x="86" y="80" width="56" height="32" rx="4"/>
+    <rect x="152" y="80" width="56" height="32" rx="4"/>
+    <rect x="218" y="80" width="56" height="32" rx="4"/>
+    <rect x="20" y="124" width="56" height="32" rx="4"/>
+    <rect x="86" y="124" width="56" height="32" rx="4"/>
+    <rect x="152" y="124" width="56" height="32" rx="4"/>
+    <rect x="218" y="124" width="56" height="32" rx="4"/>
+  </g>
+  <g fill="#94a3b8">
+    <text x="40" y="100" font-family="Arial" font-size="9">LOGO</text>
+    <text x="106" y="100" font-family="Arial" font-size="9">LOGO</text>
+    <text x="172" y="100" font-family="Arial" font-size="9">LOGO</text>
+    <text x="238" y="100" font-family="Arial" font-size="9">LOGO</text>
+    <text x="40" y="144" font-family="Arial" font-size="9">LOGO</text>
+    <text x="106" y="144" font-family="Arial" font-size="9">LOGO</text>
+    <text x="172" y="144" font-family="Arial" font-size="9">LOGO</text>
+    <text x="238" y="144" font-family="Arial" font-size="9">LOGO</text>
+  </g>
+</svg>

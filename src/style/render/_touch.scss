@@ -1,0 +1,37 @@
+// Finger-sized targets on touch screens.
+//
+// Apple recommends 44x44; smaller targets mean missed taps, not merely discomfort.
+//
+// Narrowed two ways, both deliberate:
+//
+//   * `pointer: coarse` only — mouse density stays as the page design intended;
+//   * grow the hit area, not the label: text and icon stay put, a pad appears around them.
+
+@media (pointer: coarse) {
+  .pb-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Announcement close is the smallest target on the page (16x18).
+  .pb-announcement-close {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // List-form links (footer columns, menus) need height, not width, so neighbours don't
+  // steal each other's taps. Scoped to `li > a` because the same class appears inside
+  // paragraphs, where turning it into a block would tear the text.
+  li > a.pb-text-no-decor,
+  .pb-footer a,
+  .pb-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

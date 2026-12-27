@@ -1,0 +1,116 @@
+:root {
+  --pb-spacing-xs: 0.25rem;
+  --pb-spacing-sm: 0.375rem;
+  --pb-spacing-md: 0.5rem;
+  --pb-spacing-lg: 1rem;
+  --pb-spacing-xl: 1.5rem;
+
+  --pb-color-bg: #ffffff;
+  --pb-color-fg: #212529;
+  --pb-color-muted: #6c757d;
+
+  // Muted ink for the price card's subtitle/period and muted body text; keeps contrast at 4.5 or
+  // more on both a white and a tinted surface.
+  --pb-color-fg-muted: #5f6b7f;
+  // The host's own Bootstrap primary, so the editor's accents follow the host brand without the host
+  // having to re-point every --pb-color-* token.
+  --pb-color-primary: var(--bs-primary, #0d6efd);
+  --pb-color-secondary: #6c757d;
+  --pb-color-danger: #dc3545;
+  --pb-color-warning: #ffc107;
+  --pb-color-success: #198754;
+  --pb-color-info: #0dcaf0;
+  --pb-color-dark-bg: #212529;
+  --pb-color-dark-fg: #f8f9fa;
+  --pb-color-light: #f8f9fa;
+  --pb-color-dark: #212529;
+
+  --pb-radius-sm: 0.2rem;
+  --pb-radius-md: 0.375rem;
+  --pb-radius-lg: 0.5rem;
+
+  --pb-font-size-sm: 0.75rem;
+  --pb-font-size-md: 0.875rem;
+  --pb-font-size-lg: 1rem;
+
+  --pb-z-toolbar: 100;
+  --pb-z-sidebar: 200;
+  --pb-z-modal: 300;
+
+  --pb-sidebar-width: 360px;
+  --pb-sidebar-min: 280px;
+  --pb-sidebar-max: 600px;
+}
+
+// A light page inside a dark host: a host's dark skin re-points these tokens on <body>, and the canvas
+// frame (or a light public page) would inherit them. The light appearance takes them back: the light
+// values above, and `initial` for the ones only the dark side declares, so each `var(--x, fallback)`
+// uses its fallback as it does on a light host.
+[data-pb-appearance="light"] {
+  --pb-color-bg: #ffffff;
+  --pb-color-fg: #212529;
+  --pb-color-muted: #6c757d;
+  --pb-color-fg-muted: #5f6b7f;
+  --pb-color-bg-muted: initial;
+  --pb-color-bg-soft: initial;
+  --pb-color-surface-2: initial;
+  --pb-color-surface-3: initial;
+  --pb-color-text: initial;
+  --pb-color-border: initial;
+  --pb-color-border-hover: initial;
+  --pb-color-hover: initial;
+}
+
+// The editor chrome (canvas frame, toolbar, status bar) is styled through the --pb-color-*
+// properties above, decoupled from the host's own theme, so a host's dark-mode class never reaches
+// them. The library's one dark hook is the semantic attribute `data-pb-appearance="dark"`, never a
+// host class name:
+//  - the editor canvas frame carries it from the active profile's appearance (CanvasFrame,
+//    ProfileOption.appearance);
+//  - a host opts the editor chrome / public pages in by putting the same attribute on <body> (or
+//    any ancestor) from its own theme toggle.
+// Values are a neutral dark default; hosts re-point them to brand values from their own CSS.
+[data-pb-appearance="dark"] {
+  --pb-color-bg: #283046;
+  --pb-color-bg-muted: #161d31;
+  --pb-color-bg-soft: #1e2740;
+  --pb-color-surface-2: #1e2740;
+  --pb-color-surface-3: #161d31;
+  --pb-color-fg: #b4b7bd;
+  --pb-color-fg-muted: #888ea8;
+  --pb-color-text: #b4b7bd;
+  --pb-color-muted: #888ea8;
+  --pb-color-border: #3b4253;
+  --pb-color-border-hover: #4a5169;
+  --pb-color-hover: rgba(255, 255, 255, 0.05);
+
+  // vue-edit-form-inputs reads its own custom-property namespaces (`--efi-*`, `--item-header-*`,
+  // `--list-*`, `--text-*`, `--btg-*`), each with a light fallback, so it never assumes
+  // data-pb-appearance exists. Bridging them here darkens its inputs together with the editor.
+  --efi-fg: var(--pb-color-fg);
+  --efi-muted: var(--pb-color-fg-muted);
+  --efi-border: var(--pb-color-border);
+  --efi-bg: var(--pb-color-bg);
+  --efi-surface: var(--pb-color-bg-soft);
+  --efi-accent: var(--pb-color-primary, #0d6efd);
+  --efi-accent-soft: var(--pb-color-bg-soft);
+
+  --item-header-bg: var(--pb-color-bg-soft);
+  --list-border-color: var(--pb-color-border);
+  --list-bulk-bg: var(--pb-color-bg-soft);
+  --list-footer-bg: var(--pb-color-bg-soft);
+  --list-header-bg: var(--pb-color-bg-soft);
+  --list-info-bg: var(--pb-color-bg-soft);
+  --list-item-bg: var(--pb-color-bg);
+  --list-wrapper-bg: var(--pb-color-bg);
+  --text-primary: var(--pb-color-fg);
+  --text-muted: var(--pb-color-fg-muted);
+  --text-secondary: var(--pb-color-fg-muted);
+
+  --btg-bg: var(--pb-color-bg);
+  --btg-color: var(--pb-color-fg);
+  --btg-border: var(--pb-color-border);
+  --btg-hover-bg: var(--pb-color-bg-soft);
+  --btg-primary: var(--pb-color-primary, #0d6efd);
+  --btg-active-color: #fff;
+}

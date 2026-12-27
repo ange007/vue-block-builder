@@ -1,0 +1,20 @@
+// Features section — the "Card Style" option (main.card-style). Opt-in card
+// chrome for the icon-card grid (default is plain/borderless). Structural only —
+// border/surface/radius/padding + a lift on the elevated variant; colours use
+// theme CSS vars with neutral fallbacks so a consumer restyles freely.
+.pb-features--cards-bordered,
+.pb-features--cards-elevated {
+  .pb-icon-card {
+    height: 100%;
+    padding: 1.75rem 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--pb-color-bg, #fff);
+  }
+}
+.pb-features--cards-bordered .pb-icon-card {
+  border: 1px solid var(--pb-color-border, #e5e7eb);
+}
+.pb-features--cards-elevated .pb-icon-card {
+  border: 1px solid transparent;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}

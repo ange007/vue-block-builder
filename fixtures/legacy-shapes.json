@@ -1,0 +1,41 @@
+[
+  {
+    "identifier": "hero",
+    "props": { "role": "split-media" },
+    "data": {
+      "main": {
+        "title": "Legacy Hero Title",
+        "subtitle": "Legacy flat subtitle",
+        "badge": "New!",
+        "button-primary": { "text": "Get Started", "url": "#", "variant": "primary" }
+      }
+    },
+    "items": [
+      { "identifier": "badge", "props": { "role": "badge" }, "data": { "main": {} } },
+      { "identifier": "header", "props": { "role": "title" }, "data": { "main": {} } },
+      { "identifier": "text", "props": { "role": "subtitle" }, "data": { "main": {} } },
+      { "identifier": "button", "props": { "role": "button-primary" }, "data": { "main": {} } }
+    ]
+  },
+  {
+    "identifier": "section",
+    "data": {
+      "additional": { "profiles": { "dark": { "text-color": "#ffffff" } } },
+      "style": { "bg-image": "linear-gradient(135deg, #ff7e5f, #feb47b)" }
+    },
+    "items": [{ "identifier": "text", "data": { "main": { "text": { "en": "Gradient band" } } } }]
+  },
+  {
+    "identifier": "hero",
+    "data": {
+      "main": { "title": "Data Source Hero" }
+    },
+    "items": [
+      {
+        "identifier": "text",
+        "props": { "role": "title" },
+        "data": { "main": { "text": { "en": "CMS content" } }, "dataSource": { "kind": "cms", "query": "pages" } }
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+// LogoCloud section — grayscale-on-hover (main['grayscale-hover'], default on).
+// readClasses() pushes `pb-logocloud--grayscale` on the section root when
+// enabled; all 3 adapters share this one rule instead of each hand-rolling
+// filter/opacity CSS.
+.pb-logocloud--grayscale .pb-logo-img {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition:
+    filter 0.25s ease,
+    opacity 0.25s ease;
+
+  &:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,19 @@
+// Steps section — the connector: a dashed line between horizontal steps (not
+// after the last one). (StepItem's own icon/number styling lives in the
+// StepItem block partial.)
+.pb-steps-connector > .pb-steps-col {
+  position: relative;
+}
+// Only when steps are actually in a row. The connector protrudes past its column (`right: -8px`)
+// to reach the neighbour — on a narrow screen steps stack, there is no right neighbour, and the
+// same overhang makes the page wider than the screen. Threshold matches `pb-col-md-*`.
+@container pb-canvas (min-width: 768px) {
+  .pb-steps-connector > .pb-steps-col:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    inset-inline-end: -8px;
+    width: 16px;
+    border-top: 2px dashed #cbd5e1;
+  }
+}

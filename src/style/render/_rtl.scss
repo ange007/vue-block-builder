@@ -1,0 +1,17 @@
+// Right-to-left pages. The renderer (and the editor canvas) set `dir` on their root; layout that is about reading
+// direction uses logical properties (inset-inline-*, margin-inline-*, text-align: start/end), so only what a
+// logical property cannot express is here: glyphs that point somewhere ("previous", "next", "go on") are mirrored.
+
+[dir="rtl"] {
+  // The slider's arrows keep their vertical centring (translateY) and flip horizontally.
+  .pb-slider-prev,
+  .pb-slider-next {
+    transform: translateY(-50%) scaleX(-1);
+  }
+
+  // An icon or glyph that points in the reading direction (an arrow after a link text, a "next" chevron).
+  .pb-dir-icon {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+}

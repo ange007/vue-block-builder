@@ -1,0 +1,63 @@
+<template>
+  <pb-element :id="id" :element="element">
+    <section
+      v-if="!dataList.hideSection"
+      :class="['pb-section', ...readClasses()]"
+      v-bind="readAttrs()"
+      :style="readStyles()"
+    >
+      <div :class="size === 'full' ? 'tw-w-full tw-px-4' : 'tw-container tw-mx-auto tw-px-4'">
+        <div v-if="getMultiLangData('main.title', '')" class="tw-text-center tw-mb-12">
+          <section-title
+            class="tw-text-3xl tw-font-bold"
+            :html="safeHtml(getMultiLangData('main.title', ''))"
+            :tag="getData('main.title-tag', 'h2')"
+          />
+          <div
+            v-if="getMultiLangData('main.subtitle', '')"
+            class="tw-text-[var(--pb-color-muted,#6b7280)] tw-mt-3"
+            v-html="safeHtml(getMultiLangData('main.subtitle', ''))"
+          ></div>
+        </div>
+        <div
+          v-if="dataList.showList"
+          v-bind="dataList.listAttrs"
+          :class="`tw-grid tw-gap-8 tw-grid-cols-1 pb-grid-md-cols-${columns}`"
+          :style="gridStyle"
+        >
+          <component
+            :is="child.getRenderTemplate()"
+            v-for="child in itemList"
+            :id="child.getId()"
+            :key="child.getId()"
+            :element="child"
+          />
+        </div>
+        <pb-data-list-state :list="dataList" />
+      </div>
+    </section>
+  </pb-element>
+</template>
+
+<script lang="ts">
+import { defineComponent, computed } from 'vue';
+import { useBlock, blockProps } from '../../../composables/useBlock';
+import SectionTitle from '../SectionTitle.vue';
+import { useDataSource } from '../../../composables/useDataSource';
+
+export default defineComponent({
+  components: { SectionTitle },
+  props: blockProps,
+  setup(props) {
+    const block = useBlock(props);
+
+    const { list: dataList } = useDataSource(() => props.element);
+    const columns = computed(() => parseInt(block.getData('main.columns', '3')) || 3);
+    const gap = computed(() => block.getData('main.gap', 0));
+    const gridStyle = computed(() => (gap.value ? { gap: `${gap.value}px` } : {}));
+    const size = computed(() => block.getData('main.size', 'boxed'));
+
+    return { dataList, ...block, columns, gridStyle, size };
+  }
+});
+</script>

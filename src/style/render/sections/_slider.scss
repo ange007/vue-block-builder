@@ -1,0 +1,53 @@
+// Slider section carousel chrome — also reused by Testimonial's layout:'slider'
+// via useCarousel(), so both get the exact same look from one implementation.
+.pb-slider-container {
+  position: relative;
+}
+.pb-slider-wrapper {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 1rem;
+  scroll-behavior: smooth;
+}
+.pb-slide {
+  flex: 0 0 calc(100% / var(--slides-per-view, 1));
+  scroll-snap-align: start;
+}
+.pb-slider-prev,
+.pb-slider-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 2;
+}
+.pb-slider-prev {
+  inset-inline-start: 8px;
+}
+.pb-slider-next {
+  inset-inline-end: 8px;
+}
+.pb-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.pb-slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  background: #ccc;
+  cursor: pointer;
+}
+.pb-slider-dot.is-active {
+  background: #333;
+}

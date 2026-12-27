@@ -1,0 +1,23 @@
+# Build output and dependencies
+node_modules/
+dist/
+coverage/
+
+# Generated or vendored files
+package-lock.json
+page.schema.json
+eslint-suppressions.json
+PROJECT-MAP.md
+docs/TASKS/
+
+# Test reports and local tooling state
+test-results/
+tests/visual/playwright-report/
+tests/visual/ui-catalog/
+.idea/
+
+# Static HTML prototypes are reference material, not source
+prototypes/
+
+# Prose is edited by hand; Prettier would reflow tables and lists
+*.md

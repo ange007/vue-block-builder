@@ -1,0 +1,73 @@
+// Hero section — the `dark` variant contrast, the with-form lead-capture card,
+// and the split-media image sizing. Column structure itself lives in the render
+// template; this is the neutral, option-driven styling.
+.pb-hero--dark {
+  // NEUTRAL dark default only — no brand colour. A consumer's page sets its
+  // own background (any colour/gradient) via the section's additional.style in
+  // the schema; this class just guarantees readable contrast for the 'dark'
+  // variant (light body, crisp headings) whatever dark background is chosen.
+  background: #0f172a;
+  color: rgba(255, 255, 255, 0.72);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .pb-header,
+  .pb-hero-title {
+    color: #fff;
+  }
+
+  .text-muted,
+  .pb-text-muted {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+}
+.pb-hero-form-card {
+  background: #fff;
+  color: #111827;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+.pb-hero-form-input {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+  color: #111827;
+  background: #fff;
+}
+
+// The Image element defaults main.width/height to 50px (sane for an inline
+// content image dropped in a column) — inside the Hero's dedicated media slot
+// that reads as a broken thumbnail unless the manager sets explicit pixel
+// sizes. Make it fill/scale to the split-media column instead.
+.pb-hero-image-col img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.pb-hero-form-error {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: #b91c1c;
+}
+.pb-hero-form-message {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+.pb-hero-form-message--success {
+  color: #166534;
+}
+.pb-hero-form-message--error {
+  color: #b91c1c;
+}
+.pb-hero-form-card [aria-invalid="true"] {
+  border-color: #b91c1c;
+}

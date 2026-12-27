@@ -1,0 +1,395 @@
+{
+  "src/adapters/base/native.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/adapters/registry.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/adapters/vue3/bootstrap-vue3.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/adapters/vue3/tailwind-vue3.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/blocks/Card.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/blocks/PriceCard.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useAnimationObserver.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useBlock.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useClipboard.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useDataSource.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useElementActions.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useFocusOrderScanner.ts": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/composables/useImageBrowser.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useKeyboardShortcuts.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/composables/usePageBuilderI18n.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/composables/useProfileTrigger.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composables/useResponsiveData.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/composables/useThemeColor.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/core/BaseElement.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/core/BaseSchemaElement.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 2
+    },
+    "complexity": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 1
+    }
+  },
+  "src/core/BaseSection.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/core/SchemaParser.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/core/element/css.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/core/element/styles.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/core/sanitize.ts": {
+    "complexity": {
+      "count": 3
+    },
+    "max-depth": {
+      "count": 4
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor-inputs/BuilderImagePlugin.vue": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor-inputs/index.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/editor/ChildrenManager.vue": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor/CommandPalette.vue": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor/ContrastReportModal.vue": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/editor/ElementSidebar.vue": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/editor/InsertModal.vue": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/editor/LayersPanel.vue": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor/OptionsModal.vue": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor/ToolBar.vue": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/editor/optionsRemap.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/elements/Text.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/elements/render/native/Unknown.vue": {
+    "no-restricted-imports": {
+      "count": 1
+    }
+  },
+  "src/schema/fieldOptions.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/About.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/AnnouncementBar.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/BlogList.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Cards.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/CardsRow.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Contacts.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Cta.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Faq.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Features.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Footer.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Form.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/sections/Gallery.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Hero.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 2
+    }
+  },
+  "src/sections/LogoCloud.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Newsletter.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Price.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Section.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 2
+    }
+  },
+  "src/sections/Slider.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Statistics.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Team.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Testimonial.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/Timeline.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/VerticalCards.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/sections/render/bootstrap/Form.vue": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/sections/render/native/Form.vue": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/sections/variants/cta.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 2
+    }
+  },
+  "src/sections/variants/features.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 2
+    }
+  },
+  "src/sections/variants/hero.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 3
+    }
+  },
+  "src/store/selection.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/store/state.ts": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  }
+}

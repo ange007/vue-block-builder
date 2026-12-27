@@ -1,0 +1,636 @@
+// Editor entry point — loads the public render styles and adds the
+// editor-only chrome (sidebar form helpers, toolbar, in-place selection).
+//
+// `editor/style/tokens` declares the --pb-color-* :root defaults (and their dark overrides) that
+// every rule below reads via var(--pb-color-x, #fallback). It is imported only here: Render.vue
+// imports render.scss directly, since a rendered page has no editor chrome to theme.
+@import "../editor/style/tokens";
+@import "./render";
+
+$builder-hover-color: var(--pb-color-muted);
+$builder-highlight-color: var(--pb-color-fg);
+
+// Minimal canvas drag visuals over SortableJS default classes. The layers panel uses its own
+// .pb-layer-drag-* classes set via ghost-class / chosen-class.
+.sortable-chosen {
+  opacity: 0.4;
+}
+
+.sortable-ghost {
+  opacity: 0.5;
+  outline: 1px dashed var(--pb-color-primary, #0d6efd);
+}
+
+// Layers panel drop indicator: the compact tree needs a denser one than the canvas drag.
+.pb-layer-drag-ghost {
+  background: rgba(13, 110, 253, 0.12);
+  outline: 1px dashed var(--pb-color-primary, #0d6efd);
+  min-height: 28px;
+
+  > * {
+    visibility: hidden;
+  }
+}
+
+.pb-layer-drag-chosen {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+// Compact spacing for the element sidebar form (Style/Padding/Margins/Border)
+.pb-options {
+  .form-input-wrapper {
+    margin-bottom: var(--pb-spacing-md);
+  }
+  .form-label {
+    margin-bottom: var(--pb-spacing-xs);
+  }
+
+  .card {
+    margin-bottom: var(--pb-spacing-md);
+  }
+  .card-header {
+    padding: var(--pb-spacing-sm) var(--pb-spacing-md);
+    font-size: var(--pb-font-size-md);
+  }
+  .card-body {
+    padding: var(--pb-spacing-md);
+  }
+
+  // Structure inputs (collapsibles, columns) keep their wrapper tight
+  [data-is-structure="true"] .form-input-wrapper:last-child {
+    margin-bottom: 0;
+  }
+  .columns-wrapper .row {
+    margin-inline: calc(-1 * var(--pb-spacing-xs));
+  }
+  .columns-wrapper .row > [class*="col-"] {
+    padding-inline: var(--pb-spacing-xs);
+  }
+
+  // Unify section + accordion-item visual chrome — both should look like
+  // the same collapsible card. Native section adapter uses .section-card,
+  // accordion items use .accordion-item; mirror the styling here.
+  .section-wrapper-native {
+    margin-bottom: var(--pb-spacing-md);
+  }
+  .section-card {
+    border: 1px solid var(--pb-color-border, #dee2e6);
+    border-radius: var(--pb-radius-md, 0.375rem);
+    background-color: var(--pb-color-bg, #fff);
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--pb-spacing-sm, 0.375rem) var(--pb-spacing-md, 0.75rem);
+    background-color: var(--pb-color-surface-2, #f8f9fa);
+    border-bottom: 1px solid var(--pb-color-border, #dee2e6);
+    font-weight: 500;
+    font-size: var(--pb-font-size-md);
+    cursor: pointer;
+    &:hover {
+      background-color: var(--pb-color-surface-3, #e9ecef);
+    }
+  }
+  .section-title {
+    font-weight: 500;
+  }
+  .section-body {
+    padding: var(--pb-spacing-md, 0.75rem);
+  }
+
+  // Drop the bottom border-radius when section is collapsed so the
+  // header alone keeps full radius
+  .section-card:has(.section-body[style*="display: none"]) .section-header,
+  .section-card:has(.section-body[hidden]) .section-header {
+    border-bottom: 0;
+    border-radius: var(--pb-radius-md, 0.375rem);
+  }
+}
+
+// Fullscreen mode: pins the editor to the viewport with pure CSS (no Fullscreen API, so it works in
+// iframes). The body class set by the store stops the host page scrolling underneath.
+//
+// z-index defaults let the editor escape typical CMS shells (fixed nav bars are mostly 1031 or
+// less) while modals teleported to <body> still stack above; hosts override via the CSS variables.
+html.pb-fullscreen-host {
+  overflow: hidden;
+}
+// Specificity raised (html.class + 2 classes) and `!important` on the box-sizing properties:
+// fullscreen must win over a host layout rule of equal specificity (e.g. a
+// `.some-wrap .pb-editor-main { height: calc(...) }` sized for the embedded case), which could
+// otherwise win by source order and pin a height that neutralizes `inset:0`.
+html.pb-fullscreen-host .pb-editor-main.pb-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--pb-z-fullscreen, 2000);
+  background-color: var(--pb-color-bg, #fff);
+  height: 100vh !important;
+}
+
+// Boost portals so they render above the fullscreen editor wherever they are teleported.
+html.pb-fullscreen-host {
+  // BootstrapVue wraps each modal in `<div id="…___BV_modal_outer_">` (z-index 1040) that forms its
+  // own stacking context, which would clip the inner .modal (z:2055) below the editor (z:2000).
+  [id$="___BV_modal_outer_"] {
+    z-index: var(--pb-z-fullscreen-modal-outer, 2050) !important;
+  }
+  .modal-backdrop,
+  .b-sidebar-backdrop {
+    z-index: var(--pb-z-fullscreen-backdrop, 2050) !important;
+  }
+  .modal,
+  .b-sidebar,
+  .b-sidebar-outer {
+    z-index: var(--pb-z-fullscreen-modal, 2055) !important;
+  }
+  // Tooltips / popovers / dropdowns above modal stack
+  .tooltip,
+  .popover,
+  .dropdown-menu.show {
+    z-index: var(--pb-z-fullscreen-overlay, 2080) !important;
+  }
+}
+
+// Preview mode — hide all editor chrome so the canvas matches what the
+// rendered page will look like after save. Toggleable from the toolbar
+// (eye icon). Toolbar itself stays visible so the user can toggle back.
+.pb-editor-main.pb-preview-mode {
+  .pb-base-element {
+    margin-bottom: 0 !important;
+    &::before {
+      display: none !important;
+    }
+    &.hover,
+    &.pb-selected {
+      box-shadow: none !important;
+      outline: none !important;
+      &::before {
+        outline: none !important;
+      }
+    }
+    section:empty,
+    header:empty,
+    footer:empty,
+    form:empty,
+    div.container:empty,
+    .row:empty,
+    .pb-column-items:empty {
+      min-height: 0 !important;
+      &::before {
+        content: none !important;
+        outline: none !important;
+      }
+    }
+  }
+  .pb-element-tools,
+  .pb-element-tools-header,
+  .pb-element-infobar,
+  .pb-section-divider,
+  .pb-add-section,
+  .pb-section-add-button,
+  .pb-layers-panel,
+  .pb-sidebar-push,
+  .pb-options {
+    display: none !important;
+  }
+  // Restore default editor padding around section rows
+  .pb-editor .row,
+  .pb-editor .row > .col,
+  .pb-editor .row > [class*="col-"] {
+    padding: 0 !important;
+  }
+}
+
+.pb-editor-main {
+  // Vertical layout: toolbar pinned on top, shell takes the rest.
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+
+  > .pb-toolbar-card {
+    flex-shrink: 0;
+  }
+
+  // Editor shell: canvas + (optional inline) sidebar.
+  // In drawer mode, sidebar overlays via BSidebar — shell stays single-column.
+  // In push mode, ElementSidebar.vue renders an <aside class="pb-sidebar-push">
+  // inside .pb-shell and naturally takes its width.
+  .pb-shell {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pb-shell > .pb-canvas-area,
+  .pb-shell > pb-canvas-frame,
+  .pb-shell > .pb-canvas-area-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-y: auto;
+  }
+
+  .pb-add-section {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .pb-toolbar-card {
+    position: sticky;
+    top: 0;
+    z-index: var(--pb-z-toolbar);
+    background-color: var(--pb-color-bg);
+    border: 1px solid var(--pb-color-fg);
+    border-radius: var(--pb-radius-md);
+
+    .card-body {
+      padding: var(--pb-spacing-md);
+    }
+  }
+
+  .pb-element-tools {
+    direction: ltr;
+    color: var(--pb-color-fg);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pb-spacing-xs);
+    position: absolute;
+    padding: 0;
+    z-index: var(--pb-z-toolbar);
+    background-color: var(--pb-color-bg);
+    border: 1px solid var(--pb-color-fg);
+    border-radius: var(--pb-radius-md);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    padding: var(--pb-spacing-xs);
+
+    &.top {
+      top: -36px;
+      left: 0;
+    }
+    &.bottom {
+      bottom: -36px;
+      left: 0;
+    }
+
+    &.left {
+      left: -8px;
+      top: 0;
+      transform: translateX(-100%);
+    }
+    &.left-fixed {
+      position: fixed;
+      top: 60px;
+      left: 16px;
+    }
+
+    &.right {
+      right: -8px;
+      top: 0;
+      transform: translateX(100%);
+    }
+    &.right-fixed {
+      position: fixed;
+      top: 60px;
+      right: 16px;
+    }
+
+    .pb-element-tools-header {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 var(--pb-spacing-sm);
+      font-size: var(--pb-font-size-sm);
+      font-weight: 500;
+      color: var(--pb-color-fg);
+      white-space: nowrap;
+      border-right: 1px solid var(--pb-color-border, #e5e7eb);
+      margin-right: var(--pb-spacing-xs);
+    }
+  }
+
+  .pb-editor {
+    .pb-empty-canvas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      padding: var(--pb-spacing-xl, 2rem);
+      border: 2px dashed var(--pb-color-border, #d0d4dc);
+      border-radius: var(--pb-radius-md, 8px);
+      background: var(--pb-color-bg-soft, #fafbfc);
+      margin: var(--pb-spacing-lg, 1rem);
+    }
+
+    .pb-empty-canvas__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--pb-spacing-sm, 0.375rem);
+    }
+
+    .row > .col,
+    .row > [class*="col-"] {
+      min-height: 100%;
+
+      & > .pb-base-element {
+        min-height: 100%;
+      }
+    }
+
+    .row,
+    .row > .col > .pb-base-element,
+    .row > [class*="col-"] > .pb-base-element {
+      padding: 5px;
+    }
+
+    .pb-base-element {
+      position: relative;
+      outline: none;
+      margin-bottom: 5px;
+
+      &.hover,
+      &.pb-selected {
+        &::before {
+          content: "";
+          position: absolute;
+          display: inline-block;
+          top: 0px;
+          left: 0px;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      &.hover {
+        box-shadow:
+          inset -1px 0px 20px 0px rgba(232, 237, 250, 0.5),
+          -1px 0px 10px 0px rgba(0, 0, 0, 0.3);
+
+        transition:
+          box-shadow 0.2s ease-out,
+          outline 0.4s ease-out,
+          background-color 0.2s ease-in;
+
+        &::before {
+          outline: 1px dashed $builder-hover-color;
+        }
+      }
+
+      &.pb-selected {
+        &::before {
+          outline: 2px dashed $builder-highlight-color;
+        }
+      }
+
+      &:empty {
+        min-height: 20px;
+        min-width: 20px;
+      }
+
+      section,
+      header,
+      footer,
+      form,
+      div.container,
+      .row,
+      .row > .col,
+      .row > [class*="col-"],
+      .pb-column-items {
+        &:empty {
+          min-height: 150px;
+          min-width: 50px;
+
+          &::before {
+            content: "ADD ELEMENTS HERE";
+            color: $builder-hover-color;
+            display: inline-block;
+            outline: 2px dashed $builder-hover-color;
+            outline-color: invert;
+            outline-offset: -5px;
+            mix-blend-mode: exclusion;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            line-height: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding: 0 15px;
+          }
+        }
+      }
+
+      section,
+      .row {
+        &:empty::before {
+          content: "ADD COLUMN";
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+// Status bar — fixed-height info strip at bottom of editor.
+// 3-column grid: device (left), save (center), breadcrumb (right).
+// Hidden in preview mode (v-if on component) and on narrow viewports.
+.pb-status-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  column-gap: var(--pb-spacing-md);
+  flex-shrink: 0;
+  height: 28px;
+  // Above the scrolling canvas: the strip owns its row, nothing the preview draws may run under the label.
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--pb-spacing-md);
+  font-size: var(--pb-font-size-sm, 0.75rem);
+  color: var(--pb-color-muted);
+  background-color: var(--pb-color-bg);
+  border-top: 1px solid var(--pb-color-border, #e5e7eb);
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+
+  &__device,
+  &__save,
+  &__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--pb-spacing-xs);
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__device {
+    justify-self: start;
+  }
+
+  &__save {
+    justify-self: center;
+  }
+
+  &__notice {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: var(--pb-spacing-xs);
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__notice-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__notice-undo {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--pb-color-primary, #0d6efd);
+    font-size: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__notice-close {
+    padding: 0 2px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.6;
+    flex-shrink: 0;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &__breadcrumb {
+    justify-self: end;
+  }
+
+  &__dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &.is-dirty {
+      background-color: var(--pb-color-warning, #f59e0b);
+    }
+    &.is-saved {
+      background-color: var(--pb-color-success, #10b981);
+    }
+    &.is-sent {
+      background-color: var(--pb-color-muted, #94a3b8);
+    }
+    &.is-saving {
+      background-color: var(--pb-color-primary, #3b82f6);
+    }
+    &.is-failed {
+      background-color: var(--pb-color-danger, #ef4444);
+    }
+  }
+
+  &__retry {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &__sep {
+    opacity: 0.4;
+    flex-shrink: 0;
+  }
+
+  &__seg {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+    flex-shrink: 1;
+
+    &:hover {
+      color: var(--pb-color-primary, #0d6efd);
+      text-decoration: underline;
+    }
+  }
+
+  &__empty {
+    opacity: 0.4;
+  }
+}
+
+// Right-click context menu for page-builder elements.
+// Rendered at fixed viewport position (clientX/Y from contextmenu event).
+.pb-ctx-menu {
+  position: fixed;
+  z-index: var(--pb-z-fullscreen-overlay, 2080);
+  min-width: 160px;
+  padding: var(--pb-spacing-xs, 0.25rem) 0;
+  background-color: var(--pb-color-bg, #fff);
+  border: 1px solid var(--pb-color-border, #e5e7eb);
+  border-radius: var(--pb-radius-md, 0.375rem);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  user-select: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--pb-spacing-sm, 0.375rem);
+    width: 100%;
+    padding: var(--pb-spacing-xs, 0.25rem) var(--pb-spacing-md, 0.5rem);
+    border: none;
+    background: none;
+    color: var(--pb-color-fg);
+    font-size: var(--pb-font-size-sm, 0.875rem);
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: var(--pb-color-hover, rgba(0, 0, 0, 0.05));
+    }
+
+    &--danger {
+      color: var(--pb-color-danger, #dc3545);
+    }
+  }
+
+  &__sep {
+    height: 1px;
+    margin: var(--pb-spacing-xs, 0.25rem) 0;
+    background-color: var(--pb-color-border, #e5e7eb);
+  }
+}

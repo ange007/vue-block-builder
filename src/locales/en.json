@@ -1,0 +1,1636 @@
+{
+  "page-builder": {
+    "title": "Page Builder",
+    "dialogs": {
+      "before-remove": {
+        "title": "Remove Confirmation",
+        "message": "Are you sure you want to delete this element?",
+        "confirm": "Yes"
+      }
+    },
+    "options-modal": {
+      "title": "Settings",
+      "buttons": {
+        "save": "Save",
+        "cancel": "Cancel"
+      },
+      "main": {
+        "title": "Main",
+        "inputs": {
+          "title": "Title",
+          "slug": "Slug",
+          "status": "Status",
+          "lang": "Language",
+          "show-in-menu": "Show In Menu",
+          "page-size": "Page Size",
+          "show_in_menu": "Show In Menu",
+          "rtl": "RTL Direction (right-to-left)"
+        }
+      },
+      "custom": {
+        "title": "Custom",
+        "inputs": {
+          "style": "Style",
+          "classes": "Classes"
+        }
+      },
+      "seo": {
+        "title": "SEO",
+        "inputs": {
+          "title": "Title"
+        }
+      }
+    },
+    "toolbar": {
+      "options": "Settings",
+      "layers": "Layers",
+      "save": "Save",
+      "reset": "Reset",
+      "undo": "Undo",
+      "redo": "Redo",
+      "history": "History",
+      "preview": "Preview",
+      "fullscreen": "Fullscreen",
+      "rtl": "Toggle RTL",
+      "theme-toggle": "Toggle profile",
+      "theme-switcher": "Switch profile",
+      "more": "More tools"
+    },
+    "history": {
+      "panel-title": "Page History",
+      "empty": "No history yet",
+      "current": "Current",
+      "recovery-prompt": "Unsaved changes from {ago}. Restore?",
+      "recovery-restore": "Restore",
+      "recovery-discard": "Discard",
+      "recovery-modal-history-title": "Restore saved session?",
+      "recovery-modal-history-body": "Found {n} saved state(s), last saved {ago}.",
+      "recovery-modal-history-ok": "Restore from history",
+      "recovery-modal-history-cancel": "Load from database",
+      "recovery-modal-draft-title": "Unsaved changes found",
+      "recovery-modal-draft-body": "Unsaved changes from {ago}.",
+      "recovery-modal-draft-ok": "Restore",
+      "recovery-modal-draft-cancel": "Discard",
+      "time-just-now": "just now",
+      "time-minutes-ago": "{m}m ago",
+      "load-from-history-prompt": "Found {n} saved history state(s), last: {ago}.\n\nOK = restore from history\nCancel = load from database (clears history)"
+    },
+    "device": {
+      "label": "Device preview",
+      "desktop": "Desktop",
+      "tablet": "Tablet",
+      "mobile": "Mobile"
+    },
+    "responsive": {
+      "hidden": "Hidden on this device",
+      "inherit": "Inherit",
+      "override-tooltip": "This field has overrides on smaller breakpoints"
+    },
+    "sections": {
+      "actions": {
+        "add": "Add Section",
+        "add-empty": "Add Empty Section"
+      },
+      "hero": {
+        "title": "Hero",
+        "description": "Landing hero section",
+        "variants": {
+          "split-dark": {
+            "label": "Split · Dark",
+            "description": "Badge, headline and CTA buttons beside a media column on a deep gradient."
+          },
+          "centered-dark": {
+            "label": "Centered · Dark",
+            "description": "Focused, centered statement on a deep gradient — no media, maximum message."
+          },
+          "minimal-light": {
+            "label": "Minimal · Light",
+            "description": "Quiet editorial opener — left-aligned type on a clean background."
+          }
+        },
+        "fields": {
+          "variant": {
+            "title": "Variant",
+            "items": {
+              "split-media": "Split w/ Media",
+              "centered": "Centered",
+              "with-form": "With Form",
+              "dark": "Dark"
+            }
+          },
+          "image-position": {
+            "title": "Image Position",
+            "items": {
+              "left": "Left",
+              "right": "Right"
+            }
+          },
+          "content-max-width": "Content Max Width (px)",
+          "form-submit-label": "Form Submit Button Label",
+          "form-success-message": "Message after sending",
+          "form-error-message": "Message when sending fails"
+        },
+        "form": {
+          "title": "Contact form",
+          "required": "This field is required.",
+          "invalid-email": "Enter a valid email address.",
+          "sending": "Sending…",
+          "success": "Thank you! We will be in touch.",
+          "error": "The message could not be sent. Please try again.",
+          "not-connected": "Preview: the form is not connected to a backend (pass on-form-submit to the renderer).",
+          "name": "Name",
+          "email": "Email",
+          "company": "Company"
+        }
+      },
+      "cta": {
+        "title": "CTA Section",
+        "description": "Call to action",
+        "variants": {
+          "gradient-banner": {
+            "label": "Gradient Banner",
+            "description": "Full-width closing band on a deep gradient with light text and a strong CTA."
+          },
+          "split-image": {
+            "label": "Split with Image",
+            "description": "Copy and CTA beside a media column — softer than a full band."
+          }
+        },
+        "fields": {
+          "variant": {
+            "title": "Variant",
+            "items": {
+              "band": "Band (full-width)",
+              "boxed": "Boxed",
+              "split-image": "Split w/ Image"
+            }
+          }
+        }
+      },
+      "features": {
+        "variants": {
+          "three-bordered": {
+            "label": "Three Cards · Bordered",
+            "description": "Headline plus three bordered feature cards with hover lift and staggered reveal."
+          },
+          "six-elevated": {
+            "label": "Six Cards · Elevated",
+            "description": "Dense two-row grid of six elevated cards on a soft background."
+          }
+        },
+        "fields": {
+          "children-label": "Features",
+          "card-style": {
+            "title": "Card Style",
+            "items": {
+              "none": "None (plain)",
+              "bordered": "Bordered",
+              "elevated": "Elevated"
+            }
+          }
+        }
+      },
+      "cards": {
+        "title": "Cards Grid",
+        "description": "Grid of cards",
+        "fields": {
+          "cards": "Cards",
+          "title": "Title",
+          "subtitle": "Subtitle"
+        }
+      },
+      "vertical-cards": {
+        "title": "Vertical Cards",
+        "description": "Vertical card list",
+        "fields": {
+          "cards": "Cards",
+          "title": "Title",
+          "divider": "Divider Between Items"
+        }
+      },
+      "about": {
+        "title": "About",
+        "description": "Alternating image & text",
+        "fields": {
+          "image-position-alternate": "Alternate Image Position",
+          "items": "Items",
+          "items-image": "Image URL",
+          "items-title": "Title",
+          "items-content": "Content",
+          "items-add-button": "Add Item"
+        }
+      },
+      "faq": {
+        "title": "FAQ",
+        "description": "Accordion FAQ",
+        "fields": {
+          "title": "Title",
+          "accordion-mode": {
+            "title": "Accordion Mode",
+            "items": {
+              "single": "Single Open",
+              "multi": "Multiple Open"
+            }
+          },
+          "variant": {
+            "title": "Variant",
+            "items": {
+              "boxed": "Boxed",
+              "flush": "Flush"
+            }
+          },
+          "questions": "Questions",
+          "json-ld": "Structured data (FAQPage JSON-LD for search engines)"
+        }
+      },
+      "price": {
+        "title": "Pricing",
+        "description": "Pricing plans",
+        "fields": {
+          "children-label": "Plans",
+          "children-flag-popular": "Popular",
+          "title": "Title",
+          "subtitle": "Subtitle",
+          "highlight-popular": "Highlight Popular Plan",
+          "billing-toggle": "Enable Monthly/Yearly Toggle"
+        }
+      },
+      "statistics": {
+        "title": "Statistics",
+        "description": "Key stats grid",
+        "fields": {
+          "card-variant": {
+            "title": "Card Variant",
+            "items": {
+              "filled": "Filled",
+              "outline": "Outline",
+              "plain": "Plain"
+            }
+          },
+          "count-up": "Count Up on Scroll",
+          "stats": {
+            "title": "Stats",
+            "value": "Value",
+            "label": "Label",
+            "icon": "Icon",
+            "color": "Color",
+            "add-button": "Add Stat"
+          }
+        }
+      },
+      "slider": {
+        "title": "Slider",
+        "description": "Image slider",
+        "fields": {
+          "slides": "Slides",
+          "arrows": "Show Arrows",
+          "dots": "Show Dots",
+          "autoplay": "Autoplay",
+          "loop": "Loop",
+          "slides-per-view": "Slides Per View"
+        },
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "slide": "Slide"
+      },
+      "testimonial": {
+        "title": "Testimonials",
+        "description": "Customer testimonials grid",
+        "fields": {
+          "testimonials": "Testimonials",
+          "title": "Title",
+          "subtitle": "Subtitle",
+          "layout": {
+            "title": "Layout",
+            "items": {
+              "grid": "Grid",
+              "slider": "Slider"
+            }
+          }
+        }
+      },
+      "team": {
+        "title": "Team",
+        "description": "Team members grid",
+        "fields": {
+          "team-members": "Team Members",
+          "title": "Title",
+          "subtitle": "Subtitle"
+        }
+      },
+      "newsletter": {
+        "title": "Newsletter",
+        "description": "Email subscription form",
+        "fields": {
+          "placeholder": "Input Placeholder",
+          "success-text": "Success Message",
+          "action": "Form Action URL"
+        },
+        "email-label": "Email address"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "description": "Address, phone, email, map",
+        "fields": {
+          "address": "Address",
+          "phone": "Phone",
+          "email": "Email",
+          "map-url": "Google Maps Embed URL",
+          "social": "Social Links",
+          "social-platform": {
+            "title": "Platform",
+            "items": {
+              "facebook": "Facebook",
+              "instagram": "Instagram",
+              "twitter": "Twitter/X",
+              "linkedin": "LinkedIn",
+              "youtube": "YouTube",
+              "tiktok": "TikTok",
+              "telegram": "Telegram",
+              "other": "Other"
+            }
+          },
+          "social-url": "URL",
+          "social-add-button": "Add Social",
+          "json-ld": "Structured data (Organization / LocalBusiness JSON-LD for search engines)",
+          "json-ld-type": {
+            "title": "Structured data type",
+            "items": {
+              "organization": "Organization",
+              "localbusiness": "Local business"
+            }
+          },
+          "json-ld-name": "Organization name (required for structured data)",
+          "json-ld-url": "Website URL (structured data)"
+        }
+      },
+      "logo-cloud": {
+        "title": "Logo Cloud",
+        "description": "Partner / client logo grid",
+        "fields": {
+          "grayscale-hover": "Grayscale → Color on Hover",
+          "logos": "Logos",
+          "logos-image": "Image URL",
+          "logos-alt": "Alt Text",
+          "logos-link": "Link URL (optional)",
+          "logos-add-button": "Add Logo"
+        }
+      },
+      "footer": {
+        "title": "Footer",
+        "description": "Page footer with columns and copyright",
+        "fields": {
+          "children-label": "Columns",
+          "brand": "Brand / Logo Text",
+          "brand-logo": "Brand Logo URL",
+          "copyright": "Copyright Text",
+          "social": "Social Links",
+          "social-platform": {
+            "title": "Platform",
+            "items": {
+              "facebook": "Facebook",
+              "instagram": "Instagram",
+              "twitter": "Twitter/X",
+              "linkedin": "LinkedIn",
+              "youtube": "YouTube",
+              "telegram": "Telegram",
+              "other": "Other"
+            }
+          },
+          "social-url": "URL",
+          "social-add-button": "Add Social"
+        }
+      },
+      "announcement-bar": {
+        "fields": {
+          "bg-variant": {
+            "title": "Background",
+            "items": {
+              "custom": "Custom…"
+            }
+          },
+          "bg-color": "Background Color",
+          "text-color": "Text Color",
+          "dismissible": "Show Close Button",
+          "storage-key": "Storage Key (for dismissal persistence)"
+        }
+      },
+      "blog-list": {
+        "fields": {
+          "posts": "Posts"
+        }
+      },
+      "feature-rows": {
+        "fields": {
+          "rows": "Rows"
+        }
+      },
+      "form": {
+        "fields": {
+          "fields": "Fields",
+          "fields-type": {
+            "title": "Field Type",
+            "items": {
+              "text": "Text",
+              "email": "Email",
+              "tel": "Phone",
+              "url": "URL",
+              "number": "Number",
+              "date": "Date",
+              "select": "Select",
+              "checkbox": "Checkbox",
+              "textarea": "Textarea",
+              "file": "File upload",
+              "image": "Image upload",
+              "hidden": "Hidden (tracking)",
+              "iframe": "Iframe embed (display only)"
+            }
+          },
+          "fields-label": "Label",
+          "fields-placeholder": "Placeholder",
+          "fields-required": "Required",
+          "fields-options": "Options (comma-sep, for Select)",
+          "fields-accept": "Accept (file/image, e.g. image/*)",
+          "fields-src": "Src URL (iframe)",
+          "fields-step": "Step (multi-step wizard)",
+          "fields-show-if-key": "Show If — field key",
+          "fields-show-if-equals": "Show If — equals",
+          "fields-add-button": "+ Add Field",
+          "submit-label": "Submit Button Label",
+          "action-type": {
+            "title": "Action",
+            "items": {
+              "none": "None (JS only)",
+              "webhook": "Webhook POST",
+              "email": "Email (mailto)"
+            }
+          },
+          "action-url": "Webhook URL / Email Address",
+          "success-message": "Success Message",
+          "multi-step": "Multi-step wizard (uses field \"step\" for grouping)"
+        }
+      },
+      "gallery": {
+        "fields": {
+          "layout": {
+            "title": "Layout",
+            "items": {
+              "grid": "Grid",
+              "masonry": "Masonry"
+            }
+          },
+          "images": "Images",
+          "images-src": "Image URL",
+          "images-alt": "Alt Text",
+          "images-caption": "Caption (optional)",
+          "images-add-button": "Add Image"
+        }
+      },
+      "pricing-table": {
+        "fields": {
+          "plan-name": "Plan Name",
+          "plan-price": "Price",
+          "plan-period": "Billing Period",
+          "plan-period-placeholder": "/mo, /year, one-time…",
+          "plan-popular": "Highlight as Popular",
+          "plan-cta-text": "Button Text",
+          "plan-cta-url": "Button URL",
+          "title": "Title",
+          "billing-toggle": "Show Month/Year Toggle",
+          "plan1-label": "Plan 1",
+          "plan2-label": "Plan 2",
+          "plan3-label": "Plan 3",
+          "features": "Feature Rows",
+          "features-label": "Feature",
+          "features-value-1": "Plan 1 Value",
+          "features-value-2": "Plan 2 Value",
+          "features-value-3": "Plan 3 Value",
+          "features-add-button": "Add Feature Row",
+          "features-value-placeholder": "yes / no / 5 / ∞"
+        }
+      },
+      "section": {
+        "fields": {
+          "vertical-align": {
+            "items": {
+              "stretch": "Stretch"
+            }
+          }
+        }
+      },
+      "steps": {
+        "fields": {
+          "steps": "Steps",
+          "layout": {
+            "title": "Layout",
+            "items": {
+              "horizontal": "Horizontal",
+              "vertical": "Vertical"
+            }
+          },
+          "connector": "Connector Line",
+          "numbered": "Show Step Numbers"
+        }
+      },
+      "timeline": {
+        "fields": {
+          "events": "Events"
+        }
+      },
+      "search": {
+        "title": "Search",
+        "description": "Search form",
+        "required": "This field is required.",
+        "submit": "Search",
+        "loading": "Loading suggestions",
+        "results": "{count} suggestions available",
+        "no-results": "No matches",
+        "fields": {
+          "title": "Title",
+          "subtitle": "Subtitle",
+          "variant": {
+            "title": "Variant",
+            "items": {
+              "card": "Card over the background",
+              "stacked": "Stacked, no card"
+            }
+          },
+          "fields": "Fields",
+          "add-field": "Add field",
+          "field-key": "Key",
+          "field-key-help": "The name used in the URL templates, e.g. service for {service}. The name locale is taken: {locale} is always the page language.",
+          "field-label": "Label",
+          "field-placeholder": "Placeholder",
+          "field-type": "Type",
+          "field-type-help": "text, select, autocomplete, or the name of an input plugin the site registered.",
+          "field-required": "Required",
+          "field-required-message": "Message when empty",
+          "field-options": "Options",
+          "field-options-help": "One per line: value|label (or just the value). For select and autocomplete.",
+          "field-options-url": "Options endpoint",
+          "field-options-url-help": "Optional. The typed text is added as ?q=... (or put {q} in the URL). Used on the client only.",
+          "field-query-param": "Query parameter",
+          "field-result-path": "Path to the rows in the response",
+          "field-value-key": "Row field for the value",
+          "field-label-key": "Row field for the label",
+          "field-min-chars": "Characters before asking",
+          "submit-label": "Button text",
+          "submit-url": "Result URL template",
+          "submit-url-help": "Use the field keys as placeholders, e.g. /{locale}/{service}/{settlement}; {locale} is the page language. Values are URL-encoded.",
+          "submit-fallbacks": "Fallback URL templates",
+          "submit-fallbacks-help": "One per line, in order. Used when the main template has a field that is empty, e.g. /{locale}/{service}.",
+          "trust-text": "Line under the button"
+        }
+      },
+      "link-list": {
+        "title": "Link list",
+        "description": "A titled grid of links",
+        "empty": "Add links in the settings, or connect a data source. A link list with no links is not shown to visitors.",
+        "fields": {
+          "title": "Title",
+          "subtitle": "Subtitle",
+          "columns": "Columns (from 768px)",
+          "items": {
+            "title": "Links",
+            "label": "Text",
+            "url": "Address",
+            "url-help": "A path, a full address, mailto: or tel:. Anything else is not linked.",
+            "badge": "Badge",
+            "badge-help": "A count or a hint after the text, e.g. 124 firms.",
+            "icon": "Icon",
+            "add-button": "Add link"
+          },
+          "show-all-label": "\"Show all\" text",
+          "show-all-url": "\"Show all\" address",
+          "show-all-url-help": "Leave empty for no \"show all\" link."
+        }
+      },
+      "comparison": {
+        "title": "Comparison",
+        "description": "Options compared on rows of criteria",
+        "empty": "Add at least one column and one row in the settings. A comparison with nothing to compare is not shown to visitors.",
+        "fields": {
+          "title": "Title",
+          "subtitle": "Subtitle",
+          "columns": {
+            "title": "Columns",
+            "name": "Title",
+            "highlight": "Recommended side",
+            "note": "Note",
+            "add-button": "Add column"
+          },
+          "rows": {
+            "title": "Rows",
+            "criterion": "Criterion",
+            "values": "Values",
+            "values-help": "One line per column, in the order of the columns: check, cross, dash, or a short text.",
+            "add-button": "Add row"
+          },
+          "criteria-header": "Header of the criteria column",
+          "highlight-label": "Text of the recommended badge",
+          "yes-label": "Spoken text of a check",
+          "mark-label-help": "What a screen reader says instead of the mark. Empty: Yes / No / Not specified in the page language.",
+          "no-label": "Spoken text of a cross",
+          "none-label": "Spoken text of a dash"
+        }
+      },
+      "table": {
+        "title": "Table",
+        "description": "A data table",
+        "empty": "Add columns and rows in the settings, or connect a data source. A table with no rows is not shown to visitors.",
+        "fields": {
+          "title": "Title",
+          "subtitle": "Subtitle",
+          "caption": "Caption",
+          "caption-help": "Shown above the table. Empty: the title names the table for assistive technology.",
+          "columns": {
+            "title": "Columns",
+            "key": "Key",
+            "key-help": "The field of a row this column shows; also the name in the data source mapping.",
+            "header": "Header",
+            "format": {
+              "title": "Format",
+              "items": {
+                "text": "Text",
+                "number": "Number",
+                "currency": "Currency",
+                "link": "Link"
+              }
+            },
+            "align": {
+              "title": "Alignment",
+              "items": {
+                "left": "Left",
+                "center": "Center",
+                "right": "Right"
+              }
+            },
+            "currency": "Currency code",
+            "currency-help": "ISO code, e.g. EUR or UAH. For the Currency format.",
+            "decimals": "Decimals",
+            "decimals-help": "Empty: none for whole amounts, up to the currency's own for the rest.",
+            "link-text": "Link text",
+            "add-button": "Add column"
+          },
+          "rows": "Rows",
+          "rows-help": "One row per line, cells separated by | in the order of the columns. A link cell is an address.",
+          "row-header": "First column heads each row",
+          "striped": "Zebra stripes",
+          "sticky-header": "Sticky header"
+        }
+      }
+    },
+    "section": {
+      "column": "Column",
+      "columns": "Columns",
+      "add-column": "Add Column",
+      "size": "Size",
+      "min-height": "Min Height"
+    },
+    "price-card": {
+      "group": {
+        "content": "Content",
+        "pricing": "Pricing",
+        "status": "Status",
+        "benefits": "Benefits"
+      }
+    },
+    "section-card": {
+      "header": "Header",
+      "content": "Content",
+      "with-bg": "With Background"
+    },
+    "blocks": {
+      "faq-item": {
+        "title": "FAQ Item",
+        "fields": {
+          "question": "Question",
+          "answer": "Answer"
+        }
+      },
+      "price-card": {
+        "title": "Pricing Card",
+        "fields": {
+          "title": "Plan Name",
+          "subtitle": "Subtitle",
+          "price": "Price (monthly)",
+          "currency": "Currency",
+          "period": "Period (monthly)",
+          "price-yearly": "Price (yearly)",
+          "period-yearly": "Period (yearly)",
+          "popular": "Popular / Highlighted",
+          "badge": "Badge",
+          "badge-placeholder": "Free, Most popular, …",
+          "benefits": "Benefits",
+          "benefits-add-button": "Add Benefit",
+          "button": "Button",
+          "button-text": "Button Text",
+          "button-url": "Button URL",
+          "button-variant": {
+            "title": "Button Variant",
+            "items": {
+              "outline-primary": "Outline"
+            }
+          }
+        }
+      },
+      "slide-item": {
+        "title": "Slide",
+        "fields": {
+          "image": "Image URL",
+          "title": "Title",
+          "caption": "Caption"
+        }
+      },
+      "testimonial-item": {
+        "title": "Testimonial",
+        "fields": {
+          "quote": "Quote",
+          "author": "Author Name",
+          "role": "Author Role / Company",
+          "avatar": "Avatar Image URL",
+          "rating": "Rating (0–5)"
+        }
+      },
+      "team-member": {
+        "title": "Team Member",
+        "fields": {
+          "photo": "Photo URL",
+          "name": "Name",
+          "role": "Role / Position",
+          "bio": "Bio",
+          "linkedin": "LinkedIn URL",
+          "twitter": "Twitter / X URL",
+          "github": "GitHub URL"
+        }
+      },
+      "footer-column": {
+        "title": "Footer Column",
+        "fields": {
+          "title": "Column Title",
+          "links": "Links",
+          "links-label": "Label",
+          "links-url": "URL",
+          "links-add-button": "Add Link"
+        }
+      },
+      "blog-post": {
+        "fields": {
+          "image": "Cover Image URL",
+          "category": "Category",
+          "date": "Date",
+          "title": "Title",
+          "excerpt": "Excerpt",
+          "url": "Read More URL",
+          "author": "Author"
+        }
+      },
+      "card": {
+        "fields": {
+          "custom-option": "Custom…",
+          "image-position": {
+            "title": "Image Position",
+            "items": {
+              "top": "Top"
+            }
+          },
+          "shadow": {
+            "title": "Shadow",
+            "items": {
+              "sm": "Small",
+              "md": "Medium",
+              "lg": "Large"
+            }
+          },
+          "border-radius": "Border Radius (px)",
+          "hover-effect": {
+            "title": "Hover Effect",
+            "items": {
+              "lift": "Lift",
+              "scale": "Scale",
+              "glow": "Glow"
+            }
+          },
+          "border-variant": "Border Color",
+          "bg-variant": "Background Color",
+          "text-variant": "Text Color"
+        }
+      },
+      "feature-row": {
+        "fields": {
+          "media": "Media Image",
+          "badge": "Badge (optional)",
+          "title": "Title",
+          "text": "Description",
+          "bullets": "Bullet Points (optional)",
+          "bullets-add-button": "Add Bullet",
+          "cta": "Call to Action",
+          "image-side": {
+            "title": "Image Side",
+            "items": {
+              "auto": "Auto-alternate",
+              "left": "Left",
+              "right": "Right"
+            }
+          }
+        }
+      },
+      "icon-card": {
+        "fields": {
+          "icon": "Icon",
+          "icon-variant": "Icon Color",
+          "custom-option": "Custom…",
+          "title": "Title",
+          "description": "Description"
+        }
+      },
+      "step-item": {
+        "fields": {
+          "icon": "Icon",
+          "icon-variant": "Icon Color",
+          "custom-option": "Custom…",
+          "number": "Step Number (optional)",
+          "number-placeholder": "Leave empty to auto-number (1, 2, 3…)",
+          "title": "Title",
+          "text": "Description"
+        }
+      },
+      "timeline-item": {
+        "fields": {
+          "date": "Date / Period",
+          "title": "Title",
+          "content": "Description",
+          "icon": "Icon (optional)",
+          "variant": "Marker Color",
+          "custom-option": "Custom…"
+        }
+      }
+    },
+    "inputs": {
+      "text": "Text",
+      "position": "Position",
+      "image": "Image",
+      "size": "Size",
+      "header": {
+        "size": "Header Size"
+      }
+    },
+    "image-plugin": {
+      "upload": "Upload",
+      "uploading": "Uploading…",
+      "upload-failed": "Upload failed",
+      "browse": "Browse",
+      "browse-failed": "Failed to load files",
+      "loading": "Loading…",
+      "empty": "No files yet.",
+      "search": "Search files…",
+      "up": "Up",
+      "prev": "Prev",
+      "next": "Next",
+      "page-of": "Page {0} of {1}",
+      "load-more": "Load more",
+      "expand": "Expand",
+      "close": "Close"
+    },
+    "icon-picker": {
+      "search-placeholder": "Search icons… (e.g. 'shield', 'arrow')",
+      "no-match": "No icons match \"{query}\" — you can still type an exact icon name below.",
+      "custom-name": "Custom icon name…",
+      "custom-name-placeholder": "e.g. custom-icon-name",
+      "groups": {
+        "popular": "Popular",
+        "arrows-navigation": "Arrows & Navigation",
+        "communication": "Communication",
+        "business-finance": "Business & Finance",
+        "security-verification": "Security & Verification",
+        "technology-devices": "Technology & Devices",
+        "social-people": "Social & People",
+        "media-files": "Media & Files",
+        "status-alerts": "Status & Alerts",
+        "shapes-misc": "Shapes & Misc"
+      }
+    },
+    "options": {
+      "section": {
+        "preset": "Style Preset",
+        "presets": {
+          "gradient": "Gradient",
+          "dark": "Dark",
+          "mesh": "Mesh",
+          "soft": "Soft"
+        },
+        "vertical-padding": "Vertical Padding",
+        "content-align": "Content Align",
+        "vertical-align": "Vertical Align",
+        "shadow": "Shadow",
+        "full-height": "Full Viewport Height (100vh)",
+        "anchor": "Section ID (anchor)",
+        "anchor-placeholder": "about, contact, …",
+        "hide-on": "Hide On",
+        "bg-image": "Background Image URL",
+        "bg-size": "Background Size",
+        "bg-position": "Background Position",
+        "bg-overlay-color": "Overlay Color",
+        "bg-overlay-opacity": "Overlay Opacity (%)",
+        "bg-overlay-blur": "Overlay Blur (px)",
+        "data-source": {
+          "url": "Data Source URL",
+          "url-placeholder": "https://api.example.com/...",
+          "path": "Data Path (optional)",
+          "path-placeholder": "data.items",
+          "path-help": "lodash path to extract from response (e.g. data.items)",
+          "sample": "Expected response shape",
+          "mapping": {
+            "title": "Field mapping (optional)",
+            "help": "Map a field of each response row to a field of the section item, e.g. q to question. Item fields: {fields}. Leave empty to use the rows as they are.",
+            "from": "Source field",
+            "to": "Item field",
+            "add": "Add mapping"
+          },
+          "group-empty": "When there are no rows",
+          "empty-text": "Empty text",
+          "empty-text-help": "Shown when the endpoint answers with no rows, per language. Empty = nothing is drawn.",
+          "empty-mode": "When there are no rows",
+          "empty-mode-list": "Hide the list, keep the rest of the section",
+          "empty-mode-section": "Hide the whole section",
+          "error-text": "Error text",
+          "error-text-help": "Shown when the request fails and the section has no rows. Empty = the empty text.",
+          "page-param": "Page parameter (turns on \"Load more\")",
+          "page-param-help": "Query parameter that carries the page number, e.g. page. The first request asks for page 1.",
+          "limit-param": "Page size parameter",
+          "limit-param-help": "Query parameter that carries the page size, e.g. limit or per_page (needs the page size below).",
+          "page-size": "Rows per page",
+          "page-size-help": "A page shorter than this is the last one.",
+          "total-path": "Total rows path",
+          "total-path-help": "lodash path of the total number of rows in the response (e.g. meta.total). Optional.",
+          "load-more-text": "Load more button text"
+        }
+      },
+      "additional": {
+        "style": {
+          "bg-color": "Background Color",
+          "text-color": "Text Color",
+          "bg-gradient": "Background Gradient"
+        },
+        "transform": {
+          "title": "Transform",
+          "rotate": "Rotate (deg)",
+          "scale-x": "Scale X",
+          "scale-y": "Scale Y",
+          "skew-x": "Skew X (deg)",
+          "skew-y": "Skew Y (deg)",
+          "translate-x": "Translate X (px)",
+          "translate-y": "Translate Y (px)"
+        },
+        "animation": {
+          "title": "Animation",
+          "type": "Type",
+          "trigger": "Trigger",
+          "duration": "Duration (ms)",
+          "delay": "Delay (ms)",
+          "stagger": "Stagger children",
+          "stagger-help": "Repeater sections (Features, Statistics, Steps, ...) pop children in one-by-one instead of all at once.",
+          "types": {
+            "none": "None",
+            "fade": "Fade in",
+            "fade-left": "Fade from left",
+            "fade-right": "Fade from right",
+            "slide-up": "Slide up",
+            "slide-down": "Slide down",
+            "slide-left": "Slide from left",
+            "slide-right": "Slide from right",
+            "zoom": "Zoom in",
+            "flip": "Flip down"
+          },
+          "triggers": {
+            "load": "On load",
+            "scroll": "On scroll into view"
+          }
+        },
+        "hover": {
+          "title": "Hover",
+          "preset": "Hover Effect",
+          "presets": {
+            "none": "None",
+            "lift": "Lift (translate + shadow)",
+            "grow": "Grow (scale)",
+            "glow": "Glow (ring shadow)"
+          }
+        },
+        "border": {
+          "title": "Border",
+          "style": "Style",
+          "color": "Color",
+          "styles": {
+            "none": "None",
+            "hidden": "Hidden",
+            "dotted": "Dotted",
+            "dashed": "Dashed",
+            "solid": "Solid",
+            "double": "Double",
+            "groove": "Groove",
+            "ridge": "Ridge",
+            "inset": "Inset",
+            "outset": "Outset"
+          }
+        },
+        "position": {
+          "title": "Position",
+          "z-index": "Stack Order (z-index)",
+          "pull-up": "Pull Up Over Previous Section (px)",
+          "sticky": "Stick to Top on Scroll"
+        },
+        "font": {
+          "title": "Typography",
+          "size": "Font Size",
+          "line-height": "Line Height",
+          "letter-spacing": "Letter Spacing (px)",
+          "weight": "Font Weight",
+          "weight-default": "Default",
+          "family": "Font Family",
+          "family-default": "Default",
+          "family-heading": "Brand Heading Font",
+          "family-body": "Brand Body Font",
+          "family-sans": "Sans-serif",
+          "family-serif": "Serif",
+          "family-mono": "Monospace"
+        },
+        "divider": {
+          "title": "Shape Dividers",
+          "top-shape": "Top Shape",
+          "bottom-shape": "Bottom Shape",
+          "height": "Height (px)",
+          "color": "Color",
+          "flip": "Flip Horizontally",
+          "shapes": {
+            "none": "None",
+            "wave": "Wave",
+            "tilt": "Tilt",
+            "curve": "Curve",
+            "triangle": "Triangle"
+          }
+        }
+      },
+      "custom": {
+        "classes": "Classes",
+        "style-css": "Style (CSS)",
+        "javascript": "JavaScript (on mount)",
+        "javascript-help": "Runs at element mount only when host renders with `:allow-custom-js=\"true\"`. Available identifiers: `el` (the DOM element), `data` (element schema data), `pb` (host helpers when wired)."
+      }
+    },
+    "items": {
+      "none": "None",
+      "size": {
+        "boxed": "Boxed",
+        "full": "Full Width",
+        "narrow": "Narrow",
+        "wide": "Wide"
+      },
+      "padding": {
+        "none": "None",
+        "small": "Small",
+        "medium-default": "Medium (default)",
+        "large": "Large",
+        "extra-large": "Extra Large"
+      },
+      "align": {
+        "start": "Start",
+        "center": "Center",
+        "end": "End"
+      },
+      "valign": {
+        "start": "Top",
+        "center": "Middle",
+        "end": "Bottom"
+      },
+      "shadow": {
+        "none": "None",
+        "subtle": "Subtle",
+        "medium": "Medium",
+        "strong": "Strong"
+      },
+      "bg-size": {
+        "cover": "Cover",
+        "contain": "Contain",
+        "auto": "Auto"
+      },
+      "bg-position": {
+        "center": "Center",
+        "top": "Top",
+        "bottom": "Bottom",
+        "left": "Left",
+        "right": "Right"
+      }
+    },
+    "utils": {
+      "color-variants": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "success": "Success",
+        "info": "Info",
+        "warning": "Warning",
+        "danger": "Danger",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "number-group": {
+        "top": "Top",
+        "bottom": "Bottom",
+        "left": "Left",
+        "right": "Right",
+        "size": "Size",
+        "width": "Width",
+        "height": "Height",
+        "radius-tl": "Radius TL",
+        "radius-tr": "Radius TR",
+        "radius-bl": "Radius BL",
+        "radius-br": "Radius BR"
+      },
+      "button-group": {
+        "text": "Text",
+        "url": "URL",
+        "variant": "Variant",
+        "target": "Target",
+        "target-self": "Same tab",
+        "target-blank": "New tab"
+      },
+      "image-group": {
+        "label": "Image",
+        "url": "URL",
+        "position": "Position"
+      },
+      "alignment-select": {
+        "label": "Alignment",
+        "justify": "Justify"
+      },
+      "grid-columns": {
+        "label": "Columns"
+      },
+      "gap": {
+        "label": "Gap (px)"
+      }
+    },
+    "elements": {
+      "labels": {
+        "Main": "Main",
+        "Additional": "Additional",
+        "Custom": "Custom",
+        "Style": "Style",
+        "Padding": "Padding",
+        "Margins": "Margins",
+        "Font Size": "Font Size",
+        "Size": "Size",
+        "Full": "Full",
+        "Boxed": "Boxed",
+        "Pending": "Pending",
+        "Published": "Published",
+        "Data Source": "Data Source"
+      },
+      "badge": {
+        "fields": {
+          "variant": "Color Variant",
+          "custom-option": "Custom…",
+          "bg-color": "Background Color",
+          "text-color": "Text Color",
+          "pill": "Pill Shape"
+        }
+      },
+      "button": {
+        "fields": {
+          "url": "URL",
+          "target": {
+            "title": "Open In",
+            "items": {
+              "self": "Same tab",
+              "blank": "New tab"
+            }
+          },
+          "style": {
+            "title": "Style",
+            "items": {
+              "solid": "Solid",
+              "outline": "Outline",
+              "ghost": "Ghost"
+            }
+          },
+          "size": {
+            "title": "Size",
+            "items": {
+              "sm": "Small",
+              "md": "Medium",
+              "lg": "Large"
+            }
+          },
+          "variant": "Color Variant",
+          "custom-option": "Custom…",
+          "bg-color": "Background Color",
+          "text-color": "Text Color",
+          "bg-color-hover": "Background (hover)",
+          "text-color-hover": "Text (hover)"
+        }
+      },
+      "column": {
+        "fields": {
+          "is-card": "Card Style",
+          "vertical-align": {
+            "title": "Vertical Alignment",
+            "items": {
+              "stretch": "Stretch",
+              "start": "Start",
+              "center": "Center",
+              "end": "End"
+            }
+          }
+        }
+      },
+      "header": {
+        "fields": {
+          "text-variant": "Color",
+          "custom-option": "Custom…",
+          "color": "Text Color",
+          "tag": {
+            "title": "HTML tag",
+            "items": {
+              "auto": "Follow the size (h1 to h6)",
+              "h1": "h1 - page title",
+              "h2": "h2",
+              "h3": "h3",
+              "h4": "h4",
+              "h5": "h5",
+              "h6": "h6",
+              "p": "Paragraph (not a heading)"
+            }
+          }
+        }
+      },
+      "image": {
+        "fields": {
+          "alt": "Alt Text",
+          "alt-hint": "Describe the picture for screen readers and search engines. Leave it empty only for a decorative image (switch below); an image without alt text is outlined on the canvas.",
+          "decorative": "Decorative image (no alt text needed)",
+          "src-per-language": "A different image per language",
+          "fetchpriority": {
+            "title": "Load priority",
+            "items": {
+              "auto": "Automatic (the first image of the page is high)",
+              "high": "High (the main image above the fold)",
+              "low": "Low"
+            }
+          },
+          "loading": {
+            "title": "Loading",
+            "items": {
+              "auto": "Automatic (lazy)",
+              "eager": "Eager",
+              "lazy": "Lazy"
+            }
+          },
+          "object-fit": {
+            "title": "Fit",
+            "items": {
+              "default": "Default",
+              "fill": "Fill"
+            }
+          },
+          "aspect-ratio": {
+            "title": "Aspect Ratio",
+            "items": {
+              "free": "Free",
+              "square": "1:1",
+              "4x3": "4:3",
+              "16x9": "16:9",
+              "3x4": "3:4"
+            }
+          },
+          "mask": {
+            "title": "Mask",
+            "items": {
+              "circle": "Circle",
+              "rounded": "Rounded",
+              "blob": "Blob"
+            }
+          }
+        }
+      },
+      "text": {
+        "fields": {
+          "style": {
+            "title": "Style",
+            "items": {
+              "bold": "Bold",
+              "italic": "Italic",
+              "underline": "Underline",
+              "strikethrough": "Strikethrough"
+            }
+          },
+          "text-transform": {
+            "title": "Text Transform",
+            "items": {
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          "line-height": "Line Height",
+          "letter-spacing": "Letter Spacing"
+        }
+      },
+      "video": {
+        "fields": {
+          "url": "Video URL",
+          "url-placeholder": "https://youtube.com/watch?v=… or https://example.com/video.mp4",
+          "url-help": "YouTube/Vimeo/mp4 link",
+          "ratio": {
+            "title": "Aspect Ratio",
+            "items": {
+              "16x9": "16:9",
+              "4x3": "4:3",
+              "1x1": "1:1"
+            }
+          },
+          "title": "Video title",
+          "title-help": "Names the play button and the player for screen readers",
+          "poster": "Poster image",
+          "poster-help": "Shown until the video is played. Without it YouTube shows its own thumbnail and Vimeo a plain box"
+        },
+        "title": "Video",
+        "empty": "Add a YouTube / Vimeo / mp4 URL",
+        "play": "Play video"
+      }
+    },
+    "editor": {
+      "select-parent": "Select Parent",
+      "drag": "Drag to reorder",
+      "move-up": "Move Up",
+      "move-down": "Move Down",
+      "move-left-up": "Move Left/Up",
+      "move-right-down": "Move Right/Down",
+      "insert-element": "Insert new Element",
+      "duplicate": "Duplicate",
+      "copy": "Copy",
+      "cut": "Cut",
+      "paste": "Paste",
+      "edit": "Edit",
+      "show-code": "Show Schema/Code",
+      "delete": "Delete",
+      "elements": "Elements",
+      "blocks": "Blocks",
+      "sections": "Sections",
+      "add-modal-title": "Add Element",
+      "search-placeholder": "Search sections, blocks, elements...",
+      "search-no-results": "Nothing matches your search.",
+      "view-mini": "Compact view",
+      "view-full": "Preview view",
+      "view-mode": "View mode",
+      "categories": {
+        "all": "All",
+        "marketing": "Marketing",
+        "content": "Content",
+        "social-proof": "Social Proof",
+        "commerce": "Commerce",
+        "media": "Media",
+        "footer": "Footer",
+        "other": "Other"
+      },
+      "add": "Add",
+      "cancel": "Cancel",
+      "code-modal-title": "Element Schema",
+      "code-modal-tab-schema": "Schema",
+      "code-modal-tab-html": "HTML",
+      "help": {
+        "title": "Keyboard Shortcuts",
+        "close": "Close",
+        "or": "or",
+        "section-general": "General",
+        "section-movement": "Movement",
+        "section-history": "History",
+        "section-clipboard": "Clipboard",
+        "section-selection": "Selection",
+        "section-editor": "Editor",
+        "action-help": "Show this help",
+        "action-deselect": "Deselect / close panel",
+        "action-delete": "Delete selected element",
+        "action-move-up": "Move selected element up",
+        "action-move-down": "Move selected element down",
+        "action-command-palette": "Open command palette"
+      },
+      "export": {
+        "title": "Export Page",
+        "close": "Close",
+        "tab-schema": "Schema (JSON)",
+        "tab-html": "HTML",
+        "tab-css": "CSS",
+        "copy": "Copy",
+        "copied": "Copied!",
+        "download": "Download"
+      },
+      "contrast": {
+        "title": "Contrast Check",
+        "close": "Close",
+        "rescan": "Rescan",
+        "no-issues": "No contrast issues found.",
+        "summary-clean": "All text passes WCAG AA.",
+        "summary-found": "{n} contrast issue(s) found",
+        "recommend": "Suggested:",
+        "apply-fix": "Apply fix"
+      },
+      "focus-order": {
+        "title": "Focus Order Audit",
+        "close": "Close",
+        "rescan": "Rescan",
+        "no-issues": "No focus-order issues found.",
+        "summary-clean": "Tab order is logical.",
+        "summary-found": "{n} focus-order issue(s) found",
+        "issue-positive-tabindex": "tabindex > 0",
+        "issue-visual-order-mismatch": "DOM order ≠ visual",
+        "issue-hidden-but-focusable": "hidden but focusable"
+      },
+      "page-checks": {
+        "title": "Page checks",
+        "close": "Close",
+        "rescan": "Rescan",
+        "no-issues": "No problems found.",
+        "summary-clean": "The page passes every check.",
+        "summary-found": "{n} finding(s)",
+        "section": "Section: {name}",
+        "severity-error": "Error",
+        "severity-warning": "Warning",
+        "severity-info": "Tip",
+        "heading-multiple-h1": "The page has more than one h1. Keep one main heading.",
+        "heading-missing-h1": "The page has no h1. Give it one main heading.",
+        "heading-skipped-level": "The heading jumps from h{previous} to h{level}. Do not skip levels.",
+        "image-missing-alt": "The image has no alternative text. Describe it, or mark it decorative.",
+        "link-empty-text": "A link or button has no text.",
+        "link-empty-url": "A link or button has no address.",
+        "link-unsafe-url": "The link address is not safe and will not be drawn: {url}",
+        "required-empty": "The required field \"{field}\" is empty.",
+        "contrast-low": "The text contrast is {ratio}:1; WCAG AA asks for {needed}:1.",
+        "global-section-skipped": "The content of the global section \"{ref}\" is not checked here."
+      },
+      "import": {
+        "title": "Import Schema",
+        "apply": "Apply",
+        "cancel": "Cancel",
+        "hint": "Paste a JSON schema array. Append adds to the current page; Replace clears it first.",
+        "mode-append": "Append to current page",
+        "mode-replace": "Replace current page",
+        "valid": "Valid — {n} section(s) ready to import.",
+        "error-json": "Invalid JSON",
+        "error-not-array": "Top-level must be an array of section objects.",
+        "error-bad-shape": "Each section needs an \"identifier\" string."
+      },
+      "command-palette-title": "Command palette",
+      "command-palette-placeholder": "Type a command or search...",
+      "command-palette-group-actions": "Actions",
+      "command-palette-group-insert": "Insert",
+      "command-palette-group-host": "Commands",
+      "unreadable-blocks-banner": "{count} blocks could not be read (kept unchanged): {ids}",
+      "unreadable-blocks-confirm": "Some blocks could not be read and will be saved unchanged. Continue?",
+      "unreadable-blocks-confirm-title": "Save unreadable blocks?",
+      "unreadable-blocks-confirm-ok": "Save",
+      "unreadable-blocks-confirm-cancel": "Cancel",
+      "close": "Close"
+    },
+    "statusbar": {
+      "unsaved": "Unsaved",
+      "saved": "Saved",
+      "saving": "Saving…",
+      "failed": "Not saved",
+      "retry": "Retry",
+      "sent": "Sent",
+      "last-saved": "last saved {ago}",
+      "undo": "Undo",
+      "dismiss": "Dismiss"
+    },
+    "notice": {
+      "removed": "Removed",
+      "removed-items": "Removed {count} items"
+    },
+    "brand": {
+      "title": "Brand Kit",
+      "colors": "Brand Colors",
+      "font-heading": "Heading Font",
+      "font-body": "Body Font",
+      "font-placeholder": "e.g. Inter, Roboto",
+      "radius": "Border Radius",
+      "roles": {
+        "title": "Colour roles",
+        "names": {
+          "primary": "Primary",
+          "secondary": "Secondary",
+          "accent": "Accent",
+          "success": "Success",
+          "warning": "Warning",
+          "danger": "Danger",
+          "surface": "Surface (page background)",
+          "surface-alt": "Surface, alternate",
+          "text": "Text",
+          "text-muted": "Text, muted",
+          "border": "Border",
+          "on-primary": "Text on primary"
+        }
+      }
+    },
+    "profiles": {
+      "title": "Profiles",
+      "editing-label": "Editing profile",
+      "hint": "A profile overrides the palette/fonts/radius above and, per-section, appearance settings — automatically, whenever its trigger matches.",
+      "add": "Add profile",
+      "remove": "Remove profile",
+      "empty": "No profiles yet — add one to enable trigger-based overrides (e.g. a dark-mode palette).",
+      "name-label": "Profile name",
+      "name-placeholder": "Profile name",
+      "default-name": "Default",
+      "new-name": "New profile",
+      "edit-palette": "Edit this profile's palette below",
+      "editing-banner": "Editing appearance for profile: {name}",
+      "reset-override": "Reset override",
+      "trigger": {
+        "label": "Trigger",
+        "none": "No trigger (manual only)",
+        "selector": "CSS selector",
+        "selector-label": "CSS selector (profile activates when it matches an element)",
+        "js": "JS variable",
+        "js-path-label": "Variable path",
+        "js-equals-label": "Expected value",
+        "selector-help": "When the live page matches this selector, the profile activates. If it ends with a .class, the editor also puts that class on the canvas frame for preview — style it in your project as .pb-theme-preview.your-class."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "auto": "Auto (from name/trigger)",
+        "light": "Light",
+        "dark": "Dark",
+        "help": "Semantic hint only (never a class): drives the editor's canvas preview — dark makes the page paper render on your project's dark background. On the live site the library reacts to a data-pb-appearance=\"dark\" attribute on <body> (set it from your theme toggle)."
+      }
+    },
+    "seo": {
+      "title": "SEO",
+      "meta-title": "Meta Title",
+      "meta-title-placeholder": "Page title for search engines",
+      "description": "Meta Description",
+      "description-placeholder": "Brief description of the page",
+      "og-image": "OG Image URL",
+      "canonical": "Canonical URL",
+      "robots": "Robots"
+    },
+    "children": {
+      "move": "Move",
+      "empty": "(empty)",
+      "remove": "Remove",
+      "add": "Add"
+    },
+    "layers": {
+      "rename": {
+        "tooltip": "Double-click to rename",
+        "placeholder": "Layer name"
+      },
+      "multi-select": {
+        "selected": "selected",
+        "delete": "Delete",
+        "clear": "Clear"
+      }
+    },
+    "data-list": {
+      "load-more": "Load more",
+      "added": "{count} items added"
+    },
+    "embed": {
+      "load": "Load",
+      "notice": {
+        "youtube": "This video is hosted by YouTube. Loading it shares data with them.",
+        "vimeo": "This video is hosted by Vimeo. Loading it shares data with them.",
+        "maps": "This map is hosted by a third party. Loading it shares data with them.",
+        "embeds": "This content is hosted by a third party. Loading it shares data with them."
+      }
+    },
+    "global-sections": {
+      "group": "Global sections",
+      "insert-hint": "Insert the global section \"{name}\". Editing it changes every page that uses it.",
+      "badge": "Global: {name}",
+      "edit": "Edit globally",
+      "detach": "Detach",
+      "missing": "Global section '{key}' not found",
+      "save-action": "Save as global section",
+      "save-title": "Save as global section",
+      "save-hint": "The section is stored once and replaced here by a reference. Changing it later changes every page that uses it.",
+      "save-name": "Name",
+      "save-ok": "Save",
+      "save-cancel": "Cancel"
+    },
+    "templates": {
+      "menu": "Start from template",
+      "title": "Start from a template",
+      "dismiss": "Hide templates",
+      "close": "Close",
+      "confirm": "This replaces everything on the page with the template \"{name}\". You can undo it.",
+      "replace": "Replace the page",
+      "keep": "Keep my page",
+      "names": {
+        "builtin-landing": "Landing page",
+        "builtin-pricing": "Pricing page",
+        "builtin-about": "About page",
+        "builtin-contacts": "Contact page"
+      }
+    }
+  }
+}

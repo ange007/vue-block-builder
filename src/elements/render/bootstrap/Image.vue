@@ -1,0 +1,19 @@
+<template>
+  <pb-element :id="id" :element="element">
+    <img v-bind="imageAttrs()" :style="imageStyle()" :class="readClasses()" />
+  </pb-element>
+</template>
+
+<script lang="ts">
+import { defineComponent } from 'vue';
+import { blockProps } from '../../../composables/useBlock';
+import { useImageBlock } from '../../../composables/useImageBlock';
+
+export default defineComponent({
+  props: blockProps,
+
+  setup(props) {
+    return useImageBlock(props);
+  }
+});
+</script>
