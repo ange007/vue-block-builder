@@ -508,7 +508,7 @@ export default defineComponent({
      inherited the sidebar ink over them. A host dark skin re-points --pb-color-bg/fg, so it stays readable there. */
   color: var(--pb-color-fg, #212529);
   background: color-mix(in srgb, var(--pb-color-primary, #0d6efd) 12%, var(--pb-color-bg, #ffffff));
-  border-left: 3px solid var(--pb-color-primary, #0d6efd);
+  border: 1px solid color-mix(in srgb, var(--pb-color-primary, #0d6efd) 32%, var(--pb-color-border, #e5e7eb));
   border-radius: var(--pb-radius-md, 0.375rem);
   padding: 0.375rem 0.625rem;
   margin-bottom: 0.5rem;
