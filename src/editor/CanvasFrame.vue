@@ -2,7 +2,7 @@
   <div class="pb-canvas-area" data-pb-scope="canvas" tabindex="-1" style="outline: none">
     <div v-if="!isDesktop" class="pb-frame-ruler">{{ widthPx }} px</div>
     <div
-      :class="['pb-frame', previewClass ? ['pb-theme-preview', previewClass] : '']"
+      :class="['pb-frame', 'pb-render', 'pb-canvas-frame', previewClass ? ['pb-theme-preview', previewClass] : '']"
       :data-device="store.activeDevice"
       :data-pb-appearance="appearance"
       :data-bs-theme="appearance"
@@ -55,12 +55,16 @@ export default defineComponent({
   user-select: none;
 }
 .pb-frame {
-  background: #fff;
+  background: var(--pb-page-bg, #fff);
   border: 1px solid var(--pb-color-border, #e5e7eb);
   transition: width 0.18s ease;
   max-width: 100%;
   /* content-box keeps the inner width (= container-query reference)
        equal to the configured device width — borders don't shrink it. */
   box-sizing: content-box;
+
+  &[data-pb-appearance="dark"] {
+    background: var(--pb-page-bg-dark, #0f172a);
+  }
 }
 </style>

@@ -20,7 +20,7 @@
                 {{ getMultiLangData('main.header', '') }}
               </h2>
 
-              <h5 v-html="safeHtml(getMultiLangData('main.content', ''))"></h5>
+              <h3 class="h5" v-html="safeHtml(getMultiLangData('main.content', ''))"></h3>
 
               <slot name="main"></slot>
             </div>

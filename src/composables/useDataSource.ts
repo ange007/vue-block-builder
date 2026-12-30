@@ -102,7 +102,8 @@ function resolveTarget(element: IBaseElement | null | undefined): IDataSourceTar
 
   const getData = (path: string): any =>
     typeof (element as any).getData === 'function' ? (element as any).getData(path) : undefined;
-  const url: string = getData('data-source.url') ?? getData('additional.dataSource.url') ?? '';
+  const url: string =
+    getData('data-source.url') || getData('additional.dataSource.url') || getData('additional.data-source.url') || '';
 
   if (!url) {
     return null;
@@ -112,7 +113,11 @@ function resolveTarget(element: IBaseElement | null | undefined): IDataSourceTar
     element,
     config,
     url,
-    path: getData('data-source.path') ?? getData('additional.dataSource.path') ?? '',
+    path:
+      getData('data-source.path') ||
+      getData('additional.dataSource.path') ||
+      getData('additional.data-source.path') ||
+      '',
     mapping: normalizeMapping(getData('data-source.mapping')),
     // Rows of a `single` response do not come in pages
     paging: readPaging(key => (config.mode === 'single' ? undefined : getData(`data-source.${key}`)))

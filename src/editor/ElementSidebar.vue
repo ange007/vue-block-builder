@@ -11,12 +11,14 @@
       @mousedown.prevent.stop="onResizeStart"
     ></div>
     <header class="pb-sidebar-push__header">
-      <strong>{{ $t('page-builder.toolbar.options') }}</strong>
+      <strong>{{ currentElementTitle || $t('page-builder.toolbar.options') }}</strong>
       <component
         :is="ui.button"
         size="sm"
         variant="link"
         class="pb-sidebar-push__close"
+        :title="$t('page-builder.editor.close')"
+        :aria-label="$t('page-builder.editor.close')"
         @click.stop="pageBuilderStore.hideOptionsPanel()"
       >
         <component :is="ui.icon" icon="x" />
@@ -94,14 +96,12 @@
         v-if="isShow"
         ref="pb-options-inputs"
         :key="currentId"
-        :value="currentOptionsData"
+        :model-value="currentOptionsData"
         :schema="currentInputs"
         :is-multi-lang="true"
-        :is-flatten="false"
         :ui-adapter="efiAdapter"
         :locale="efiLocale"
-        @input="onFormUpdate"
-        @update:data="onFormUpdate"
+        :options="{ debounceWait: 50, isFlatten: false, logging: { enabled: false } }"
         @update:model-value="onFormUpdate"
       >
         <template #label-append="{ field }">
@@ -122,13 +122,15 @@
 
     <template #footer>
       <div class="pb-sidebar__footer">
-        <strong class="pb-sidebar__footer-label">...</strong>
+        <strong class="pb-sidebar__footer-label">{{ currentElementTitle }}</strong>
         <component
           :is="ui.button"
           pill
           variant="outline-danger"
           size="sm"
           class="pb-sidebar__footer-btn"
+          :title="$t('page-builder.editor.close')"
+          :aria-label="$t('page-builder.editor.close')"
           @click.stop="pageBuilderStore.hideOptionsPanel()"
         >
           <component :is="ui.icon" icon="x" class="cursor-pointer" />
@@ -136,9 +138,11 @@
         <component
           :is="ui.button"
           pill
-          variant="outline-danger"
+          variant="outline-secondary"
           size="sm"
           class="pb-sidebar__footer-btn"
+          :title="isOptionsLeft ? 'Dock right' : 'Dock left'"
+          :aria-label="isOptionsLeft ? 'Dock right' : 'Dock left'"
           @click="() => (isOptionsLeft = !isOptionsLeft)"
         >
           <component :is="ui.icon" :icon="isOptionsLeft ? 'arrow-right' : 'arrow-left'" class="cursor-pointer" />
@@ -214,6 +218,26 @@ export default defineComponent({
       return this.pageBuilderStore.selected?.element ?? null;
     },
 
+    currentElementTitle(): string {
+      const el = this.currentElement;
+
+      if (!el) {
+        return '';
+      }
+
+      const customName = typeof el.getMetaField === 'function' ? String(el.getMetaField('name') ?? '').trim() : '';
+
+      if (customName) {
+        return customName;
+      }
+
+      if (typeof el.getTitle === 'function') {
+        return el.getTitle() || '';
+      }
+
+      return (el.constructor as any)?.getTitle?.() ?? el.getIdentifier?.() ?? '';
+    },
+
     structuralConfig(): any {
       const el = this.currentElement;
 
@@ -260,7 +284,9 @@ export default defineComponent({
       currentInputs: [],
       // What the form holds, as last reported (schema defaults included), and the edits not saved yet.
       formOptions: {} as Record<string, any>,
-      pendingOptions: {} as Record<string, any>
+      pendingOptions: {} as Record<string, any>,
+      pendingTarget: null as { id: string | number; element: any } | null,
+      loadedElement: null as any
     };
   },
 
@@ -275,10 +301,12 @@ export default defineComponent({
         this.onShowOptions();
       }
     },
-    // Push mode shows inline (no @shown event), so trigger load when shown.
+    // Push mode shows inline (no @shown event), so trigger load when shown; flush pending edits on close.
     isShow(value) {
       if (value && this.layoutMode === 'push') {
         this.$nextTick(() => this.onShowOptions());
+      } else if (!value) {
+        (this.onOptionsChange as any).flush?.();
       }
     },
 
@@ -294,6 +322,10 @@ export default defineComponent({
 
       this.currentInputs = [...selected.element.getEditOptions()];
     }
+  },
+
+  beforeUnmount() {
+    (this.onOptionsChange as any).flush?.();
   },
 
   methods: {
@@ -338,6 +370,10 @@ export default defineComponent({
         return;
       }
 
+      if (this.loadedElement) {
+        this.pendingTarget = { id: this.currentId, element: this.loadedElement };
+      }
+
       this.pendingOptions = mergeReplacingArrays(this.pendingOptions, changes);
       this.onOptionsChange();
     },
@@ -345,30 +381,49 @@ export default defineComponent({
     // Regular function (not arrow) so lodash debounce correctly preserves `this`
     onOptionsChange: _.debounce(function (this: any) {
       const data = this.pendingOptions;
+      const target = this.pendingTarget;
 
       this.pendingOptions = {};
+      this.pendingTarget = null;
 
-      if (!this.pageBuilderStore.isSelected || Object.keys(data).length === 0) {
+      if (Object.keys(data).length === 0) {
         return;
       }
 
-      const device = this.pageBuilderStore.activeDevice;
-      const profileId = this.pageBuilderStore.activeProfileId;
-      const isNonDefaultProfile =
-        !!profileId &&
-        profileId !== 'default' &&
-        (this.pageBuilderStore.profiles ?? []).some((p: any) => p.id === profileId);
+      const isTargetCurrent = !target || target.id === this.pageBuilderStore.selected?.id;
+      const targetComponent =
+        !isTargetCurrent && target ? { id: target.id, element: target.element, isPageBuilderElement: true } : null;
+
+      if (!targetComponent && !this.pageBuilderStore.isSelected) {
+        return;
+      }
 
       const payload = remapOptionsPayload(data, {
-        device,
-        profileId,
-        isNonDefaultProfile,
+        device: this.pageBuilderStore.activeDevice,
+        profileId: this.pageBuilderStore.activeProfileId,
+        isNonDefaultProfile: this._isNonDefaultProfile(),
         profileScopedMainKeys: this.getProfileScopedMainKeys()
       });
 
-      this.pageBuilderStore.saveComponentData(null, payload);
+      this.pageBuilderStore.saveComponentData(targetComponent, payload);
       this.pageBuilderStore.commitHistoryDebounced('data');
 
+      if (!targetComponent) {
+        this._reloadAfterOptionsSave(data);
+      }
+    }, 500),
+
+    _isNonDefaultProfile(): boolean {
+      const profileId = this.pageBuilderStore.activeProfileId;
+
+      return (
+        !!profileId &&
+        profileId !== 'default' &&
+        (this.pageBuilderStore.profiles ?? []).some((p: any) => p.id === profileId)
+      );
+    },
+
+    _reloadAfterOptionsSave(data: Record<string, any>): void {
       // A changed picture has a new natural size; the element measures it and the result is saved like an edit.
       if (data.main && ('src' in data.main || 'src-per-language' in data.main)) {
         this.syncMeasuredData();
@@ -378,18 +433,20 @@ export default defineComponent({
       // not the raw responsive-bucket payload that was just written.
       const sel = this.pageBuilderStore.selected;
 
-      if (sel?.element) {
-        const componentData = this.pageBuilderStore.getComponentData(sel.id);
-
-        this.currentOptionsData = this.buildCurrentOptionsData(componentData, sel.element);
-        this.formOptions = mergeReplacingArrays(this.formOptions, this.currentOptionsData);
-
-        // The picture field is another control once the picture is per language, and back.
-        if ('src-per-language' in (data.main ?? {})) {
-          this.currentInputs = [...sel.element.getEditOptions()];
-        }
+      if (!sel?.element) {
+        return;
       }
-    }, 500),
+
+      const componentData = this.pageBuilderStore.getComponentData(sel.id);
+
+      this.currentOptionsData = this.buildCurrentOptionsData(componentData, sel.element);
+      this.formOptions = mergeReplacingArrays(this.formOptions, this.currentOptionsData);
+
+      // The picture field is another control once the picture is per language, and back.
+      if ('src-per-language' in (data.main ?? {})) {
+        this.currentInputs = [...sel.element.getEditOptions()];
+      }
+    },
 
     /** Saves the data an element derives from its own data (an image's natural size) once it is known. */
     async syncMeasuredData(): Promise<void> {
@@ -425,6 +482,8 @@ export default defineComponent({
     },
 
     onShowOptions() {
+      (this.onOptionsChange as any).flush?.();
+
       const selected = this.pageBuilderStore.selected;
 
       const hasOptions =
@@ -435,6 +494,9 @@ export default defineComponent({
 
       if (!selected || !selected.element || !hasOptions) {
         this.currentId = 0;
+        this.loadedElement = null;
+        this.pendingTarget = null;
+        this.pendingOptions = {};
         this.isShow = false;
         this.currentOptionsData = {};
         this.currentInputs = [];
@@ -443,6 +505,7 @@ export default defineComponent({
       }
 
       this.currentId = selected.id;
+      this.loadedElement = selected.element;
       this.currentInputs = [...selected.element.getEditOptions()];
 
       const componentData = this.pageBuilderStore.getComponentData(selected.id);
@@ -450,8 +513,7 @@ export default defineComponent({
       this.currentOptionsData = this.buildCurrentOptionsData(componentData, selected.element);
       this.formOptions = _.cloneDeep(this.currentOptionsData);
       this.pendingOptions = {};
-
-      const oldShowStatus = this.isShow;
+      this.pendingTarget = null;
 
       this.isShow = !!selected;
     },

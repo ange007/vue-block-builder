@@ -40,14 +40,16 @@
         <div class="pb-insert-layout">
           <aside v-if="tab.subcategories.length > 1" class="pb-insert-sidebar">
             <ul class="pb-insert-cat-list">
-              <li
-                v-for="cat in tab.subcategories"
-                :key="cat.key"
-                :class="['pb-insert-cat', { 'is-active': activeCategory === cat.key }]"
-                @click="activeCategory = cat.key"
-              >
-                {{ cat.label }}
-                <span class="pb-insert-cat__count">{{ cat.count }}</span>
+              <li v-for="cat in tab.subcategories" :key="cat.key" class="pb-insert-cat-item">
+                <button
+                  type="button"
+                  :class="['pb-insert-cat', { 'is-active': activeCategory === cat.key }]"
+                  :aria-pressed="activeCategory === cat.key"
+                  @click="activeCategory = cat.key"
+                >
+                  {{ cat.label }}
+                  <span class="pb-insert-cat__count">{{ cat.count }}</span>
+                </button>
               </li>
             </ul>
           </aside>
@@ -593,9 +595,16 @@ export default defineComponent({
   margin: 0;
   padding: 0;
 }
+.pb-insert-cat-item {
+  list-style: none;
+}
 .pb-insert-cat {
   display: flex;
   align-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
   padding: var(--pb-spacing-sm, 0.375rem) var(--pb-spacing-md, 0.5rem);
   border-radius: var(--pb-radius-sm, 0.2rem);
   cursor: pointer;
@@ -605,6 +614,10 @@ export default defineComponent({
 
   &:hover {
     background: rgba(13, 110, 253, 0.06);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--pb-color-primary, #0d6efd);
+    outline-offset: -2px;
   }
   &.is-active {
     background: rgba(13, 110, 253, 0.12);

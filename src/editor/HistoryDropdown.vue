@@ -4,15 +4,22 @@
       <span>{{ $t('page-builder.history.panel-title') }}</span>
     </div>
     <ul v-if="orderedEntries.length" class="pb-history-dropdown__list">
-      <li
-        v-for="entry in orderedEntries"
-        :key="entry.idx + '-' + entry.ts"
-        class="pb-history-entry"
-        :class="{ 'is-current': entry.idx === pageBuilderStore.history.currentIndex }"
-        @click="onJump(entry.idx)"
-      >
-        <span class="pb-history-entry__time">{{ formatTime(entry.ts) }}</span>
-        <span v-if="entry.idx === pageBuilderStore.history.currentIndex" class="pb-history-entry__marker">●</span>
+      <li v-for="entry in orderedEntries" :key="entry.idx + '-' + entry.ts" class="pb-history-dropdown__item">
+        <button
+          type="button"
+          class="pb-history-entry"
+          :class="{ 'is-current': entry.idx === pageBuilderStore.history.currentIndex }"
+          :aria-current="entry.idx === pageBuilderStore.history.currentIndex ? 'true' : undefined"
+          @click="onJump(entry.idx)"
+        >
+          <span class="pb-history-entry__time">{{ formatTime(entry.ts) }}</span>
+          <span
+            v-if="entry.idx === pageBuilderStore.history.currentIndex"
+            class="pb-history-entry__marker"
+            aria-hidden="true"
+            >●</span
+          >
+        </button>
       </li>
     </ul>
     <div v-else class="pb-history-dropdown__empty">{{ $t('page-builder.history.empty') }}</div>
@@ -102,17 +109,29 @@ export default defineComponent({
   }
 }
 
+.pb-history-dropdown__item {
+  list-style: none;
+}
+
 .pb-history-entry {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
   padding: 0.4rem 0.75rem;
   cursor: pointer;
   font-size: 0.85rem;
-  list-style: none;
 
   &:hover {
     background: var(--pb-color-hover, rgba(0, 0, 0, 0.04));
+  }
+  &:focus-visible {
+    outline: 2px solid var(--pb-color-primary, var(--bs-primary, #0d6efd));
+    outline-offset: -2px;
   }
   &.is-current {
     font-weight: 600;

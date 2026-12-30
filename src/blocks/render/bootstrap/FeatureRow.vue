@@ -93,14 +93,14 @@ export default defineComponent({
 /* DOM order stays media-first, text-second; flip visually via order — keeps
    the container-query `pb-col-md-*` grid classes untouched (no dependency on
    Bootstrap's viewport-based flex-lg-row-reverse utility). */
-.pb-feature-row--reverse.row {
+.pb-feature-row :deep(.pb-feature-row--reverse) {
   display: flex;
   flex-wrap: wrap;
 }
-.pb-feature-row--reverse .pb-feature-row__media-col {
+.pb-feature-row :deep(.pb-feature-row--reverse .pb-feature-row__media-col) {
   order: 2;
 }
-.pb-feature-row--reverse .pb-feature-row__text-col {
+.pb-feature-row :deep(.pb-feature-row--reverse .pb-feature-row__text-col) {
   order: 1;
 }
 </style>

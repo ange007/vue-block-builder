@@ -269,6 +269,15 @@
   }
 }
 
+// Print: never hide scroll-animated sections when printing or saving to PDF.
+@media print {
+  .pb-anim-trigger-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 // --- Hover-effect presets (BaseElement additional.hover.preset) -------------
 // Applies to ANY section/block/element via readClasses() → `pb-hover-<preset>`.
 .pb-hover-lift {

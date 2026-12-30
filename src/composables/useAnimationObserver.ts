@@ -20,7 +20,13 @@ export function useAnimationObserver(
 ) {
   let observer: IntersectionObserver | null = null;
   let mutationObs: MutationObserver | null = null;
+  let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
   const observed = new WeakSet<Element>();
+
+  function reveal(el: Element): void {
+    el.classList.add(VISIBLE_CLASS);
+    observer?.unobserve(el);
+  }
 
   function revealAll(): void {
     if (typeof document === 'undefined') {
@@ -30,7 +36,31 @@ export function useAnimationObserver(
     const roots = document.querySelectorAll(rootSelector);
 
     for (const root of Array.from(roots)) {
-      root.querySelectorAll(SELECTOR).forEach(el => el.classList.add(VISIBLE_CLASS));
+      root.querySelectorAll(SELECTOR).forEach(el => reveal(el));
+    }
+  }
+
+  function revealVisibleOrOversized(): void {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return;
+    }
+
+    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+    const roots = document.querySelectorAll(rootSelector);
+
+    for (const root of Array.from(roots)) {
+      const targets = root.querySelectorAll(`${SELECTOR}:not(.${VISIBLE_CLASS})`);
+
+      for (const el of Array.from(targets)) {
+        const rect = el.getBoundingClientRect();
+
+        // Guard rect.height > 0 so headless/jsdom environments with zero-sized layout boxes still
+        // exercise the IntersectionObserver path. In real browsers, reveal sections that are taller
+        // than the viewport or already within/above the viewport fold.
+        if (rect.height > 0 && (rect.height > viewportH || rect.top < viewportH)) {
+          reveal(el);
+        }
+      }
     }
   }
 
@@ -40,6 +70,18 @@ export function useAnimationObserver(
     }
 
     observed.add(el);
+
+    if (typeof window !== 'undefined') {
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+      const rect = el.getBoundingClientRect();
+
+      if (rect.height > 0 && rect.height > viewportH) {
+        reveal(el);
+
+        return;
+      }
+    }
+
     observer.observe(el);
   }
 
@@ -57,6 +99,14 @@ export function useAnimationObserver(
         attach(t);
       }
     }
+  }
+
+  function onHashChange(): void {
+    revealAll();
+  }
+
+  function onScroll(): void {
+    revealVisibleOrOversized();
   }
 
   onMounted(() => {
@@ -83,12 +133,11 @@ export function useAnimationObserver(
       entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add(VISIBLE_CLASS);
-            observer?.unobserve(entry.target);
+            reveal(entry.target);
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '0px' }
     );
 
     // Before the first scan, so sections below the fold are hidden until observed; sections in view are
@@ -96,11 +145,31 @@ export function useAnimationObserver(
     document.documentElement.classList.add(READY_CLASS);
     scan();
 
+    if (window.location?.hash) {
+      revealAll();
+    }
+
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    fallbackTimer = setTimeout(() => {
+      revealVisibleOrOversized();
+    }, 1000);
+
     mutationObs = new MutationObserver(() => scan());
     mutationObs.observe(document.body, { childList: true, subtree: true });
   });
 
   onBeforeUnmount(() => {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('scroll', onScroll);
+    }
+
+    if (fallbackTimer !== null) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+
     observer?.disconnect();
     document.documentElement.classList.remove(READY_CLASS);
     mutationObs?.disconnect();

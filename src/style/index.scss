@@ -351,6 +351,11 @@ html.pb-fullscreen-host {
       outline: none;
       margin-bottom: 5px;
 
+      &:focus-visible {
+        outline: 2px solid var(--pb-color-primary, #0d6efd);
+        outline-offset: 2px;
+      }
+
       &.hover,
       &.pb-selected {
         &::before {
@@ -438,7 +443,8 @@ html.pb-fullscreen-host {
 
 // Status bar — fixed-height info strip at bottom of editor.
 // 3-column grid: device (left), save (center), breadcrumb (right).
-// Hidden in preview mode (v-if on component) and on narrow viewports.
+// Hidden in preview mode (v-if on component); on narrow viewports only the device indicator hides
+// so save state, Retry, and deletion Undo remain accessible.
 .pb-status-bar {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -456,7 +462,16 @@ html.pb-fullscreen-host {
   border-top: 1px solid var(--pb-color-border, #e5e7eb);
 
   @media (max-width: 767px) {
-    display: none;
+    grid-template-columns: 1fr auto;
+
+    .pb-status-bar__device {
+      display: none;
+    }
+
+    .pb-status-bar__save,
+    .pb-status-bar__notice {
+      justify-self: start;
+    }
   }
 
   &__device,

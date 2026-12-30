@@ -23,7 +23,7 @@
                 {{ getMultiLangData('main.header', '') }}
               </h2>
 
-              <h5 class="tw-text-lg tw-font-semibold" v-html="safeHtml(getMultiLangData('main.content', ''))"></h5>
+              <h3 class="tw-text-lg tw-font-semibold" v-html="safeHtml(getMultiLangData('main.content', ''))"></h3>
 
               <slot name="main"></slot>
             </div>

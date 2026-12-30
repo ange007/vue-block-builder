@@ -110,6 +110,18 @@ export default defineComponent({
       }
     },
 
+    onKeyDown(event: KeyboardEvent): void {
+      if (event.target !== event.currentTarget) {
+        return;
+      }
+
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.store.selectElement(this);
+      }
+    },
+
     onMouseOver(event: Event): void {
       event.stopPropagation();
       this.store.doHover(this);
@@ -162,8 +174,10 @@ export default defineComponent({
       {
         id: this.id,
         class: classes,
+        tabindex: this.store.isPreviewMode ? undefined : 0,
         onClick: this.onClick,
         onDblclick: this.onDblClick,
+        onKeydown: this.onKeyDown,
         onMouseover: this.onMouseOver,
         onMouseleave: this.onMouseLeave
       },

@@ -29,6 +29,7 @@ const RADIUS_MAP: Record<string, string> = { none: '0', sm: '0.25rem', md: '0.5r
 /** Debounced (50ms) so rapid cursor movement over siblings doesn't flicker hover outlines. */
 const _debouncedHover = _.debounce((store: SelectionStore, component: Vue | null) => {
   if (!component) {
+    store.hovered = null;
     store.isHovered = false;
     store.isHoveredOther = false;
 
