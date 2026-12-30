@@ -1360,6 +1360,10 @@
     },
     "editor": {
       "select-parent": "Select Parent",
+      "dock-left": "Dock left",
+      "dock-right": "Dock right",
+      "expand": "Expand",
+      "collapse": "Collapse",
       "drag": "Drag to reorder",
       "move-up": "Move Up",
       "move-down": "Move Down",

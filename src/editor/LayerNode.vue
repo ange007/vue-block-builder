@@ -13,7 +13,7 @@
         type="button"
         class="pb-layer-node__toggle"
         :aria-expanded="expanded"
-        :aria-label="expanded ? `Collapse ${displayName}` : `Expand ${displayName}`"
+        :aria-label="`${$t(expanded ? 'page-builder.editor.collapse' : 'page-builder.editor.expand')} ${displayName}`"
         @click.stop="toggleExpanded"
       >
         <component :is="ui.icon" :icon="expanded ? 'chevron-down' : 'chevron-right'" />

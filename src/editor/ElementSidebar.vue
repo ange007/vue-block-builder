@@ -141,8 +141,8 @@
           variant="outline-secondary"
           size="sm"
           class="pb-sidebar__footer-btn"
-          :title="isOptionsLeft ? 'Dock right' : 'Dock left'"
-          :aria-label="isOptionsLeft ? 'Dock right' : 'Dock left'"
+          :title="$t(isOptionsLeft ? 'page-builder.editor.dock-right' : 'page-builder.editor.dock-left')"
+          :aria-label="$t(isOptionsLeft ? 'page-builder.editor.dock-right' : 'page-builder.editor.dock-left')"
           @click="() => (isOptionsLeft = !isOptionsLeft)"
         >
           <component :is="ui.icon" :icon="isOptionsLeft ? 'arrow-right' : 'arrow-left'" class="cursor-pointer" />
@@ -286,7 +286,8 @@ export default defineComponent({
       formOptions: {} as Record<string, any>,
       pendingOptions: {} as Record<string, any>,
       pendingTarget: null as { id: string | number; element: any } | null,
-      loadedElement: null as any
+      loadedElement: null as any,
+      saveDebounced: null as _.DebouncedFunc<() => void> | null
     };
   },
 
@@ -306,7 +307,7 @@ export default defineComponent({
       if (value && this.layoutMode === 'push') {
         this.$nextTick(() => this.onShowOptions());
       } else if (!value) {
-        (this.onOptionsChange as any).flush?.();
+        this.saveDebounced?.flush();
       }
     },
 
@@ -324,8 +325,13 @@ export default defineComponent({
     }
   },
 
+  created() {
+    // Per instance and kept in data: a method is re-bound by Vue, which loses the debounced function's flush().
+    this.saveDebounced = _.debounce(() => this.savePendingOptions(), 500);
+  },
+
   beforeUnmount() {
-    (this.onOptionsChange as any).flush?.();
+    this.saveDebounced?.flush();
   },
 
   methods: {
@@ -375,11 +381,10 @@ export default defineComponent({
       }
 
       this.pendingOptions = mergeReplacingArrays(this.pendingOptions, changes);
-      this.onOptionsChange();
+      this.saveDebounced?.();
     },
 
-    // Regular function (not arrow) so lodash debounce correctly preserves `this`
-    onOptionsChange: _.debounce(function (this: any) {
+    savePendingOptions(): void {
       const data = this.pendingOptions;
       const target = this.pendingTarget;
 
@@ -390,7 +395,8 @@ export default defineComponent({
         return;
       }
 
-      const isTargetCurrent = !target || target.id === this.pageBuilderStore.selected?.id;
+      // Element identity, not id: after undo/redo the same id is a new element that must not get the discarded edit.
+      const isTargetCurrent = !target || target.element === this.pageBuilderStore.selected?.element;
       const targetComponent =
         !isTargetCurrent && target ? { id: target.id, element: target.element, isPageBuilderElement: true } : null;
 
@@ -411,7 +417,7 @@ export default defineComponent({
       if (!targetComponent) {
         this._reloadAfterOptionsSave(data);
       }
-    }, 500),
+    },
 
     _isNonDefaultProfile(): boolean {
       const profileId = this.pageBuilderStore.activeProfileId;
@@ -482,7 +488,7 @@ export default defineComponent({
     },
 
     onShowOptions() {
-      (this.onOptionsChange as any).flush?.();
+      this.saveDebounced?.flush();
 
       const selected = this.pageBuilderStore.selected;
 

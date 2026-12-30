@@ -509,18 +509,33 @@ export default defineComponent({
       this.snapshot = null;
       this.restoring = true;
       try {
-        if (snap.brandKit) {
-          this.pageBuilderStore.setBrandKit(snap.brandKit);
-        }
-
-        this.pageBuilderStore.setProfilePalettes(snap.profilePalettes);
-        this.pageBuilderStore.setProfiles(snap.profiles, snap.activeProfileId);
+        this.restoreStore(snap);
         this.currentData = snap.currentData;
       } finally {
         this.$nextTick(() => {
           this.restoring = false;
         });
       }
+    },
+
+    restoreStore(snap: { profiles: any[]; activeProfileId: string; brandKit: any; profilePalettes: any }): void {
+      const store = this.pageBuilderStore;
+      const unchanged = _.isEqual(
+        [store.profiles ?? [], store.activeProfileId ?? '', store.brandKit, store.profilePalettes ?? {}],
+        [snap.profiles, snap.activeProfileId, snap.brandKit, snap.profilePalettes]
+      );
+
+      // Writing an untouched kit back would publish brand variables on a page that had none.
+      if (unchanged) {
+        return;
+      }
+
+      store.profiles = snap.profiles;
+      store.activeProfileId = snap.activeProfileId;
+      // `roles` must be passed even when unset: setBrandKit() merges, and would keep the ones added since.
+      store.setBrandKit({ ...snap.brandKit, roles: snap.brandKit.roles ?? {} });
+      // setBrandKit() records the kit as the active profile's own palette; the snapshot may have had none.
+      store.profilePalettes = snap.profilePalettes;
     },
 
     doUpdate(): void {

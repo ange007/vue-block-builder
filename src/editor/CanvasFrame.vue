@@ -63,7 +63,7 @@ export default defineComponent({
        equal to the configured device width — borders don't shrink it. */
   box-sizing: content-box;
 
-  &[data-pb-appearance="dark"] {
+  &[data-pb-appearance='dark'] {
     background: var(--pb-page-bg-dark, #0f172a);
   }
 }

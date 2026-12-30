@@ -53,7 +53,7 @@ describe('useAnimationObserver — editor reveal-immediately', () => {
     expect(document.getElementById('a')!.classList.contains('is-visible')).toBe(true);
     expect(document.getElementById('b')!.classList.contains('is-visible')).toBe(true);
 
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   test('without revealImmediately, targets stay hidden until the observer fires', async () => {
@@ -67,7 +67,7 @@ describe('useAnimationObserver — editor reveal-immediately', () => {
     // reveal-immediately fixes).
     expect(document.getElementById('c')!.classList.contains('is-visible')).toBe(false);
 
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   test('reduced-motion reveals immediately even without the flag', async () => {
@@ -80,7 +80,60 @@ describe('useAnimationObserver — editor reveal-immediately', () => {
 
     expect(document.getElementById('d')!.classList.contains('is-visible')).toBe(true);
 
-    wrapper.destroy();
+    wrapper.unmount();
+  });
+});
+
+// The observer stub never fires: only the composable's own checks can reveal these.
+describe('useAnimationObserver — sections the observer may never report', () => {
+  const visible = (id: string) => document.getElementById(id)!.classList.contains('is-visible');
+
+  function section(id: string, top: number, height: number): void {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      `<div class="pb-render"><section class="pb-anim-trigger-scroll" id="${id}"></section></div>`
+    );
+    document.getElementById(id)!.getBoundingClientRect = () => ({ top, height }) as DOMRect;
+  }
+
+  test('a section taller than the viewport is revealed at once', async () => {
+    section('tall', window.innerHeight + 100, window.innerHeight + 1);
+
+    const wrapper = mountWith();
+
+    await Promise.resolve();
+    expect(visible('tall')).toBe(true);
+
+    wrapper.unmount();
+  });
+
+  test('the fallback timer reveals a section already in view and leaves one below the fold', async () => {
+    vi.useFakeTimers();
+    section('in-view', 10, 100);
+    section('below', window.innerHeight + 100, 100);
+
+    const wrapper = mountWith();
+
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(visible('in-view')).toBe(true);
+    expect(visible('below')).toBe(false);
+
+    wrapper.unmount();
+    vi.useRealTimers();
+  });
+
+  test('scrolling reveals sections only while the component is mounted', async () => {
+    section('later', window.innerHeight + 100, 100);
+
+    const wrapper = mountWith();
+
+    await Promise.resolve();
+    wrapper.unmount();
+    document.getElementById('later')!.getBoundingClientRect = () => ({ top: 0, height: 100 }) as DOMRect;
+    window.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('hashchange'));
+
+    expect(visible('later')).toBe(false);
   });
 });
 
@@ -96,7 +149,7 @@ describe('useAnimationObserver — progressive reveal', () => {
     await Promise.resolve();
     expect(ready()).toBe(true);
 
-    wrapper.destroy();
+    wrapper.unmount();
     expect(ready()).toBe(false);
   });
 
@@ -107,7 +160,7 @@ describe('useAnimationObserver — progressive reveal', () => {
     await Promise.resolve();
     expect(ready()).toBe(false);
 
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   test('the editor reveal-immediately mode never marks the page ready', async () => {
@@ -116,7 +169,7 @@ describe('useAnimationObserver — progressive reveal', () => {
     await Promise.resolve();
     expect(ready()).toBe(false);
 
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   test('the stylesheet hides a scroll-animated section only under pb-anim-ready', () => {

@@ -119,6 +119,23 @@ describe('useDataSource — early exits', () => {
     expect(fetchSpy).toHaveBeenCalledWith('https://api.test/bound', expect.any(Object));
   });
 
+  test('an empty url falls through to the next key that holds one', async () => {
+    usePageBuilderStore().setEditorMode(false);
+    const fetchSpy = mockFetch({ ok: true });
+    const data: Record<string, string> = {
+      'data-source.url': '',
+      'additional.data-source.url': 'https://api.test/fallback'
+    };
+    const el = makeElement({
+      getDataSourceConfig: vi.fn().mockReturnValue({ mode: 'single', sample: {}, description: '' }),
+      getData: (key: string) => data[key]
+    });
+
+    useDataSource(el);
+    await flushCallbacks();
+    expect(fetchSpy).toHaveBeenCalledWith('https://api.test/fallback', expect.any(Object));
+  });
+
   test('no-op when getDataSourceConfig returns null', async () => {
     const store = usePageBuilderStore();
 

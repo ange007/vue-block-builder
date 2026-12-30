@@ -7,7 +7,11 @@
       >
         <component :is="ui.col" :cols="6" class="pb-feature-row__media-col">
           <img
-            v-bind="{ ...mediaAttrs({ src: media, decorative: true, lead: true }), loading: 'eager', decoding: 'async' }"
+            v-bind="{
+              ...mediaAttrs({ src: media, decorative: true, lead: true }),
+              loading: 'eager',
+              decoding: 'async'
+            }"
             v-if="media"
             class="img-fluid rounded-4 shadow-sm pb-feature-row__media"
           />
