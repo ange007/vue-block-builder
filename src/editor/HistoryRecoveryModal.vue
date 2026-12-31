@@ -1,15 +1,14 @@
 <template>
   <component
     :is="ui.modal"
+    v-model="isShown"
     data-pb-scope="chrome"
-    :value="visible"
     :title="title"
     :ok-title="okTitle"
     :cancel-title="cancelTitle"
     no-close-on-backdrop
     no-close-on-esc
     hide-header-close
-    @input="$emit('update:visible', $event)"
     @ok="$emit('confirm')"
     @cancel="$emit('dismiss')"
   >
@@ -52,6 +51,14 @@ export default defineComponent({
   },
 
   computed: {
+    isShown: {
+      get(): boolean {
+        return this.visible;
+      },
+      set(value: boolean) {
+        this.$emit('update:visible', value);
+      }
+    },
     title(): string {
       if (this.type === 'history') {
         return this.$t('page-builder.history.recovery-modal-history-title') as string;

@@ -89,10 +89,10 @@ export default defineComponent({
   width: 100%;
   border-radius: var(--pb-radius-md, 0.5rem);
 }
-.pb-feature-row--reverse .pb-feature-row__media-col {
+.pb-feature-row :deep(.pb-feature-row--reverse .pb-feature-row__media-col) {
   order: 2;
 }
-.pb-feature-row--reverse .pb-feature-row__text-col {
+.pb-feature-row :deep(.pb-feature-row--reverse .pb-feature-row__text-col) {
   order: 1;
 }
 </style>

@@ -276,6 +276,7 @@ const editorOptions = {
       },
       set(value) {
         this.builder.set(value);
+        this.pageBuilderStore.commitHistory('structural');
       }
     },
 

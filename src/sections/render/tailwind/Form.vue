@@ -6,6 +6,7 @@
           <div
             v-if="submitted"
             class="tw-rounded-lg tw-bg-green-50 tw-border tw-border-green-200 tw-text-green-800 tw-p-4"
+            role="status"
           >
             {{ successMessage }}
           </div>
@@ -13,6 +14,7 @@
             <div v-for="(field, idx) in fields" :key="idx" class="tw-mb-4">
               <label
                 v-if="field.type !== 'checkbox'"
+                :for="fieldId(idx)"
                 class="tw-block tw-text-sm tw-font-medium tw-text-gray-700 tw-mb-1"
               >
                 {{ field.label }}
@@ -20,6 +22,7 @@
               </label>
               <textarea
                 v-if="field.type === 'textarea'"
+                :id="fieldId(idx)"
                 v-model="formData[idx]"
                 class="tw-w-full tw-px-3 tw-py-2 tw-border tw-border-gray-300 tw-rounded-lg tw-outline-none focus:tw-ring-2 focus:tw-ring-[var(--pb-color-primary,#2563eb)]"
                 :placeholder="field.placeholder || ''"
@@ -28,6 +31,7 @@
               ></textarea>
               <select
                 v-else-if="field.type === 'select'"
+                :id="fieldId(idx)"
                 v-model="formData[idx]"
                 class="tw-w-full tw-px-3 tw-py-2 tw-border tw-border-gray-300 tw-rounded-lg tw-bg-white tw-outline-none"
                 :required="!!field.required"
@@ -37,19 +41,20 @@
               </select>
               <div v-else-if="field.type === 'checkbox'" class="tw-flex tw-items-center tw-gap-2">
                 <input
-                  :id="'pb-form-field-' + idx"
+                  :id="fieldId(idx)"
                   v-model="formData[idx]"
                   type="checkbox"
                   :required="!!field.required"
                   class="tw-rounded tw-border-gray-300"
                 />
-                <label :for="'pb-form-field-' + idx" class="tw-text-sm tw-font-medium tw-text-gray-700">
+                <label :for="fieldId(idx)" class="tw-text-sm tw-font-medium tw-text-gray-700">
                   {{ field.label }}
                   <span v-if="field.required" class="tw-text-[var(--pb-color-danger,#dc2626)]">*</span>
                 </label>
               </div>
               <input
                 v-else
+                :id="fieldId(idx)"
                 v-model="formData[idx]"
                 :type="field.type"
                 class="tw-w-full tw-px-3 tw-py-2 tw-border tw-border-gray-300 tw-rounded-lg tw-outline-none focus:tw-ring-2 focus:tw-ring-[var(--pb-color-primary,#2563eb)]"
@@ -60,6 +65,7 @@
             <div
               v-if="error"
               class="tw-rounded-lg tw-bg-red-50 tw-border tw-border-red-200 tw-text-red-700 tw-p-3 tw-mb-4 tw-text-sm"
+              role="alert"
             >
               {{ error }}
             </div>
@@ -100,6 +106,10 @@ export default defineComponent({
     const submitting = ref(false);
     const error = ref('');
     const submitHandler = useFormSubmitHandler();
+
+    function fieldId(idx: number): string {
+      return `pb-form-${props.id ?? 'form'}-field-${idx}`;
+    }
 
     function parseOptions(raw: string | undefined): string[] {
       if (!raw) {
@@ -148,6 +158,7 @@ export default defineComponent({
       submitted,
       submitting,
       error,
+      fieldId,
       parseOptions,
       onSubmit
     };

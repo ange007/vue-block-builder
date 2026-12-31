@@ -86,6 +86,7 @@ export default defineComponent({
         const orderedIds = newOrder.map(r => r.getId());
 
         props.element.getItems().reorder(orderedIds);
+        store.commitHistory('structural');
       }
     });
 
@@ -161,6 +162,7 @@ export default defineComponent({
 
       _.set(next, `main.${key}`, value);
       row.setData(next);
+      store.commitHistoryDebounced('data');
     }
 
     return {

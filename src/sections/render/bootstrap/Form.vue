@@ -4,7 +4,7 @@
       <component :is="ui.container" :fluid="size === 'full'">
         <div class="row pb-justify-center">
           <div class="pb-col-md-8 pb-col-lg-6 pb-col-12">
-            <div v-if="submitted" class="pb-form-success alert alert-success">
+            <div v-if="submitted" class="pb-form-success alert alert-success" role="status">
               {{ successMessage }}
             </div>
             <form v-else novalidate @submit.prevent="onSubmit">
@@ -15,6 +15,7 @@
                 <label
                   v-if="field.type !== 'checkbox' && field.type !== 'hidden' && field.type !== 'iframe'"
                   class="form-label"
+                  :for="fieldId(idx)"
                 >
                   {{ field.label }}
                   <span v-if="field.required" class="text-danger">*</span>
@@ -22,6 +23,7 @@
 
                 <textarea
                   v-if="field.type === 'textarea'"
+                  :id="fieldId(idx)"
                   v-model="formData[idx]"
                   class="form-control"
                   :placeholder="field.placeholder || ''"
@@ -31,6 +33,7 @@
 
                 <select
                   v-else-if="field.type === 'select'"
+                  :id="fieldId(idx)"
                   v-model="formData[idx]"
                   class="form-control"
                   :required="!!field.required"
@@ -43,13 +46,13 @@
 
                 <div v-else-if="field.type === 'checkbox'" class="form-check">
                   <input
-                    :id="'pb-form-field-' + idx"
+                    :id="fieldId(idx)"
                     v-model="formData[idx]"
                     type="checkbox"
                     class="form-check-input"
                     :required="!!field.required"
                   />
-                  <label class="form-check-label" :for="'pb-form-field-' + idx">
+                  <label class="form-check-label" :for="fieldId(idx)">
                     {{ field.label }}
                     <span v-if="field.required" class="text-danger">*</span>
                   </label>
@@ -57,6 +60,7 @@
 
                 <input
                   v-else-if="field.type === 'file' || field.type === 'image'"
+                  :id="fieldId(idx)"
                   type="file"
                   class="form-control"
                   :accept="field.accept || (field.type === 'image' ? 'image/*' : '*/*')"
@@ -77,6 +81,7 @@
 
                 <input
                   v-else
+                  :id="fieldId(idx)"
                   v-model="formData[idx]"
                   :type="field.type"
                   class="form-control"
@@ -85,7 +90,7 @@
                 />
               </div>
 
-              <div v-if="error" class="alert alert-danger pb-mb-3">{{ error }}</div>
+              <div v-if="error" class="alert alert-danger pb-mb-3" role="alert">{{ error }}</div>
 
               <div class="pb-form-actions">
                 <button
@@ -206,6 +211,10 @@ export default defineComponent({
       formData.value[idx] = file?.name ?? '';
     }
 
+    function fieldId(idx: number): string {
+      return `pb-form-${props.id ?? 'form'}-field-${idx}`;
+    }
+
     function parseOptions(raw: string | undefined): string[] {
       if (!raw) {
         return [];
@@ -260,6 +269,7 @@ export default defineComponent({
       currentStep,
       lastStep,
       visibleFields,
+      fieldId,
       parseOptions,
       onSubmit,
       onFileChange,

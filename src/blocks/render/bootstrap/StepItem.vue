@@ -8,11 +8,11 @@
         <div v-if="numbered" class="pb-step-item__number">
           {{ displayNumber }}
         </div>
-        <h5
+        <h3
           v-if="getMultiLangData('main.title', '')"
           class="pb-step-item__title h5"
           v-html="safeHtml(getMultiLangData('main.title', ''))"
-        ></h5>
+        ></h3>
         <div
           v-if="getMultiLangData('main.text', '')"
           class="pb-step-item__text pb-text-muted"

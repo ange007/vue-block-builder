@@ -1,8 +1,14 @@
 <template>
   <aside v-if="store.layersPanel.isShow" class="pb-layers-panel">
     <header class="pb-layers-panel__header">
-      <strong>Layers</strong>
-      <button class="pb-layers-panel__close" @click.stop="store.toggleLayersPanel()">
+      <strong>{{ t('page-builder.toolbar.layers') }}</strong>
+      <button
+        type="button"
+        class="pb-layers-panel__close"
+        :title="t('page-builder.editor.close')"
+        :aria-label="t('page-builder.editor.close')"
+        @click.stop="store.toggleLayersPanel()"
+      >
         <component :is="ui.icon" icon="x" />
       </button>
     </header>

@@ -8,6 +8,7 @@
     :ok-title="$t('page-builder.options-modal.buttons.save')"
     :cancel-title="$t('page-builder.options-modal.buttons.cancel')"
     @ok="doUpdate"
+    @cancel="onCancel"
   >
     <!-- Profile edits apply live to the store (see the watchers) so the canvas preview updates at once;
          doUpdate() also folds them into `brand.profiles`/`brand.activeProfileId` on Save. -->
@@ -62,7 +63,16 @@ export default defineComponent({
 
   data() {
     return {
-      currentData: {} as Record<string, unknown>
+      currentData: {} as Record<string, unknown>,
+      snapshot: null as {
+        profiles: any[];
+        activeProfileId: string;
+        brandKit: any;
+        profilePalettes: Record<string, any>;
+        currentData: Record<string, unknown>;
+      } | null,
+      savedOnClose: false,
+      restoring: false
     };
   },
 
@@ -102,7 +112,26 @@ export default defineComponent({
       }
     },
 
+    isShow(shown: boolean) {
+      if (shown) {
+        this.savedOnClose = false;
+        this.snapshot = {
+          profiles: _.cloneDeep(this.pageBuilderStore.profiles ?? []),
+          activeProfileId: this.pageBuilderStore.activeProfileId ?? '',
+          brandKit: _.cloneDeep(this.pageBuilderStore.brandKit),
+          profilePalettes: _.cloneDeep(this.pageBuilderStore.profilePalettes ?? {}),
+          currentData: _.cloneDeep(this.currentData)
+        };
+      } else if (!this.savedOnClose) {
+        this.restoreSnapshot();
+      }
+    },
+
     'pageBuilderStore.profiles'(profiles) {
+      if (this.restoring) {
+        return;
+      }
+
       const items = (profiles ?? []).map(this._profileToItem);
 
       if (!_.isEqual(items, this.currentData.profiles?.items)) {
@@ -114,6 +143,10 @@ export default defineComponent({
     },
 
     'pageBuilderStore.activeProfileId'(id) {
+      if (this.restoring) {
+        return;
+      }
+
       if (id !== this.currentData.profiles?._activeProfileId) {
         this.currentData = {
           ...this.currentData,
@@ -125,7 +158,7 @@ export default defineComponent({
     'currentData.profiles': {
       deep: true,
       handler(tabData) {
-        if (!tabData) {
+        if (!tabData || this.restoring) {
           return;
         }
 
@@ -147,7 +180,7 @@ export default defineComponent({
     'currentData.brand': {
       deep: true,
       handler(brand) {
-        if (!brand) {
+        if (!brand || this.restoring) {
           return;
         }
 
@@ -462,7 +495,52 @@ export default defineComponent({
       return rows;
     },
 
+    onCancel(): void {
+      this.restoreSnapshot();
+    },
+
+    restoreSnapshot(): void {
+      if (!this.snapshot) {
+        return;
+      }
+
+      const snap = this.snapshot;
+
+      this.snapshot = null;
+      this.restoring = true;
+      try {
+        this.restoreStore(snap);
+        this.currentData = snap.currentData;
+      } finally {
+        this.$nextTick(() => {
+          this.restoring = false;
+        });
+      }
+    },
+
+    restoreStore(snap: { profiles: any[]; activeProfileId: string; brandKit: any; profilePalettes: any }): void {
+      const store = this.pageBuilderStore;
+      const unchanged = _.isEqual(
+        [store.profiles ?? [], store.activeProfileId ?? '', store.brandKit, store.profilePalettes ?? {}],
+        [snap.profiles, snap.activeProfileId, snap.brandKit, snap.profilePalettes]
+      );
+
+      // Writing an untouched kit back would publish brand variables on a page that had none.
+      if (unchanged) {
+        return;
+      }
+
+      store.profiles = snap.profiles;
+      store.activeProfileId = snap.activeProfileId;
+      // `roles` must be passed even when unset: setBrandKit() merges, and would keep the ones added since.
+      store.setBrandKit({ ...snap.brandKit, roles: snap.brandKit.roles ?? {} });
+      // setBrandKit() records the kit as the active profile's own palette; the snapshot may have had none.
+      store.profilePalettes = snap.profilePalettes;
+    },
+
     doUpdate(): void {
+      this.savedOnClose = true;
+      this.snapshot = null;
       // Profiles are already in the store (edited live) but are also persisted with the page:
       // Editor.vue's applyProfilesFromBrand() reloads them from `brand.profiles`/`brand.activeProfileId`,
       // so fold the Profiles tab's data into that shape.

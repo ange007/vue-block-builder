@@ -33,7 +33,7 @@
           :is="ui.button"
           v-if="actions.canEdit()"
           :title="$t('page-builder.editor.edit')"
-          :aria-label="$t('Edit')"
+          :aria-label="$t('page-builder.editor.edit')"
           @click.stop="actions.edit()"
         >
           <component :is="ui.icon" icon="pen" size="6" />
@@ -42,7 +42,7 @@
           :is="ui.button"
           v-if="actions.canRemove()"
           :title="$t('page-builder.editor.delete')"
-          :aria-label="$t('Delete')"
+          :aria-label="$t('page-builder.editor.delete')"
           @click.stop="actions.remove()"
         >
           <component :is="ui.icon" icon="trash" size="6" />
@@ -116,7 +116,25 @@ export default defineComponent({
     },
 
     anchorElement(): any {
-      return this.pageBuilderStore.hovered || this.pageBuilderStore.selected.vue;
+      if (this.pageBuilderStore.hovered) {
+        return this.pageBuilderStore.hovered;
+      }
+
+      const sel = this.pageBuilderStore.selected;
+
+      if (sel?.vue) {
+        return sel.vue;
+      }
+
+      if (sel?.id && isBrowser) {
+        const domEl = document.getElementById(String(sel.id));
+
+        if (domEl) {
+          return { id: sel.id, $el: domEl };
+        }
+      }
+
+      return null;
     },
 
     anchorSelector(): string {

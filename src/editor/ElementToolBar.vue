@@ -3,25 +3,34 @@
     <component :is="ui.buttonGroup" size="sm">
       <component
         :is="ui.button"
-        :title="$t('Select Parent')"
-        :aria-label="$t('Select Parent')"
+        :title="$t('page-builder.editor.select-parent')"
+        :aria-label="$t('page-builder.editor.select-parent')"
         @click.stop="actions.selectParent()"
       >
         <component :is="ui.icon" icon="arrow-bar-up" size="6" />
       </component>
       <component
         :is="ui.button"
+        v-if="actions.canEdit()"
+        :title="$t('page-builder.editor.edit')"
+        :aria-label="$t('page-builder.editor.edit')"
+        @click.stop="actions.edit()"
+      >
+        <component :is="ui.icon" icon="pen" size="6" />
+      </component>
+      <component
+        :is="ui.button"
         v-if="actions.canInsert()"
-        :title="$t('Insert new Element')"
-        :aria-label="$t('Insert new Element')"
+        :title="$t('page-builder.editor.insert-element')"
+        :aria-label="$t('page-builder.editor.insert-element')"
         @click.stop="actions.insert()"
       >
         <component :is="ui.icon" icon="plus" size="6" />
       </component>
       <component
         :is="ui.button"
-        :title="$t('Show Schema/Code')"
-        :aria-label="$t('Show Schema/Code')"
+        :title="$t('page-builder.editor.show-code')"
+        :aria-label="$t('page-builder.editor.show-code')"
         @click.stop="actions.showCode()"
       >
         <component :is="ui.icon" icon="code" size="6" />

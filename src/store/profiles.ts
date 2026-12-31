@@ -35,8 +35,8 @@ export function brandKitCssVars(kit: BrandKit, appearance: 'light' | 'dark' = 'l
   return { ...vars, ...brandRoleCssVars(kit, appearance) };
 }
 
-/** The public role tokens this module wrote to <html>: when the kit stops publishing one, it is taken off again (and only then). */
-const _publishedRoleVars = new Set<string>();
+/** The variables this module wrote to <html>: when the kit stops publishing one, it is taken off again (and only then). */
+const _publishedVars = new Set<string>();
 const PUBLIC_ROLE_VARS = new Set([...BRAND_ROLE_NAMES.map(roleColorVar), '--pb-color-muted']);
 
 function _applyBrandKitVars(kit: BrandKit, appearance: 'light' | 'dark' = 'light'): void {
@@ -50,15 +50,13 @@ function _applyBrandKitVars(kit: BrandKit, appearance: 'light' | 'dark' = 'light
   Object.entries(vars).forEach(([name, value]) => {
     root.style.setProperty(name, value);
 
-    if (PUBLIC_ROLE_VARS.has(name)) {
-      _publishedRoleVars.add(name);
-    }
+    _publishedVars.add(name);
   });
 
-  _publishedRoleVars.forEach(name => {
+  _publishedVars.forEach(name => {
     if (!(name in vars)) {
       root.style.removeProperty?.(name);
-      _publishedRoleVars.delete(name);
+      _publishedVars.delete(name);
     }
   });
 }
@@ -108,7 +106,7 @@ export const profileActions = {
       style.setProperty(name, value);
 
       if (PUBLIC_ROLE_VARS.has(name)) {
-        _publishedRoleVars.add(name);
+        _publishedVars.add(name);
       }
     });
   },

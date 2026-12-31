@@ -1,11 +1,21 @@
 <template>
   <li class="pb-layer-node">
     <div
+      tabindex="0"
       :class="['pb-layer-node__row', { 'is-selected': isSelected, 'is-multi-selected': isMultiSelected }]"
       :style="{ paddingLeft: depth * 12 + 8 + 'px' }"
       @click.stop="onSelect($event)"
+      @keydown.enter.self.stop="onSelect($event)"
+      @keydown.space.self.prevent.stop="onSelect($event)"
     >
-      <button v-if="hasChildren" type="button" class="pb-layer-node__toggle" @click.stop="toggleExpanded">
+      <button
+        v-if="hasChildren"
+        type="button"
+        class="pb-layer-node__toggle"
+        :aria-expanded="expanded"
+        :aria-label="`${$t(expanded ? 'page-builder.editor.collapse' : 'page-builder.editor.expand')} ${displayName}`"
+        @click.stop="toggleExpanded"
+      >
         <component :is="ui.icon" :icon="expanded ? 'chevron-down' : 'chevron-right'" />
       </button>
       <span v-else class="pb-layer-node__toggle pb-layer-node__toggle--placeholder"></span>
@@ -38,6 +48,7 @@
           type="button"
           class="pb-layer-node__action pb-layer-node__action--add"
           :title="$t('page-builder.editor.insert-element')"
+          :aria-label="$t('page-builder.editor.insert-element')"
           @click.stop="onAddChild"
         >
           <component :is="ui.icon" icon="plus" />
@@ -47,6 +58,7 @@
           type="button"
           class="pb-layer-node__action"
           :title="$t('page-builder.editor.duplicate') || 'Duplicate'"
+          :aria-label="$t('page-builder.editor.duplicate') || 'Duplicate'"
           @click.stop="onDuplicate"
         >
           <component :is="ui.icon" icon="files" />
@@ -56,6 +68,7 @@
           type="button"
           class="pb-layer-node__action pb-layer-node__action--danger"
           :title="$t('page-builder.editor.delete') || 'Delete'"
+          :aria-label="$t('page-builder.editor.delete') || 'Delete'"
           @click.stop="onRemove"
         >
           <component :is="ui.icon" icon="trash" />
@@ -238,7 +251,7 @@ export default defineComponent({
         }
       });
     },
-    onSelect(event?: MouseEvent) {
+    onSelect(event?: MouseEvent | KeyboardEvent) {
       const self = this as any;
 
       if (event && (event.ctrlKey || event.metaKey)) {
@@ -374,7 +387,14 @@ export default defineComponent({
     box-shadow: inset 2px 0 0 var(--pb-color-primary, #0d6efd);
   }
 
-  &:hover .pb-layer-node__actions {
+  &:focus-visible {
+    outline: 2px solid var(--pb-color-primary, #0d6efd);
+    outline-offset: -2px;
+  }
+
+  &:hover .pb-layer-node__actions,
+  &:focus-within .pb-layer-node__actions,
+  &.is-selected .pb-layer-node__actions {
     opacity: 1;
   }
 }

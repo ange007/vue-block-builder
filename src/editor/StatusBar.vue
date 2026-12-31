@@ -2,7 +2,7 @@
   <div v-if="!store.isPreviewMode" class="pb-status-bar">
     <span class="pb-status-bar__device"> {{ deviceLabel }} · {{ deviceWidth }}px </span>
 
-    <span v-if="store.notice" class="pb-status-bar__notice">
+    <span v-if="store.notice" class="pb-status-bar__notice" role="status" aria-live="polite">
       <span class="pb-status-bar__notice-text">{{ store.notice.message }}</span>
       <span v-if="store.notice.undoAction" class="pb-status-bar__sep" aria-hidden="true">·</span>
       <button v-if="store.notice.undoAction" class="pb-status-bar__notice-undo" type="button" @click="onNoticeUndo">
@@ -20,6 +20,8 @@
     <span
       v-else
       class="pb-status-bar__save"
+      :role="saveStatus === 'failed' ? 'alert' : 'status'"
+      aria-live="polite"
       :data-save-status="saveStatus"
       :title="saveStatus === 'failed' ? saveErrorText : null"
     >
